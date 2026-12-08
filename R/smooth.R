@@ -232,9 +232,16 @@ smooth.demogdata <- function(
       } else if (interpolate) {
         smooth.fit <- list(fit = stats::approx(xx, yy, xout = age.grid^power, rule = 1)$y, se = rep(0, length(age.grid)))
       } else if (use.poisson) {
-        # Start from the previous year's smooth curve, which is usually close
-        eta0 <- if (j > 1) stats::approx(age.grid^power, newy[, j - 1], xout = xx)$y
-        smooth.fit <- poisson.smooth(xx, rate[keep] * expo[keep], expo[keep], age.grid^power, make.smoother, eta0)
+        if (method == "msplinecobs") {
+          # cobs fits by least absolute deviations, so the IRLS need not converge,
+          # and its fixed point is not the Poisson MLE. A second fit, weighted by
+          # the fitted deaths, removes much of the bias with sparse counts but not all.
+          smooth.fit <- poisson.smooth(xx, rate[keep] * expo[keep], expo[keep], age.grid^power, make.smoother, maxit = 2)
+        } else {
+          # Start from the previous year's smooth curve, which is usually close
+          eta0 <- if (j > 1) stats::approx(age.grid^power, newy[, j - 1], xout = xx)$y
+          smooth.fit <- poisson.smooth(xx, rate[keep] * expo[keep], expo[keep], age.grid^power, make.smoother, eta0)
+        }
       } else {
         smooth.fit <- fit.smooth(xx, yy, ww, age.grid^power)
       }
