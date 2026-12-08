@@ -120,6 +120,9 @@ smooth.demogdata <- function(
   if (is.na(method)) {
     stop("Unknown smoothing method")
   }
+  if (method == "msplinecobs") {
+    warning("method = \"msplinecobs\" is deprecated and will be removed in a future version. Use method = \"mspline\" instead.", call. = FALSE)
+  }
   obs.var <- c("empirical", "theoretical")[pmatch(obs.var, c("empirical", "theoretical"))]
   if (is.na(obs.var)) {
     stop("Unknown method for observational variance")

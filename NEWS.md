@@ -1,6 +1,7 @@
 # demography (development version)
 
 - `smooth.demogdata()` now smooths mortality rates by Poisson likelihood when `weight = TRUE`, so cells with no deaths are kept in the fit rather than dropped. Previously the smoothed rates of small populations were biased upwards (#62).
+- `smooth.demogdata(method = "msplinecobs")` is deprecated; use `method = "mspline"` instead. Its least-absolute-deviation fits give biased rates when death counts are small.
 
 # demography 2.0.1
 
