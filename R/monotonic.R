@@ -92,13 +92,16 @@ monotonic.smoother <- function(x, b, k = -1, newx = x) {
       Ain = A, bin = rep(0, nc + 1), p = p0
     )
   }
+  sp <- rep(-1, length(G$S)) # negative: initialize automatically
   function(y, w = NULL) {
     if (is.null(w)) {
       w <- rep(1, length(y))
     }
     w <- w / mean(w)
     # Unconstrained fit, with smoothing parameters chosen by GCV
-    fit <- mgcv::magic(y, G$X, sp = rep(-1, length(G$S)), S = G$S, off = G$off, rank = G$rank, w = sqrt(w))
+    # (starting from the values of the previous call, if any)
+    fit <- mgcv::magic(y, G$X, sp = sp, S = G$S, off = G$off, rank = G$rank, w = sqrt(w))
+    sp <<- fit$sp
     coef <- fit$b
     if (monotonic) {
       # Constrained fit, using smoothing parameters from unconstrained fit

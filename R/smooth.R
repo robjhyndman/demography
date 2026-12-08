@@ -232,7 +232,9 @@ smooth.demogdata <- function(
       } else if (interpolate) {
         smooth.fit <- list(fit = stats::approx(xx, yy, xout = age.grid^power, rule = 1)$y, se = rep(0, length(age.grid)))
       } else if (use.poisson) {
-        smooth.fit <- poisson.smooth(xx, rate[keep] * expo[keep], expo[keep], age.grid^power, make.smoother)
+        # Start from the previous year's smooth curve, which is usually close
+        eta0 <- if (j > 1) stats::approx(age.grid^power, newy[, j - 1], xout = xx)$y
+        smooth.fit <- poisson.smooth(xx, rate[keep] * expo[keep], expo[keep], age.grid^power, make.smoother, eta0)
       } else {
         smooth.fit <- fit.smooth(xx, yy, ww, age.grid^power)
       }
@@ -283,16 +285,24 @@ smooth.demogdata <- function(
 # and predicts at newx. Each step applies it to the working response
 # z = eta + (d - mu)/mu with weights w = mu, where mu = e*exp(eta).
 # Cells with no deaths stay in the fit (z = eta - 1), unlike a fit to log(d/e).
-poisson.smooth <- function(x, d, e, newx, make.smoother, maxit = 25, tol = 1e-4) {
+# eta0 gives optional starting values for eta at x.
+poisson.smooth <- function(x, d, e, newx, make.smoother, eta0 = NULL, maxit = 25, tol = 1e-3) {
   # Predict on the sorted union of newx and x (some smoothers need sorted newx)
   allx <- sort(unique(c(newx, x)))
   inew <- match(newx, allx)
   ix <- match(x, allx)
   smoother <- make.smoother(x, allx)
-  # Starting values: log rates with half a death added
-  eta <- log((d + 0.5) / e)
-  z <- eta
-  w <- d + 0.5
+  if (!is.null(eta0) && all(is.finite(eta0))) {
+    eta <- eta0
+    mu <- e * exp(eta)
+    z <- eta + (d - mu) / mu
+    w <- mu
+  } else {
+    # Starting values: log rates with half a death added
+    eta <- log((d + 0.5) / e)
+    z <- eta
+    w <- d + 0.5
+  }
   fit <- NULL
   for (iter in seq_len(maxit)) {
     newfit <- smoother(z, w / mean(w))
