@@ -52,64 +52,66 @@ cm.splinefun <- function(x, y = NULL, ...)
 # Last updated: 1 February 2014
 
 smooth.monotonic <- function(x, y, b, k = -1, w = NULL, newx = x) {
-  weight <- !is.null(w)
+  miss <- is.na(y)
+  if (!is.null(w)) {
+    miss <- miss | w < 1e-9
+    w <- w[!miss]
+  }
+  monotonic.smoother(x[!miss], b, k, newx)(y[!miss], w)
+}
+
+# Set up the smoother once for given x, b, k and newx.
+# Returns a function(y, w) that fits y ~ s(x) with weights w,
+# with the fit constrained to be increasing for x > b,
+# and returns the fit and its standard errors at newx.
+# Refitting (e.g., within IRLS) then avoids rebuilding the basis.
+monotonic.smoother <- function(x, b, k = -1, newx = x) {
   if (k < 3 & k != -1) {
     stop("Inappropriate value of k")
   }
-  # Unconstrained smooth.
-  miss <- is.na(y)
-  if (weight) {
-    miss <- miss | w < 1e-9
+  # Design and penalty matrices
+  G <- mgcv::gam(yy ~ s(xx, k = k), data = data.frame(xx = x, yy = x), fit = FALSE)
+  lpmatrix <- function(z) cbind(1, mgcv::PredictMat(G$smooth[[1]], data.frame(xx = z)))
+  Xp <- lpmatrix(newx)
+  monotonic <- max(x) > b
+  if (monotonic) {
+    # Constraint matrix: A %*% p is the gradient of the spline at the xc points
+    nc <- 200 # number of constraints
+    xc <- seq(b, max(x), l = nc + 1) # points at which to impose constraints
+    A <- (lpmatrix(xc + 1e-6) - lpmatrix(xc)) / 1e-6
+    # Monotonic starting parameters, by setting coefficients of polynomial
+    # part of term. Must ensure that gam side conditions are met so that
+    # sum of smooth over x's is zero
+    np <- G$smooth[[1]]$df + 1
+    p0 <- rep(0, np)
+    p0[np] <- 0.1
+    p0[np - 1] <- -mean(0.1 * x)
+    M <- list(
+      X = G$X, C = matrix(0, 0, 0), S = G$S,
+      off = G$off - 1, # indexing inconsistency between pcls and internal gam
+      Ain = A, bin = rep(0, nc + 1), p = p0
+    )
   }
-  yy <- y[!miss]
-  xx <- x[!miss]
-  if (weight) {
-    w <- w[!miss]
-    w <- w / sum(w) * length(w)
-    f.ug <- mgcv::gam(yy ~ s(xx, k = k), weights = w)
-    #        assign("w",w,pos=1)
-  } else {
-    f.ug <- mgcv::gam(yy ~ s(xx, k = k))
+  function(y, w = NULL) {
+    if (is.null(w)) {
+      w <- rep(1, length(y))
+    }
+    w <- w / mean(w)
+    # Unconstrained fit, with smoothing parameters chosen by GCV
+    fit <- mgcv::magic(y, G$X, sp = rep(-1, length(G$S)), S = G$S, off = G$off, rank = G$rank, w = sqrt(w))
+    coef <- fit$b
+    if (monotonic) {
+      # Constrained fit, using smoothing parameters from unconstrained fit
+      M$y <- y
+      M$w <- w
+      M$sp <- fit$sp
+      coef <- mgcv::pcls(M)
+    }
+    list(
+      fit = drop(Xp %*% coef),
+      se = sqrt(rowSums((Xp %*% fit$rV)^2) * fit$scale)
+    )
   }
-
-  if (max(xx) <= b) {
-    return(mgcv::predict.gam(f.ug, newdata = data.frame(xx = newx), se.fit = TRUE))
-  }
-
-  # Create Design matrix, constraints etc. for monotonic spline....
-  mgcv::gam(yy ~ s(xx, k = k), data = data.frame(xx = xx, yy = yy), fit = FALSE) -> G
-  if (weight) {
-    G$w <- w
-  }
-  nc <- 200 # number of constraints
-  xc <- seq(b, max(xx), l = nc + 1) # points at which to impose constraints
-  A0 <- mgcv::predict.gam(f.ug, data.frame(xx = xc), type = "lpmatrix")
-  # A0%*%p will evaluate spline at the xc points
-  A1 <- mgcv::predict.gam(f.ug, data.frame(xx = xc + 1e-6), type = "lpmatrix")
-  A <- (A1 - A0) / 1e-6 # approximate constraint matrix
-  # (A%%p is  -ve gradient of spline at points xc)
-
-  G$Ain <- A # constraint matrix
-  G$bin <- rep(0, nc + 1) # constraint vector
-  G$sp <- f.ug$sp # use smoothing parameters from un-constrained fit
-  k <- G$smooth[[1]]$df + 1
-  G$p <- rep(0, k)
-  G$p[k] <- 0.1 # get monotonic starting parameters, by
-  # setting coefficiants of polynomial part of term
-  G$p[k - 1] <- -mean(0.1 * xx) # must ensure that gam side conditions are
-  # met so that sum of smooth over x's is zero
-  #    G$p <- rep(0,k+1)
-  #    G$p[k+1] <- 0.1
-  #    G$p[k] <- -mean(0.1*xx)
-  G$y <- yy
-  G$off <- G$off - 1 # indexing inconsistency between pcls and internal gam
-  G$C <- matrix(0, 0, 0) # fixed constraint matrix (there are none)
-  p <- mgcv::pcls(G) # fit spline (using s.p. from unconstrained fit)
-
-  # now modify the gam object from unconstrained fit a little, to use it
-  # for predicting and plotting constrained fit.
-  f.ug$coefficients <- p
-  return(mgcv::predict.gam(f.ug, newdata = data.frame(xx = newx), se.fit = TRUE))
 }
 
 smooth.monotonic.cobs <- function(x, y, b, lambda = 0, w = NULL, newx = x, nknots = 50) {

@@ -208,6 +208,13 @@ smooth.demogdata <- function(
       xx <- x[keep]
       yy <- y[keep, j]
       ww <- w[keep]
+      # Returns a function(yy, ww) fitting the chosen smoother at xx and predicting at newx
+      make.smoother <- function(xx, newx) {
+        if (method == "mspline") {
+          return(monotonic.smoother(xx, b^power, max(min(round(length(xx) * .8), k), 4), newx))
+        }
+        function(yy, ww) fit.smooth(xx, yy, ww, newx)
+      }
       fit.smooth <- function(xx, yy, ww, newx) {
         if (method == "loess") {
           fit <- loess(yy ~ xx, span = span, degree = 2, weights = ww, surface = "direct")
@@ -225,7 +232,7 @@ smooth.demogdata <- function(
       } else if (interpolate) {
         smooth.fit <- list(fit = stats::approx(xx, yy, xout = age.grid^power, rule = 1)$y, se = rep(0, length(age.grid)))
       } else if (use.poisson) {
-        smooth.fit <- poisson.smooth(xx, rate[keep] * expo[keep], expo[keep], age.grid^power, fit.smooth)
+        smooth.fit <- poisson.smooth(xx, rate[keep] * expo[keep], expo[keep], age.grid^power, make.smoother)
       } else {
         smooth.fit <- fit.smooth(xx, yy, ww, age.grid^power)
       }
@@ -272,21 +279,23 @@ smooth.demogdata <- function(
 
 # Smooth log mortality rates by penalized iteratively reweighted least squares,
 # maximising the Poisson likelihood of deaths d given exposure e.
-# Each step applies smoother(x, z, w, newx) to the working response
+# make.smoother(x, newx) returns a function(z, w) that smooths z with weights w
+# and predicts at newx. Each step applies it to the working response
 # z = eta + (d - mu)/mu with weights w = mu, where mu = e*exp(eta).
 # Cells with no deaths stay in the fit (z = eta - 1), unlike a fit to log(d/e).
-poisson.smooth <- function(x, d, e, newx, smoother, maxit = 25, tol = 1e-4) {
+poisson.smooth <- function(x, d, e, newx, make.smoother, maxit = 25, tol = 1e-4) {
   # Predict on the sorted union of newx and x (some smoothers need sorted newx)
   allx <- sort(unique(c(newx, x)))
   inew <- match(newx, allx)
   ix <- match(x, allx)
+  smoother <- make.smoother(x, allx)
   # Starting values: log rates with half a death added
   eta <- log((d + 0.5) / e)
   z <- eta
   w <- d + 0.5
   fit <- NULL
   for (iter in seq_len(maxit)) {
-    newfit <- smoother(x, z, w / mean(w), allx)
+    newfit <- smoother(z, w / mean(w))
     eta.new <- newfit$fit[ix]
     if (any(!is.finite(eta.new)) && !is.null(fit)) {
       break # keep the last good fit
