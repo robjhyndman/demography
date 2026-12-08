@@ -1,5 +1,7 @@
 # demography (development version)
 
+- `smooth.demogdata()` now smooths mortality rates by Poisson likelihood when `weight = TRUE`, so cells with no deaths are kept in the fit rather than dropped. Previously the smoothed rates of small populations were biased upwards (#62).
+
 # demography 2.0.1
 
 - Updated HMDHFDplus dependency to v2.08+

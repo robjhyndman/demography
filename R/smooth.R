@@ -66,6 +66,10 @@ smooth.fts <- function(data, k = -1, xgrid = data$x, se.fit = FALSE, w = rep(1, 
 #'     \item{method="loess"}{Weighted locally quadratic regression. Smoothness controlled by span. Code calls
 #'       \code{\link{loess}} for the basic computations.}
 #'   }
+#'
+#' For mortality data with \code{weight=TRUE}, the log rates are smoothed by maximising the Poisson likelihood of the
+#' deaths (rate times population) given the population exposures, using penalized iteratively reweighted least squares
+#' around the chosen smoother. Cells with no deaths are therefore retained in the fit.
 #' @param data Demogdata object such as created using \code{\link{read.demogdata}}.
 #' @param method Method of smoothing. Possibilities: \code{"mspline"} (monotonic regression splines),
 #'   \code{"cspline"} (concave regression splines),
@@ -191,22 +195,39 @@ smooth.demogdata <- function(
         w <- ww <- rep(1, p)
       }
       w[y[, j] < -1e20] <- 0
-      xx <- x[w > 0]
-      yy <- y[w > 0, j]
-      ww <- w[w > 0]
+      # Mortality: cells with no deaths have zero weight but are informative,
+      # so keep them and fit by Poisson likelihood (see below)
+      use.poisson <- weight && data$type == "mortality"
+      if (use.poisson) {
+        rate <- as.matrix(data$rate[[i]])[, j]
+        expo <- as.matrix(data$pop[[i]])[, j]
+        keep <- (w > 0 | (!is.na(rate) & rate == 0)) & !is.na(rate) & !is.na(expo) & expo > 0
+      } else {
+        keep <- w > 0
+      }
+      xx <- x[keep]
+      yy <- y[keep, j]
+      ww <- w[keep]
+      fit.smooth <- function(xx, yy, ww, newx) {
+        if (method == "loess") {
+          fit <- loess(yy ~ xx, span = span, degree = 2, weights = ww, surface = "direct")
+          stats::predict(fit, newdata = data.frame(xx = newx), se = TRUE)
+        } else if (method == "mspline") {
+          smooth.monotonic(xx, yy, b^power, max(min(round(length(xx) * .8), k), 4), ww, newx)
+        } else if (method == "msplinecobs") {
+          smooth.monotonic.cobs(xx, yy, b^power, lambda = lambda, w = ww, newx = newx, nknots = k)
+        } else if (method == "cspline") {
+          fert.curve(xx, yy, ww, newx, lambda = lambda, interpolate = interpolate, tlambda = data$lambda)
+        }
+      }
       if (sum(is.na(y[, j]) | y[, j] == 0) == p) {
         smooth.fit <- list(fit = rep(NA, p), se = rep(NA, p))
       } else if (interpolate) {
         smooth.fit <- list(fit = stats::approx(xx, yy, xout = age.grid^power, rule = 1)$y, se = rep(0, length(age.grid)))
-      } else if (method == "loess") {
-        fit <- loess(yy ~ xx, span = span, degree = 2, weights = ww, surface = "direct")
-        smooth.fit <- stats::predict(fit, newdata = data.frame(xx = age.grid^power), se = TRUE)
-      } else if (method == "mspline") {
-        smooth.fit <- smooth.monotonic(xx, yy, b^power, max(min(round(length(xx) * .8), k), 4), ww, age.grid^power)
-      } else if (method == "msplinecobs") {
-        smooth.fit <- smooth.monotonic.cobs(xx, yy, b^power, lambda = lambda, w = ww, newx = age.grid^power, nknots = k)
-      } else if (method == "cspline") {
-        smooth.fit <- fert.curve(xx, yy, ww, age.grid^power, lambda = lambda, interpolate = interpolate, tlambda = data$lambda)
+      } else if (use.poisson) {
+        smooth.fit <- poisson.smooth(xx, rate[keep] * expo[keep], expo[keep], age.grid^power, fit.smooth)
+      } else {
+        smooth.fit <- fit.smooth(xx, yy, ww, age.grid^power)
       }
       newy[, j] <- smooth.fit$fit
       se.y[, j] <- smooth.fit$se
@@ -248,6 +269,40 @@ smooth.demogdata <- function(
   return(data)
 }
 
+
+# Smooth log mortality rates by penalized iteratively reweighted least squares,
+# maximising the Poisson likelihood of deaths d given exposure e.
+# Each step applies smoother(x, z, w, newx) to the working response
+# z = eta + (d - mu)/mu with weights w = mu, where mu = e*exp(eta).
+# Cells with no deaths stay in the fit (z = eta - 1), unlike a fit to log(d/e).
+poisson.smooth <- function(x, d, e, newx, smoother, maxit = 25, tol = 1e-4) {
+  # Predict on the sorted union of newx and x (some smoothers need sorted newx)
+  allx <- sort(unique(c(newx, x)))
+  inew <- match(newx, allx)
+  ix <- match(x, allx)
+  # Starting values: log rates with half a death added
+  eta <- log((d + 0.5) / e)
+  z <- eta
+  w <- d + 0.5
+  fit <- NULL
+  for (iter in seq_len(maxit)) {
+    newfit <- smoother(x, z, w / mean(w), allx)
+    eta.new <- newfit$fit[ix]
+    if (any(!is.finite(eta.new)) && !is.null(fit)) {
+      break # keep the last good fit
+    }
+    fit <- newfit
+    converged <- max(abs(eta.new - eta)) < tol
+    eta <- eta.new
+    mu <- e * exp(eta)
+    z <- eta + (d - mu) / mu
+    w <- mu
+    if (converged) {
+      break
+    }
+  }
+  list(fit = fit$fit[inew], se = fit$se[inew])
+}
 
 # Smooth interpolation of data
 

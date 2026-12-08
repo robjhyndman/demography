@@ -69,6 +69,10 @@ The value of \code{method} determines the type of smoothing used.
     \item{method="loess"}{Weighted locally quadratic regression. Smoothness controlled by span. Code calls
       \code{\link{loess}} for the basic computations.}
   }
+
+For mortality data with \code{weight=TRUE}, the log rates are smoothed by maximising the Poisson likelihood of the
+deaths (rate times population) given the population exposures, using penalized iteratively reweighted least squares
+around the chosen smoother. Cells with no deaths are therefore retained in the fit.
 }
 \examples{
 france.sm <- smooth.demogdata(extract.years(fr.mort, 1980:1997))
