@@ -34,7 +34,9 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="demography-development-version">demography (development version)<a class="anchor" aria-label="anchor" href="#demography-development-version"></a></h2>
-</div>
+<ul><li>
+<code><a href="../reference/smooth.demogdata.html">smooth.demogdata()</a></code> now smooths mortality rates by Poisson likelihood when <code>weight = TRUE</code>, so cells with no deaths are kept in the fit rather than dropped. Previously the smoothed rates of small populations were biased upwards (<a href="https://github.com/robjhyndman/demography/issues/62" class="external-link">#62</a>).</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="2.0.1" id="demography-201">demography 2.0.1<a class="anchor" aria-label="anchor" href="#demography-201"></a></h2><p class="text-muted">CRAN release: 2025-10-06</p>
 <ul><li>Updated HMDHFDplus dependency to v2.08+</li>

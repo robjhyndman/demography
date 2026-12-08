@@ -2,6 +2,12 @@
 
 ## demography (development version)
 
+- [`smooth.demogdata()`](../reference/smooth.demogdata.md) now smooths
+  mortality rates by Poisson likelihood when `weight = TRUE`, so cells
+  with no deaths are kept in the fit rather than dropped. Previously the
+  smoothed rates of small populations were biased upwards
+  ([\#62](https://github.com/robjhyndman/demography/issues/62)).
+
 ## demography 2.0.1
 
 CRAN release: 2025-10-06

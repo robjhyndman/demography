@@ -104,8 +104,9 @@ The value of `method` determines the type of smoothing used.
 
   Weighted regression B-splines with a concavity constraint. Smoothness
   controlled by `lambda`. Methodology based on He and Ng (1999). Code
-  calls [`cobs`](https://rdrr.io/pkg/cobs/man/cobs.html) for the basic
-  computations.
+  calls
+  [`cobs`](https://r-forge.r-project.org/R/?group_id=846/reference/cobs.html)
+  for the basic computations.
 
 - method="spline":
 
@@ -117,6 +118,12 @@ The value of `method` determines the type of smoothing used.
   Weighted locally quadratic regression. Smoothness controlled by span.
   Code calls [`loess`](https://rdrr.io/r/stats/loess.html) for the basic
   computations.
+
+For mortality data with `weight=TRUE`, the log rates are smoothed by
+maximising the Poisson likelihood of the deaths (rate times population)
+given the population exposures, using penalized iteratively reweighted
+least squares around the chosen smoother. Cells with no deaths are
+therefore retained in the fit.
 
 ## Author
 

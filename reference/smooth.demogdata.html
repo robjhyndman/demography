@@ -125,7 +125,7 @@ variances of the estimated smooth curves.</p>
 
     <dt>method="cspline"</dt>
 <dd><p>Weighted regression B-splines with a concavity constraint. Smoothness controlled by <code>lambda</code>.
-      Methodology based on He and Ng (1999). Code calls <code><a href="https://rdrr.io/pkg/cobs/man/cobs.html" class="external-link">cobs</a></code> for the basic computations.</p></dd>
+      Methodology based on He and Ng (1999). Code calls <code><a href="https://r-forge.r-project.org/R/?group_id=846/reference/cobs.html" class="external-link">cobs</a></code> for the basic computations.</p></dd>
 
     <dt>method="spline"</dt>
 <dd><p>Unconstrained weighted penalized regression splines. Equivalent to "mspline" but with <code>b=Inf</code>.</p></dd>
@@ -135,7 +135,10 @@ variances of the estimated smooth curves.</p>
       <code><a href="https://rdrr.io/r/stats/loess.html" class="external-link">loess</a></code> for the basic computations.</p></dd>
 
 
-</dl></div>
+</dl><p>For mortality data with <code>weight=TRUE</code>, the log rates are smoothed by maximising the Poisson likelihood of the
+deaths (rate times population) given the population exposures, using penalized iteratively reweighted least squares
+around the chosen smoother. Cells with no deaths are therefore retained in the fit.</p>
+    </div>
     <div class="section level2">
     <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>
     <p>Rob J Hyndman</p>
