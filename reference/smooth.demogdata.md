@@ -104,9 +104,8 @@ The value of `method` determines the type of smoothing used.
 
   Weighted regression B-splines with a concavity constraint. Smoothness
   controlled by `lambda`. Methodology based on He and Ng (1999). Code
-  calls
-  [`cobs`](https://r-forge.r-project.org/R/?group_id=846/reference/cobs.html)
-  for the basic computations.
+  calls [`cobs`](https://rdrr.io/pkg/cobs/man/cobs.html) for the basic
+  computations.
 
 - method="spline":
 
