@@ -31,6 +31,9 @@
 #' @keywords models
 #' @export
 simulate.fmforecast <- function(object, nsim = 100, seed = NULL, bootstrap = FALSE, adjust.modelvar = TRUE, ...) {
+  if (!is.null(seed)) {
+    set.seed(seed)
+  }
   n <- length(object$model$year)
   p <- length(object$age)
   h <- length(object$year)
@@ -91,7 +94,11 @@ simulate.fmforecast <- function(object, nsim = 100, seed = NULL, bootstrap = FAL
 
 #' @rdname simulate.fmforecast
 #' @export
-simulate.fmforecast2 <- function(object, ...) {
+simulate.fmforecast2 <- function(object, seed = NULL, ...) {
+  # Set the seed once here, so the components do not reuse the same random numbers
+  if (!is.null(seed)) {
+    set.seed(seed)
+  }
   is.mortality <- (object$ratio[[1]]$type == "mortality")
   output <- unclass(object) # Just to retain same list structure
   if (is.element("product", names(object))) # Assume coherent model
