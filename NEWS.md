@@ -7,6 +7,7 @@
 - Now requires forecast 9.1.0 or later, whose `arfima()` no longer returns a non-stationary AR part when MLE fails. Such models came up in the ratio models of `coherentfdm()` forecasts: they gave point forecasts, but `simulate()` stopped with "'ar' part of model is not stationary" (#63).
 - `simulate()` for functional model forecasts now uses its `seed` argument, which was documented but ignored. For coherent forecasts the seed is set once, so the product and ratio simulations do not share random numbers (#65).
 - `simulate()` no longer fails when a coefficient of a functional model is nearly constant and so has a constant forecast; such coefficients are now simulated without noise (#65).
+- `lca(chooseperiod = TRUE)`, and so `bms()`, now return fitted values and residuals of the type set by `restype`; previously they were always log rates. The returned `call` is now the user's call rather than the internal refit over the chosen period (@HoxD, #56).
 
 # demography 2.0.1
 

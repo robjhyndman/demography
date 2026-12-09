@@ -113,3 +113,13 @@ test_that("findroot() returns NA instead of stopping when every method fails", {
   expect_equal(as.numeric(root), 2, tolerance = 1e-4)
   expect_true(attr(root, "converged"))
 })
+
+test_that("lca(chooseperiod = TRUE) keeps restype and the user's call (#56)", {
+  for (method in c("bai", "bms")) {
+    fit <- suppressWarnings(lca(fr.mort, chooseperiod = TRUE, breakmethod = method, restype = "deaths"))
+    ref <- suppressWarnings(lca(fr.mort, years = fit$year, restype = "deaths"))
+    expect_equal(fitted(fit)$y, fitted(ref)$y)
+    expect_equal(residuals(fit)$y, residuals(ref)$y)
+    expect_true(fit$call$chooseperiod)
+  }
+})
