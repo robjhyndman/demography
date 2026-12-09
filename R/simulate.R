@@ -75,7 +75,13 @@ simulate.fmforecast <- function(object, nsim = 100, seed = NULL, bootstrap = FAL
         if (inherits(mod, "forecast")) {
           mod <- mod$model
         }
-        output[, , i] <- output[, , i] + object$model$basis[, j] %*% matrix(simulate(mod, nsim = h, bootstrap = bootstrap, future = TRUE), nrow = 1)
+        if (is.list(mod) && identical(mod[[1]], "Constant")) {
+          # ftsa stores a nearly constant coefficient as list("Constant", value)
+          sim <- rep(mod[[2]], h)
+        } else {
+          sim <- simulate(mod, nsim = h, bootstrap = bootstrap, future = TRUE)
+        }
+        output[, , i] <- output[, , i] + object$model$basis[, j] %*% matrix(sim, nrow = 1)
       }
     }
     output[, , i] <- output[, , i] + resids[, sample(ridx, h, replace = TRUE)]

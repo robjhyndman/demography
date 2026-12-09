@@ -6,6 +6,7 @@
 - `lca(adjust = "dt")` and `lca(adjust = "e0")` now record the years in which no k_t reproduces the observed deaths (or life expectancy) in a new component `adjust.failed`, with the k_t used and the relative difference left, and give one summary warning instead of one per year. If no value can be found for a year, the unadjusted k_t is used instead of stopping with "Unable to find root". The "Inf replaced by maximum positive value" warnings from the search are no longer shown (#64).
 - Now requires forecast 9.1.0 or later, whose `arfima()` no longer returns a non-stationary AR part when MLE fails. Such models came up in the ratio models of `coherentfdm()` forecasts: they gave point forecasts, but `simulate()` stopped with "'ar' part of model is not stationary" (#63).
 - `simulate()` for functional model forecasts now uses its `seed` argument, which was documented but ignored. For coherent forecasts the seed is set once, so the product and ratio simulations do not share random numbers (#65).
+- `simulate()` no longer fails when a coefficient of a functional model is nearly constant and so has a constant forecast; such coefficients are now simulated without noise (#65).
 
 # demography 2.0.1
 
