@@ -14,7 +14,7 @@
   ...
 )
 
-\method{simulate}{fmforecast2}(object, seed = NULL, ...)
+\method{simulate}{fmforecast2}(object, nsim = 100, seed = NULL, ...)
 }
 \arguments{
 \item{object}{Object of class \code{fmforecast}. Typically, this is output from \code{\link{forecast.fdm}}.}

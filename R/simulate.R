@@ -100,7 +100,7 @@ simulate.fmforecast <- function(object, nsim = 100, seed = NULL, bootstrap = FAL
 
 #' @rdname simulate.fmforecast
 #' @export
-simulate.fmforecast2 <- function(object, seed = NULL, ...) {
+simulate.fmforecast2 <- function(object, nsim = 100, seed = NULL, ...) {
   # Set the seed once here, so the components do not reuse the same random numbers
   if (!is.null(seed)) {
     set.seed(seed)
@@ -109,10 +109,10 @@ simulate.fmforecast2 <- function(object, seed = NULL, ...) {
   output <- unclass(object) # Just to retain same list structure
   if (is.element("product", names(object))) # Assume coherent model
     {
-      output$product <- simulate(object$product, ...)
+      output$product <- simulate(object$product, nsim = nsim, ...)
       for (i in 1:length(object$ratio))
       {
-        output$ratio[[i]] <- simulate(object$ratio[[i]], ...)
+        output$ratio[[i]] <- simulate(object$ratio[[i]], nsim = nsim, ...)
         if (is.mortality) {
           output[[i]] <- output$product * output$ratio[[i]]
         } else {
@@ -121,7 +121,7 @@ simulate.fmforecast2 <- function(object, seed = NULL, ...) {
       }
     } else {
     for (i in 1:length(object)) {
-      output[[i]] <- simulate(object[[i]], ...)
+      output[[i]] <- simulate(object[[i]], nsim = nsim, ...)
     }
   }
   return(output)
