@@ -140,8 +140,11 @@ parameter = 1.</p></dd>
 
 
 <dt id="arg-interpolate">interpolate<a class="anchor" aria-label="anchor" href="#arg-interpolate"></a></dt>
-<dd><p>If TRUE, it will estimate any zero mortality or fertility
-rates using the same age group from nearby years.</p></dd>
+<dd><p>If TRUE, it will estimate any zero or missing mortality
+or fertility rates using the same age group from nearby years. Ages with
+no positive rate in any year are then estimated in each year by
+interpolating log rates between the nearest ages with data (or, at the
+youngest and oldest ages, by the rate of the nearest age with data).</p></dd>
 
 </dl></div>
     <div class="section level2">

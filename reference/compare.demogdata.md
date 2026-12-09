@@ -52,9 +52,10 @@ compare.demogdata(
 
 - interpolate:
 
-  If TRUE, all zeros in data are replaced by interpolated estimates when
-  computing the error measures on the log scale. Error measures on the
-  original (rate) scale are unchanged.
+  If TRUE, all zero or missing values in data are replaced by
+  interpolated estimates (as in [`lca`](lca.md)) when computing the
+  error measures on the log scale. Error measures on the original (rate)
+  scale are unchanged.
 
 ## Value
 

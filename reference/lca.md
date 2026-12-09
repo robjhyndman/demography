@@ -97,8 +97,11 @@ bms(
 
 - interpolate:
 
-  If TRUE, it will estimate any zero mortality or fertility rates using
-  the same age group from nearby years.
+  If TRUE, it will estimate any zero or missing mortality or fertility
+  rates using the same age group from nearby years. Ages with no
+  positive rate in any year are then estimated in each year by
+  interpolating log rates between the nearest ages with data (or, at the
+  youngest and oldest ages, by the rate of the nearest age with data).
 
 ## Value
 

@@ -10,6 +10,12 @@
 - `smooth.demogdata(method = "msplinecobs")` is deprecated; use
   `method = "mspline"` instead. Its least-absolute-deviation fits give
   biased rates when death counts are small.
+- `lca(interpolate = TRUE)` and `compare.demogdata(interpolate = TRUE)`
+  no longer fail when an age has no positive rate in any year (for
+  example, no exposure or no deaths). Such ages are now estimated from
+  neighbouring ages, with a warning naming them. Without interpolation,
+  [`lca()`](../reference/lca.md) stops with an error naming the empty
+  ages ([\#5](https://github.com/robjhyndman/demography/issues/5)).
 
 ## demography 2.0.1
 

@@ -38,6 +38,8 @@
 <code><a href="../reference/smooth.demogdata.html">smooth.demogdata()</a></code> now smooths mortality rates by Poisson likelihood when <code>weight = TRUE</code>, so cells with no deaths are kept in the fit rather than dropped. Previously the smoothed rates of small populations were biased upwards (<a href="https://github.com/robjhyndman/demography/issues/62" class="external-link">#62</a>).</li>
 <li>
 <code>smooth.demogdata(method = "msplinecobs")</code> is deprecated; use <code>method = "mspline"</code> instead. Its least-absolute-deviation fits give biased rates when death counts are small.</li>
+<li>
+<code>lca(interpolate = TRUE)</code> and <code>compare.demogdata(interpolate = TRUE)</code> no longer fail when an age has no positive rate in any year (for example, no exposure or no deaths). Such ages are now estimated from neighbouring ages, with a warning naming them. Without interpolation, <code><a href="../reference/lca.html">lca()</a></code> stops with an error naming the empty ages (<a href="https://github.com/robjhyndman/demography/issues/5" class="external-link">#5</a>).</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="2.0.1" id="demography-201">demography 2.0.1<a class="anchor" aria-label="anchor" href="#demography-201"></a></h2><p class="text-muted">CRAN release: 2025-10-06</p>
