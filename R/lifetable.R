@@ -418,7 +418,7 @@ as.data.frame.lifetable <- function(x, ...) {
   if (x$type == "period") {
     year <- x$year
   } else {
-    year <- as.numeric(colnames(x$ex))
+    year <- as.numeric(sub(" age .*", "", colnames(x$ex)))
   }
   outlist <- vector(length = ny, mode = "list")
   for (i in seq(ny)) {
