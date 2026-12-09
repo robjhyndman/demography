@@ -54,6 +54,12 @@ But if \code{ages} is a vector of values, then the cohorts are taken to be of th
 For example, if \code{ages=0} then lifetables of the birth cohorts for all years in \code{years} are computed. On the other hand,
 if \code{ages=0:100} and \code{years=1950:2010}, then lifetables of each age cohort in 1950 are computed.
 
+When \code{data} is a forecast from \code{\link{forecast.fdm}} or \code{\link{forecast.lca}} and \code{type="cohort"},
+the cohorts are followed back into the historical data to which the model was fitted. So the cohort mortality rates
+(\code{mx}) are observed rates for years up to the end of the data, and forecast rates after that.
+By default, the cohorts are then the age cohorts in the first forecast year. Use \code{years} to choose others.
+For coherent forecasts from \code{\link{forecast.fdmpr}}, pass one component, such as \code{fcast$male}.
+
 In all cases, \eqn{q_x = m_x/(1+[(1-a_x)m_x])}{qx = mx/(1 + ((1-ax) * mx))} as per Chiang (1984).
 
 Warning: the code has only been tested for data based on single-year age groups.
@@ -73,6 +79,11 @@ france.clt <- lifetable(fr.mort, type = "cohort", age = 0, years = 1900:1910)
 
 # Partial cohort lifetables for 1950
 lifetable(fr.mort, years = 1950)
+
+# Cohort lifetable of those born in 1950, observed rates to 2006 then forecasts
+france.fcast50 <- forecast(france.LC, h = 50)
+lt1950 <- lifetable(france.fcast50, type = "cohort", ages = 0, years = 1950)
+lt1950$qx
 }
 \references{
 Chiang CL. (1984) \emph{The life table and its applications}. Robert E Krieger Publishing Company: Malabar.

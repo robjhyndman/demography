@@ -9,6 +9,7 @@
 - `simulate()` no longer fails when a coefficient of a functional model is nearly constant and so has a constant forecast; such coefficients are now simulated without noise (#65).
 - `lca(chooseperiod = TRUE)`, and so `bms()`, now return fitted values and residuals of the type set by `restype`; previously they were always log rates. The returned `call` is now the user's call rather than the internal refit over the chosen period (@HoxD, #56).
 - `pop.sim()` now labels each simulated year by the year of the population it gives. The first simulated population follows `firstyearpop`, so it is now labelled one year later than before. The female array is now also labelled by year; previously its columns were numbered `1:h` (#30).
+- `lifetable(type = "cohort")` applied to a forecast from `forecast.fdm()` or `forecast.lca()` now follows each cohort back into the historical data the model was fitted to. The cohort tables then hold observed mortality rates up to the last year of data and forecast rates after, so cohorts born before the forecast period can be completed (#17).
 - Printing a cohort lifetable, or converting it to a data frame, no longer gives `NA` years with a coercion warning.
 - `pop.sim()` without fertility forecasts no longer returns `NaN` populations after the first year.
 

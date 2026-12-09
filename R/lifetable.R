@@ -12,6 +12,12 @@
 #' For example, if \code{ages=0} then lifetables of the birth cohorts for all years in \code{years} are computed. On the other hand,
 #' if \code{ages=0:100} and \code{years=1950:2010}, then lifetables of each age cohort in 1950 are computed.
 #'
+#' When \code{data} is a forecast from \code{\link{forecast.fdm}} or \code{\link{forecast.lca}} and \code{type="cohort"},
+#' the cohorts are followed back into the historical data to which the model was fitted. So the cohort mortality rates
+#' (\code{mx}) are observed rates for years up to the end of the data, and forecast rates after that.
+#' By default, the cohorts are then the age cohorts in the first forecast year. Use \code{years} to choose others.
+#' For coherent forecasts from \code{\link{forecast.fdmpr}}, pass one component, such as \code{fcast$male}.
+#'
 #' In all cases, \eqn{q_x = m_x/(1+[(1-a_x)m_x])}{qx = mx/(1 + ((1-ax) * mx))} as per Chiang (1984).
 #'
 #' Warning: the code has only been tested for data based on single-year age groups.
@@ -63,6 +69,11 @@
 #'
 #' # Partial cohort lifetables for 1950
 #' lifetable(fr.mort, years = 1950)
+#'
+#' # Cohort lifetable of those born in 1950, observed rates to 2006 then forecasts
+#' france.fcast50 <- forecast(france.LC, h = 50)
+#' lt1950 <- lifetable(france.fcast50, type = "cohort", ages = 0, years = 1950)
+#' lt1950$qx
 #' @keywords models
 #' @export
 lifetable <- function(
@@ -78,14 +89,22 @@ lifetable <- function(
   if (!is.el(series, names(data$rate))) {
     stop(paste("Series", series, "not found"))
   }
-  if (is.na(sum(match(years, data$year)))) {
-    stop("Years not present in data")
-  }
   sex <- series
   if (sex != "female" & sex != "male" & sex != "total") {
     if (is.element("model", names(data))) {
       sex <- names(data$model)[4]
     }
+  }
+  if (type == "cohort" && is.element("fmforecast", class(data))) {
+    # Follow cohorts back into the data the model was fitted to
+    force(years)
+    force(ages)
+    force(max.age)
+    data <- forecast_history(data, add.forecast = TRUE, series = series)
+    names(data$rate) <- series
+  }
+  if (is.na(sum(match(years, data$year)))) {
+    stop("Years not present in data")
   }
   na <- length(data$age)
   if (na > 4) {
@@ -446,6 +465,37 @@ print.lifetable <- function(x, digits = 4, ...) {
   invisible(out)
 }
 
+# Historical rates of the model behind a mortality forecast, as a demogdata
+# object. With add.forecast = TRUE, the forecast rates follow the historical
+# ones, as needed to follow cohorts from the past into the forecast period.
+# Future populations repeat the last observed year.
+forecast_history <- function(data, add.forecast = FALSE, series = 1) {
+  hdata <- list(
+    year = data$model$year, age = data$model$age,
+    type = data$type, label = data$model$label, lambda = data$lambda
+  )
+  hdata$rate <- list(data$model[[4]])
+  if (min(hdata$rate[[1]], na.rm = TRUE) < 0 | !is.null(data$model$ratio)) { # Transformed
+    hdata$rate <- list(InvBoxCox(hdata$rate[[1]], data$lambda))
+  }
+  if (add.forecast) {
+    hdata$year <- c(hdata$year, data$year)
+    hdata$rate <- list(cbind(hdata$rate[[1]], data$rate[[series]]))
+  }
+  names(hdata$rate) <- names(data$model)[4]
+  if (!is.null(data$model$pop)) {
+    hdata$pop <- list(data$model$pop)
+    names(hdata$pop) <- names(hdata$rate)
+    if (add.forecast) {
+      n <- ncol(hdata$pop[[1]])
+      h <- length(hdata$year) - n
+      hdata$pop[[1]] <- cbind(hdata$pop[[1]], matrix(rep(hdata$pop[[1]][, n], h), nrow = nrow(hdata$pop[[1]]), ncol = h))
+    }
+  }
+  class(hdata) <- "demogdata"
+  hdata
+}
+
 # Compute expected age from single year mortality rates
 get.e0 <- function(x, agegroup, sex, startage = 0) {
   lt(x, startage, agegroup, sex)$ex[1]
@@ -531,30 +581,7 @@ flife.expectancy <- function(
     if (data$type != "mortality") {
       stop("data not a mortality object")
     }
-    hdata <- list(
-      year = data$model$year, age = data$model$age,
-      type = data$type, label = data$model$label, lambda = data$lambda
-    )
-    hdata$rate <- list(data$model[[4]])
-    if (min(hdata$rate[[1]], na.rm = TRUE) < 0 | !is.null(data$model$ratio)) { # Transformed
-      hdata$rate <- list(InvBoxCox(hdata$rate[[1]], data$lambda))
-    }
-    if (type == "cohort") {
-      hdata$year <- c(hdata$year, data$year)
-      hdata$rate <- list(cbind(hdata$rate[[1]], data$rate[[1]]))
-    }
-    names(hdata$rate) <- names(data$model)[4]
-    if (!is.null(data$model$pop)) {
-      hdata$pop <- list(data$model$pop)
-      names(hdata$pop) <- names(hdata$rate)
-      if (type == "cohort") # Add bogus population for future years
-        {
-          n <- ncol(hdata$pop[[1]])
-          h <- length(hdata$year) - n
-          hdata$pop[[1]] <- cbind(hdata$pop[[1]], matrix(rep(hdata$pop[[1]][, n], h), nrow = nrow(hdata$pop[[1]]), ncol = h))
-        }
-    }
-    class(hdata) <- "demogdata"
+    hdata <- forecast_history(data, add.forecast = (type == "cohort"))
     # Fix missing values. Why are they there?
     hdata$rate[[1]][is.na(hdata$rate[[1]])] <- 1 - 1e-5
     if (is.null(max.age)) {

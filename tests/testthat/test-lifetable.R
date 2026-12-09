@@ -8,3 +8,39 @@ test_that("cohort lifetables report their years", {
   expect_equal(unique(df$year), 1950)
   expect_equal(df$x[!duplicated(df$x)][1], 60)
 })
+
+test_that("cohort lifetables from a forecast use the historical rates first", {
+  fit <- lca(fr.mort, series = "male", adjust = "none")
+  fc <- forecast(fit, h = 50)
+  lt <- lifetable(fc, type = "cohort", ages = 0, years = 1950)
+
+  # Same as stitching the data and forecast together by hand
+  all <- combine.demogdata(extract.years(fr.mort, fit$year), fc)
+  lt2 <- lifetable(all, series = "male", type = "cohort", ages = 0, years = 1950)
+  expect_equal(lt$mx, lt2$mx)
+  expect_equal(lt$qx, lt2$qx)
+  expect_equal(lt$ex, lt2$ex)
+
+  # Observed rates up to the last year of data, forecasts after
+  last <- max(fr.mort$year)
+  obs <- (1950 + 0:100) <= last
+  expect_equal(
+    unname(lt$mx[obs, 1]),
+    unname(fr.mort$rate$male[cbind(1:sum(obs), match(1950 + which(obs) - 1, fr.mort$year))])
+  )
+  expect_false(anyNA(lt$mx[, 1]))
+
+  # Default cohorts: the ages in the first forecast year
+  # (the youngest cannot be followed to max.age within 50 years)
+  expect_warning(ltd <- lifetable(fc, type = "cohort"), "Insufficient data")
+  expect_equal(colnames(ltd$ex)[1], paste(min(fc$year), "age 0"))
+})
+
+test_that("cohort lifetables work for other series of a forecast", {
+  fc <- forecast(lca(fr.mort, series = "female", adjust = "none"), h = 50)
+  lt <- lifetable(fc, series = "upper", type = "cohort", ages = 0, years = 1950)
+  ltm <- lifetable(fc, type = "cohort", ages = 0, years = 1950)
+  obs <- (1950 + 0:100) <= max(fr.mort$year)
+  expect_equal(lt$mx[obs, 1], ltm$mx[obs, 1])
+  expect_true(all(lt$mx[!obs, 1] >= ltm$mx[!obs, 1]))
+})
