@@ -10,3 +10,4 @@ Makefile
 ^pkgdown$
 _pkgdown.yml
 ^CRAN-SUBMISSION$
+^tasks$
