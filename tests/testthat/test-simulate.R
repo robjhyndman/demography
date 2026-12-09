@@ -29,3 +29,13 @@ test_that("simulate() handles a constant coefficient (#65)", {
   sim <- simulate(fc, nsim = 4, seed = 1, adjust.modelvar = FALSE)
   expect_equal(log(sim), log(sim0) + 0.5 * fc$model$basis[, 3])
 })
+
+test_that("pop.sim() labels each simulated population by its year (#30)", {
+  mort <- extract.years(fr.sm, 1957:2005)
+  fc <- forecast(coherentfdm(mort, order1 = 2, order2 = 1), h = 3)
+  set.seed(1)
+  sim <- pop.sim(fc, firstyearpop = fr.sm, N = 2)
+  # Starts from the 2006 population, so the first simulated year is 2007
+  expect_identical(dimnames(sim$male)[[2]], c("2007", "2008", "2009"))
+  expect_identical(dimnames(sim$female)[[2]], dimnames(sim$male)[[2]])
+})

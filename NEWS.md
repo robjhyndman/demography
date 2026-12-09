@@ -8,6 +8,7 @@
 - `simulate()` for functional model forecasts now uses its `seed` argument, which was documented but ignored. For coherent forecasts the seed is set once, so the product and ratio simulations do not share random numbers (#65).
 - `simulate()` no longer fails when a coefficient of a functional model is nearly constant and so has a constant forecast; such coefficients are now simulated without noise (#65).
 - `lca(chooseperiod = TRUE)`, and so `bms()`, now return fitted values and residuals of the type set by `restype`; previously they were always log rates. The returned `call` is now the user's call rather than the internal refit over the chosen period (@HoxD, #56).
+- `pop.sim()` now labels each simulated year by the year of the population it gives. The first simulated population follows `firstyearpop`, so it is now labelled one year later than before. The female array is now also labelled by year; previously its columns were numbered `1:h` (#30).
 
 # demography 2.0.1
 

@@ -298,7 +298,8 @@ pop.sim <- function(mort, fert = NULL, mig = NULL, firstyearpop, N = 100, mfrati
     }
   }
   # Set up names of years
-  dimnames(pop.m)[[2]] <- dimnames(pop.m)[[2]] <- firstyr + (1:h) - 1
+  # Step j applies year (firstyr + j - 1) rates, giving population at firstyr + j
+  dimnames(pop.m)[[2]] <- dimnames(pop.f)[[2]] <- firstyr + (1:h)
 
   # Return all sample paths
   return(list(male = pop.m, female = pop.f))
