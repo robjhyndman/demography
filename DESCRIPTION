@@ -9,7 +9,7 @@ Depends:
   R (>= 3.4), 
   forecast (>= 9.1.0)
 Imports: 
-  ftsa (>= 4.8), 
+  ftsa (>= 6.4), 
   rainbow, 
   cobs, 
   mgcv, 
