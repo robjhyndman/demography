@@ -31,8 +31,8 @@ compare.demogdata(
 \item{years}{Years to use in comparison. Default is to use all available
 years that are common between data and forecast.}
 
-\item{interpolate}{If TRUE, all zeros in data are replaced by interpolated
-estimates when computing the error measures on the log scale. Error
+\item{interpolate}{If TRUE, all zero or missing values in data are replaced
+by interpolated estimates (as in \code{\link{lca}}) when computing the error measures on the log scale. Error
 measures on the original (rate) scale are unchanged.}
 }
 \value{

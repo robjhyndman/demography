@@ -43,8 +43,11 @@
 #'   parameter = 1.
 #' @param restype method to use for calculating residuals. Possibilities are
 #'   \dQuote{logrates}, \dQuote{rates} and \dQuote{deaths}.
-#' @param interpolate If TRUE, it will estimate any zero mortality or fertility
-#'   rates using the same age group from nearby years.
+#' @param interpolate If TRUE, it will estimate any zero or missing mortality
+#'   or fertility rates using the same age group from nearby years. Ages with
+#'   no positive rate in any year are then estimated in each year by
+#'   interpolating log rates between the nearest ages with data (or, at the
+#'   youngest and oldest ages, by the rate of the nearest age with data).
 #'
 #' @return Object of class \dQuote{lca} with the following components:
 #' \item{label}{Name of region}
@@ -137,14 +140,7 @@ lca <- function(
 
   # Interpolate where rates are zero
   if (interpolate) {
-    # Remove missing values
-    mx[is.na(mx)] <- 0
-    if (sum(abs(mx) < 1e-9, na.rm = TRUE) > 0) {
-      warning("Replacing zero values with estimates")
-      for (i in 1:n) {
-        mx[i, ] <- fill.zero(mx[i, ])
-      }
-    }
+    mx <- fill.zero.matrix(mx, ages)
   }
 
   # Transpose data and get deaths and logrates
@@ -157,8 +153,12 @@ lca <- function(
 
   # Do SVD
   ax <- apply(logrates, 2, mean, na.rm = TRUE) # ax is mean of logrates by column
-  if (sum(ax < -1e9) > 0) {
-    stop(sprintf("Some %s rates are zero.\n Try reducing the maximum age or setting interpolate=TRUE.", data$type))
+  empty <- is.na(ax)
+  if (any(empty)) {
+    stop(sprintf(
+      "No positive %s rates in any year at %s.\n Try reducing the maximum age or setting interpolate=TRUE.",
+      data$type, age.list(ages[empty])
+    ))
   }
   clogrates <- sweep(logrates, 2, ax) # central log rates (with ax subtracted) (dimensions m*n)
   svd.mx <- svd(clogrates)
@@ -629,6 +629,46 @@ newroot <- function(FUN, guess, ...) {
   return(junk$estimate)
 }
 
+
+# Replace zero and missing rates in a matrix (ages x years) with estimates.
+# Ages with some positive rates are interpolated over years; ages with none
+# are then interpolated over ages on the log scale in each year.
+fill.zero.matrix <- function(mx, ages) {
+  mx[is.na(mx)] <- 0
+  zero <- abs(mx) < 1e-9
+  if (!any(zero)) {
+    return(mx)
+  }
+  empty <- rowSums(!zero) == 0
+  if (all(empty)) {
+    stop("No positive rates at any age, so zero rates cannot be estimated.")
+  }
+  msg <- "Replacing zero values with estimates"
+  if (any(empty)) {
+    msg <- sprintf(
+      "%s. No positive rates in any year at %s; estimating them from neighbouring ages.",
+      msg, age.list(ages[empty])
+    )
+  }
+  warning(msg, call. = FALSE)
+  for (i in which(!empty)) {
+    mx[i, ] <- fill.zero(mx[i, ])
+  }
+  if (any(empty)) {
+    if (sum(!empty) == 1L) {
+      mx[empty, ] <- rep(mx[!empty, ], each = sum(empty))
+    } else {
+      for (j in seq_len(ncol(mx))) {
+        mx[empty, j] <- exp(stats::approx(ages[!empty], log(mx[!empty, j]), ages[empty], rule = 2)$y)
+      }
+    }
+  }
+  mx
+}
+
+age.list <- function(ages) {
+  paste0(if (length(ages) == 1L) "age " else "ages ", paste(ages, collapse = ", "))
+}
 
 # Replace zeros with interpolated values
 fill.zero <- function(x, method = "constant") {

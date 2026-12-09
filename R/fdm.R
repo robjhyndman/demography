@@ -584,8 +584,8 @@ ftsaMISE <- function(actual, estimate, neval = 1000) {
 #' @param max.age Upper age to use for comparison.
 #' @param years Years to use in comparison. Default is to use all available
 #'   years that are common between data and forecast.
-#' @param interpolate If TRUE, all zeros in data are replaced by interpolated
-#'   estimates when computing the error measures on the log scale. Error
+#' @param interpolate If TRUE, all zero or missing values in data are replaced
+#'   by interpolated estimates (as in \code{\link{lca}}) when computing the error measures on the log scale. Error
 #'   measures on the original (rate) scale are unchanged.
 #'
 #' @return Object of class "errorfdm" with the following components:
@@ -637,15 +637,9 @@ compare.demogdata <- function(
   ages <- subdata$age
   mx <- get.series(subdata$rate, series)
   fmx <- get.series(forecast$rate, series)
-  n <- nrow(mx)
   log.mx <- BoxCox(mx, data$lambda)
   if (interpolate) {
-    if (sum(abs(mx) < 1e-09) > 0) {
-      warning("Replacing zero values with estimates")
-    }
-    for (i in 1:n) {
-      log.mx[i, ] <- BoxCox(fill.zero(mx[i, ]), data$lambda)
-    }
+    log.mx <- BoxCox(fill.zero.matrix(mx, ages), data$lambda)
   }
   junka <- fdmMISE(log.mx, BoxCox(fmx, forecast$lambda), ages, years)
   junkb <- fdmMISE(mx, fmx, ages, years)
