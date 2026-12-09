@@ -29,4 +29,7 @@ URL: https://pkg.robjhyndman.com/demography/, https://github.com/robjhyndman/dem
 BugReports: https://github.com/robjhyndman/demography/issues
 License: GPL (>= 3)
 Encoding: UTF-8
-RoxygenNote: 7.3.3
+Suggests: 
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.1
