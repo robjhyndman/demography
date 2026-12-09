@@ -39,3 +39,14 @@ test_that("pop.sim() labels each simulated population by its year (#30)", {
   expect_identical(dimnames(sim$male)[[2]], c("2007", "2008", "2009"))
   expect_identical(dimnames(sim$female)[[2]], dimnames(sim$male)[[2]])
 })
+
+test_that("pop.sim() works without fertility forecasts", {
+  mort <- extract.years(fr.sm, 1957:2005)
+  fc <- forecast(coherentfdm(mort, order1 = 2, order2 = 1), h = 3)
+  set.seed(1)
+  expect_no_warning(sim <- pop.sim(fc, firstyearpop = fr.sm, N = 2))
+  expect_false(anyNA(sim$male))
+  expect_false(anyNA(sim$female))
+  # With no births, each cohort only ages, so age 0 stays empty
+  expect_true(all(sim$female["0", , ] == 0))
+})

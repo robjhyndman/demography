@@ -277,8 +277,10 @@ pop.sim <- function(mort, fert = NULL, mig = NULL, firstyearpop, N = 100, mfrati
       Em0 <- 0.5 * (Rm[1] + Rm20)
       Df0 <- rpois(1, Ef0 * mort.sim$female[1, j, i])
       Dm0 <- rpois(1, Em0 * mort.sim$male[1, j, i])
-      f0f <- cohDfB / (Ef0 * mort.sim$female[1, j, i])
-      f0m <- cohDmB / (Em0 * mort.sim$male[1, j, i])
+      # Share of infant deaths among births; 0 when no infant deaths are expected
+      # (e.g., no births and no population at age 0), avoiding 0/0
+      f0f <- if (Ef0 > 0) cohDfB / (Ef0 * mort.sim$female[1, j, i]) else 0
+      f0m <- if (Em0 > 0) cohDmB / (Em0 * mort.sim$male[1, j, i]) else 0
       cohDfB <- f0f * Df0
       cohDmB <- f0m * Dm0
 
