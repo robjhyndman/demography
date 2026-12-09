@@ -90,6 +90,11 @@ Object of class \dQuote{lca} with the following components:
 \item{varprop}{Proportion of variance explained by model.}
 \item{y}{The data stored as a functional time series object.}
 \item{mdev}{Mean deviance of total and base lack of fit, as described in Booth, Maindonald and Smith.}
+\item{adjust.failed}{Data frame of the years in which no \eqn{k_t} reproduces the
+  observed total deaths (\code{adjust = "dt"}) or life expectancy (\code{adjust = "e0"}),
+  with the \eqn{k_t} used and \code{reldiff}, the relative difference between the fitted
+  and observed values. The \eqn{k_t} used is the closest value found, or the unadjusted
+  \eqn{k_t} if none was. It has no rows when every year was adjusted.}
 }
 \description{
 Lee-Carter model of mortality or fertility rates. \code{lca} produces a

@@ -60,3 +60,56 @@ test_that("compare.demogdata() interpolates missing rates", {
   )
   expect_true(all(is.finite(err$mean.error[, "MSE"])))
 })
+
+# Deaths rise below age 73 and fall above it, and 1990 has 20% fewer deaths,
+# so no kt brings the fitted deaths in 1990 down to the observed total (#64)
+no_root_mortality <- function() {
+  ages <- 0:100
+  years <- 1961:2020
+  nt <- length(years)
+  m0 <- 0.0003 + exp(-10 + 0.1 * ages)
+  m0[1] <- 0.01
+  pop0 <- 10000 * exp(-cumsum(c(0, utils::head(m0, -1))))
+  trend <- ifelse(ages < 73, 0.02, -0.02)
+  rates <- sapply(seq_len(nt), function(t) m0 * exp(trend * (t - nt / 2)))
+  rates[, 30] <- 0.8 * rates[, 30]
+  pop <- matrix(pop0, length(ages), nt)
+  demogdata(rates, pop, ages, years, "mortality", "Synthetic", "female")
+}
+
+test_that("lca() records the years in which no kt reproduces the deaths", {
+  d <- no_root_mortality()
+  expect_warning(
+    fit <- lca(d, adjust = "dt"),
+    "No kt reproduces the observed deaths in 1 year \\(1990\\); fitted deaths differ by up to 24.4%"
+  )
+  expect_equal(fit$adjust.failed$year, 1990)
+  expect_equal(fit$adjust.failed$kt, unname(fit$kt[30]))
+  observed <- sum(d$rate$female[, 30] * d$pop$female[, 30])
+  fitted <- sum(exp(fit$ax + fit$kt[30] * fit$bx) * d$pop$female[, 30])
+  expect_equal(fit$adjust.failed$reldiff, fitted / observed - 1)
+})
+
+test_that("lca() records no failures when every year is adjusted", {
+  fit <- expect_no_warning(lca(fr.mort, max.age = 90))
+  expect_s3_class(fit$adjust.failed, "data.frame")
+  expect_equal(nrow(fit$adjust.failed), 0)
+})
+
+test_that("lca() keeps the unadjusted kt when no root search succeeds", {
+  d <- no_root_mortality()
+  unadjusted <- lca(d, adjust = "none")
+  local_mocked_bindings(findroot = function(...) structure(NA_real_, converged = FALSE))
+  expect_warning(fit <- lca(d, adjust = "dt"), "in 60 years")
+  expect_equal(fit$kt, unadjusted$kt)
+  expect_equal(fit$adjust.failed$year, d$year)
+})
+
+test_that("findroot() returns NA instead of stopping when every method fails", {
+  root <- findroot(function(p) stop("undefined"), guess = 0, margin = 1)
+  expect_true(is.na(root))
+  expect_false(attr(root, "converged"))
+  root <- findroot(function(p) p - 2, guess = 0, margin = 1)
+  expect_equal(as.numeric(root), 2, tolerance = 1e-4)
+  expect_true(attr(root, "converged"))
+})

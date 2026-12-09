@@ -62,6 +62,11 @@
 #' \item{varprop}{Proportion of variance explained by model.}
 #' \item{y}{The data stored as a functional time series object.}
 #' \item{mdev}{Mean deviance of total and base lack of fit, as described in Booth, Maindonald and Smith.}
+#' \item{adjust.failed}{Data frame of the years in which no \eqn{k_t} reproduces the
+#'   observed total deaths (\code{adjust = "dt"}) or life expectancy (\code{adjust = "e0"}),
+#'   with the \eqn{k_t} used and \code{reldiff}, the relative difference between the fitted
+#'   and observed values. The \eqn{k_t} used is the closest value found, or the unadjusted
+#'   \eqn{k_t} if none was. It has no rows when every year was adjusted.}
 #'
 #' @references Booth, H., Maindonald, J., and Smith, L. (2002) Applying Lee-Carter
 #' under conditions of variable mortality decline. \emph{Population Studies}, \bold{56}, 325-336.
@@ -178,6 +183,9 @@ lca <- function(
   ktse <- stats::predict(stats::lm(kt ~ x), se.fit = TRUE)$se.fit
   ktse[is.na(ktse)] <- 1
   agegroup <- ages[4] - ages[3]
+  # Relative difference left in the matched total (deaths or e0) in years
+  # where no kt reproduces it; NA where the adjustment succeeded
+  failed <- rep(NA_real_, m)
 
   if (adjust == "dxt") {
     options(warn = -1) # Prevent warnings on non-integer population values
@@ -202,7 +210,12 @@ lca <- function(
       } else {
         guess <- mean(c(ktadj[i - 1], kt[i]))
       }
-      ktadj[i] <- findroot(FUN, guess = guess, margin = 3 * ktse[i], ax = ax, bx = bx, popi = pop[i, ], Dt = sum(as.numeric(deaths[i, ])))
+      Dt <- sum(as.numeric(deaths[i, ]))
+      root <- findroot(FUN, guess = guess, margin = 3 * ktse[i], ax = ax, bx = bx, popi = pop[i, ], Dt = Dt)
+      ktadj[i] <- ifelse(is.na(root), kt[i], root)
+      if (!attr(root, "converged")) {
+        failed[i] <- -FUN(ktadj[i], Dt = Dt, ax = ax, bx = bx, popi = pop[i, ]) / Dt
+      }
       logdeathsadj[, i] <- z[, i] + bx * ktadj[i]
     }
   } else if (adjust == "e0") {
@@ -217,7 +230,11 @@ lca <- function(
       } else {
         guess <- mean(c(ktadj[i - 1], kt[i]))
       }
-      ktadj[i] <- findroot(FUN2, guess = guess, margin = 3 * ktse[i], e0i = e0[i], ax = ax, bx = bx, agegroup = agegroup, series = series, startage = startage)
+      root <- findroot(FUN2, guess = guess, margin = 3 * ktse[i], e0i = e0[i], ax = ax, bx = bx, agegroup = agegroup, series = series, startage = startage)
+      ktadj[i] <- ifelse(is.na(root), kt[i], root)
+      if (!attr(root, "converged")) {
+        failed[i] <- -FUN2(ktadj[i], e0i = e0[i], ax = ax, bx = bx, agegroup = agegroup, series = series, startage = startage) / e0[i]
+      }
     }
   } else if (adjust == "none") {
     ktadj <- kt
@@ -226,7 +243,6 @@ lca <- function(
   }
 
   kt <- ktadj
-
   # Find linear section of kt and refit
   if (chooseperiod) {
     if (breakmethod == "bai") {
@@ -258,6 +274,17 @@ lca <- function(
       dimnames(out$mdevs)[[2]] <- c("Mean deviance total", "Mean deviance base", "Mean deviance ratio")
       return(out)
     }
+  }
+
+  adjust.failed <- data.frame(year = year, kt = kt, reldiff = failed)[!is.na(failed), ]
+  rownames(adjust.failed) <- NULL
+  if (nrow(adjust.failed) > 0L) {
+    warning(sprintf(
+      "No kt reproduces the observed %s in %d year%s (%s); fitted %s differ by up to %.1f%%. See $adjust.failed.",
+      ifelse(adjust == "dt", "deaths", "life expectancy"), nrow(adjust.failed),
+      ifelse(nrow(adjust.failed) == 1L, "", "s"), paste(adjust.failed$year, collapse = ", "),
+      ifelse(adjust == "dt", "deaths", "life expectancies"), 100 * max(abs(adjust.failed$reldiff))
+    ), call. = FALSE)
   }
 
   # Estimate rates from fitted values and get residuals
@@ -318,6 +345,7 @@ lca <- function(
   output$call <- match.call()
   names(output$mdev) <- c("Mean deviance base", "Mean deviance total")
   output$adjust <- adjust
+  output$adjust.failed <- adjust.failed
   output$type <- data$type
   return(structure(output, class = "lca"))
 }
@@ -545,19 +573,23 @@ residuals.lca <- function(object, ...) {
 }
 
 
+# Find p with FUN(p, ...) = 0. The result has attribute "converged", which is
+# FALSE when no root was found: the result is then the value minimising FUN^2,
+# or NA if that minimisation failed too.
 findroot <- function(FUN, guess, margin, try = 1, ...) {
+  found <- function(root) structure(root, converged = TRUE)
   # First try in successively larger intervals around best guess
   for (i in 1:5)
   {
     rooti <- try(stats::uniroot(FUN, interval = guess + i * margin / 3 * c(-1, 1), ...), silent = TRUE)
     if (!inherits(rooti, "try-error")) {
-      return(rooti$root)
+      return(found(rooti$root))
     }
   }
   # No luck. Try really big intervals
   rooti <- try(stats::uniroot(FUN, interval = guess + 10 * margin * c(-1, 1), ...), silent = TRUE)
   if (!inherits(rooti, "try-error")) {
-    return(rooti$root)
+    return(found(rooti$root))
   }
 
   # Still no luck. Try guessing root using quadratic approximation
@@ -573,22 +605,13 @@ findroot <- function(FUN, guess, margin, try = 1, ...) {
   }
 
   # Finally try optimization
-  root <- try(newroot(FUN, guess, ...), silent = TRUE)
-  if (!inherits(root, "try-error")) {
-    return(root)
-  } else {
-    root <- try(newroot(FUN, guess - margin, ...), silent = TRUE)
+  for (start in guess + c(0, -1, 1) * margin) {
+    root <- try(newroot(FUN, start, ...), silent = TRUE)
+    if (!inherits(root, "try-error")) {
+      return(root)
+    }
   }
-  if (!inherits(root, "try-error")) {
-    return(root)
-  } else {
-    root <- try(newroot(FUN, guess + margin, ...), silent = TRUE)
-  }
-  if (!inherits(root, "try-error")) {
-    return(root)
-  } else {
-    stop("Unable to find root")
-  }
+  structure(NA_real_, converged = FALSE)
 }
 
 quadroot <- function(FUN, guess, margin, ...) {
@@ -617,16 +640,23 @@ quadroot <- function(FUN, guess, margin, ...) {
   return(root)
 }
 
-# Try finding root using minimization
+# Try finding root using minimization. Attribute "converged" is FALSE when
+# the minimum is not (close to) zero, so that the result is only the closest value.
 newroot <- function(FUN, guess, ...) {
   fred <- function(x, ...) {
     (FUN(x, ...)^2)
   }
-  junk <- stats::nlm(fred, guess, ...)
-  if (abs(junk$minimum) / fred(guess, ...) > 1e-6) {
-    warning("No root exists. Returning closest")
-  }
-  return(junk$estimate)
+  # nlm() warns each time FUN overflows during the search
+  junk <- withCallingHandlers(
+    stats::nlm(fred, guess, ...),
+    warning = function(w) {
+      if (grepl("Inf replaced", conditionMessage(w), fixed = TRUE)) {
+        invokeRestart("muffleWarning")
+      }
+    }
+  )
+  converged <- abs(junk$minimum) / fred(guess, ...) <= 1e-6
+  structure(junk$estimate, converged = isTRUE(converged))
 }
 
 
