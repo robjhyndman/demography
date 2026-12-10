@@ -30,6 +30,9 @@ BugReports: https://github.com/robjhyndman/demography/issues
 License: GPL (>= 3)
 Encoding: UTF-8
 Suggests: 
+    knitr,
+    rmarkdown,
     testthat (>= 3.0.0)
+VignetteBuilder: knitr
 Config/testthat/edition: 3
 Config/roxygen2/version: 8.1.1
