@@ -3,7 +3,7 @@
 \name{plot.fmforecast}
 \alias{plot.fmforecast}
 \alias{plot.lca}
-\title{Plot forecasts from a functional demographic modell}
+\title{Plot forecasts from a functional demographic model}
 \usage{
 \method{plot}{fmforecast}(
   x,

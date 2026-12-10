@@ -21,7 +21,7 @@
 
 \item{nsim}{Number of sample paths to simulate.}
 
-\item{seed}{Either NULL or an integer that will be used in a call to set.seed before simulating the time seriers.
+\item{seed}{Either NULL or an integer that will be used in a call to set.seed before simulating the time series.
 The default, NULL will not change the random generator state.}
 
 \item{bootstrap}{If TRUE, simulation uses resampled errors rather than normally distributed errors.}

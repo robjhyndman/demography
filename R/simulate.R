@@ -7,7 +7,7 @@
 #'
 #' @param object Object of class \code{fmforecast}. Typically, this is output from \code{\link{forecast.fdm}}.
 #' @param nsim Number of sample paths to simulate.
-#' @param seed Either NULL or an integer that will be used in a call to set.seed before simulating the time seriers.
+#' @param seed Either NULL or an integer that will be used in a call to set.seed before simulating the time series.
 #'   The default, NULL will not change the random generator state.
 #' @param bootstrap If TRUE, simulation uses resampled errors rather than normally distributed errors.
 #' @param adjust.modelvar If TRUE, will adjust the model variance by the ratio of the empirical and theoretical variances for one-step forecasts.

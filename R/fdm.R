@@ -376,7 +376,7 @@ print.fmforecast <- function(x, ...) {
 }
 
 
-#' Plot forecasts from a functional demographic modell
+#' Plot forecasts from a functional demographic model
 #'
 #' Type of plot depends on value of \code{plot.type}: \describe{
 #' \item{\code{plot.type="function"}}{produces a plot of the forecast
