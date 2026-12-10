@@ -322,10 +322,10 @@ forecast.fdm <- function(
       fcast$upper$y <- pmax(fcast$upper$y, 0.000000001)
     }
   } else if ("bootsamp" %in% names(fcast)) {
-    # Undo logs
-    fcast$mean$y <- exp(fcast$mean$y)
-    fcast$lower$y <- exp(fcast$lower$y)
-    fcast$upper$y <- exp(fcast$upper$y)
+    # Reverse transform
+    fcast$mean$y <- fdm_untransform(fcast$mean$y, object$lambda, object$transform)
+    fcast$lower$y <- fdm_untransform(fcast$lower$y, object$lambda, object$transform)
+    fcast$upper$y <- fdm_untransform(fcast$upper$y, object$lambda, object$transform)
   }
   #    if(object$type != "migration")
   #    {

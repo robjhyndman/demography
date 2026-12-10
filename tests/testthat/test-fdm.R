@@ -59,3 +59,11 @@ test_that("forecasts from untransformed fdm models are not back-transformed", {
 
   expect_error(coherentfdm(fr.sm, transform = FALSE), "transform = FALSE")
 })
+
+test_that("bootstrap intervals use the model's Box-Cox transformation", {
+  fit <- fdm(aus.fert, order = 2)
+  fc <- forecast(fit, h = 5)
+  fcb <- forecast(fit, h = 5, pimethod = "nonparametric")
+  expect_equal(fcb$rate$female, fc$rate$female)
+  expect_true(all(fcb$rate$lower <= fcb$rate$female & fcb$rate$female <= fcb$rate$upper))
+})

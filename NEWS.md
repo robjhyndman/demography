@@ -1,6 +1,7 @@
 # demography (development version)
 
 - `fdm(transform = FALSE)` models are no longer back-transformed in `forecast()`, `simulate()`, `update()` and `summary()`, which gave forecasts far too large. `fdm()` fits now record `transform`. `coherentfdm()` stops with an error for `transform = FALSE`, as the product-ratio model is defined on the transformed scale.
+- `forecast.fdm(pimethod = "nonparametric")` now reverses the model's Box-Cox transformation instead of always taking exponentials, which gave wrong forecasts when `lambda` was not 0 (for example, fertility data).
 - `summary()` of forecasts from `fdm()` and `coherentfdm()` now reports meaningful error measures. Previously it treated the stored log rates as rates, giving large rate-scale errors and `NaN` on the log scale. Coherent summaries are now labelled by component, and years with missing values no longer turn the averages across years into `NaN`.
 - The `y` component of `lca()` and `bms()` fits now holds log rates, as in `fdm()` fits, matching their fitted values and residuals. The rates themselves are still in the component named after the series.
 - New vignette introducing the package, covering demogdata objects, plots, life tables, smoothing, Lee-Carter and functional data models, coherent forecasts, fertility, and stochastic population forecasting (#15).
