@@ -11,3 +11,4 @@ Makefile
 _pkgdown.yml
 ^CRAN-SUBMISSION$
 ^tasks$
+^data-raw$
