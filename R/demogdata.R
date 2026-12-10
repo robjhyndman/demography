@@ -576,11 +576,15 @@ set.upperage <- function(data, max.age) {
         fred$rate <- data$rate[[j]]
       }
       fred$pop <- data$pop[[j]]
+      fred$obs.var <- data$obs.var[[j]]
       tmp <- set.upperage(fred, max.age)
       if (!no.rate) {
         data$rate[[j]] <- tmp$rate
       }
       data$pop[[j]] <- tmp$pop
+      if (!is.null(data$obs.var)) {
+        data$obs.var[[j]] <- tmp$obs.var
+      }
     }
     data$age <- tmp$age
   } else {
@@ -609,14 +613,13 @@ set.upperage <- function(data, max.age) {
       rownames(data$rate) <- rnames
       colnames(data$rate) <- data$year
     }
-    data$age <- age
-    if (is.null(data$obs.var)) {
-      if (length(dim(data$obs.var)) == 2) {
-        data$obs.var <- data$obs.var[data$age <= max.age, ]
-      } else {
-        data$obs.var <- data$obs.var[data$age <= max.age]
-      }
+    if (!is.null(data$obs.var)) {
+      # The open age group takes the observational variance at max.age
+      rows <- c(which(!idx), which(idx)[1])
+      data$obs.var <- matrix(data$obs.var[rows, ], nrow = length(rows))
+      dimnames(data$obs.var) <- dimnames(data$pop)
     }
+    data$age <- age
   }
   return(data)
 }

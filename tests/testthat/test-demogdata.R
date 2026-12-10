@@ -101,6 +101,17 @@ test_that("set.upperage() combines the oldest ages, keeping deaths and exposures
   expect_equal(extract.ages(fr, 0:90), y)
   expect_identical(set.upperage(fr, 110), fr)
   expect_error(set.upperage(fr, 200), "max.age too large")
+
+  # Smoothed data keep one observational variance per age, the open group
+  # taking the variance at max.age
+  sm <- extract.years(fr.sm, 2000:2006)
+  y <- set.upperage(sm, 90)
+  for (s in names(sm$rate)) {
+    expect_equal(dim(y$obs.var[[s]]), dim(y$rate[[s]]))
+    expect_equal(dimnames(y$obs.var[[s]]), dimnames(y$rate[[s]]))
+    expect_equal(unname(y$obs.var[[s]]), unname(sm$obs.var[[s]][1:91, ]))
+  }
+  expect_equal(extract.ages(sm, 0:90), y)
 })
 
 test_that("combine.demogdata() joins consecutive years", {
