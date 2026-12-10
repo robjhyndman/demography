@@ -48,6 +48,10 @@ result as a \code{ts} object.
 \details{
 In order to read the data, users are required to create their account via the HMD website (\url{https://www.mortality.org}),
 and obtain a valid username and password.
+
+Downloaded data are kept in the R session's temporary directory, so
+repeated calls for the same country in a session do not download the data
+again.
 }
 \examples{
 \dontrun{

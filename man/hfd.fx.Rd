@@ -42,6 +42,10 @@ constructs a demogdata object suitable for plotting using
 In order to read the data, users are required to create their account via
 the HFD website (\url{https://www.humanfertility.org}), and obtain a valid
 username and password. HFD accounts are separate from HMD accounts.
+
+Downloaded data are kept in the R session's temporary directory, so
+repeated calls for the same country in a session do not download the data
+again.
 }
 \examples{
 \dontrun{

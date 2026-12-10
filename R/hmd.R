@@ -12,6 +12,10 @@
 #' In order to read the data, users are required to create their account via the HMD website (\url{https://www.mortality.org}),
 #' and obtain a valid username and password.
 #'
+#' Downloaded data are kept in the R session's temporary directory, so
+#' repeated calls for the same country in a session do not download the data
+#' again.
+#'
 #' @param country Directory abbreviation from the HMD. For instance, Australia =
 #'   "AUS".
 #' @param username HMD username (case-sensitive)
@@ -41,11 +45,11 @@
 #' @export
 hmd.mx <- function(country, username, password, label = country) {
   # Read raw MX and Exposure data
-  mx <- HMDHFDplus::readHMDweb(country,
+  mx <- read_hmdhfd("hmd", country,
     item = "Mx_1x1",
     username = username, password = password, fixup = TRUE
   )
-  pop <- HMDHFDplus::readHMDweb(country,
+  pop <- read_hmdhfd("hmd", country,
     item = "Exposures_1x1",
     username = username, password = password, fixup = TRUE
   )
@@ -75,7 +79,7 @@ hmd.mx <- function(country, username, password, label = country) {
 #' @export
 hmd.e0 <- function(country, username, password) {
   # Read raw e0 data
-  lt <- HMDHFDplus::readHMDweb(country,
+  lt <- read_hmdhfd("hmd", country,
     item = "E0per",
     username = username, password = password, fixup = TRUE
   )
@@ -88,7 +92,7 @@ hmd.e0 <- function(country, username, password) {
 #' @export
 hmd.pop <- function(country, username, password, label = country) {
   # Read raw data
-  pop <- HMDHFDplus::readHMDweb(country,
+  pop <- read_hmdhfd("hmd", country,
     item = "Population",
     username = username, password = password, fixup = FALSE
   )

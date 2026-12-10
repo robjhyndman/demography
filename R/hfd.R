@@ -11,6 +11,10 @@
 #' the HFD website (\url{https://www.humanfertility.org}), and obtain a valid
 #' username and password. HFD accounts are separate from HMD accounts.
 #'
+#' Downloaded data are kept in the R session's temporary directory, so
+#' repeated calls for the same country in a session do not download the data
+#' again.
+#'
 #' @param country Country abbreviation from the HFD. For instance, Norway =
 #'   "NOR".
 #' @param username HFD username (case-sensitive)
@@ -41,11 +45,11 @@
 #' @keywords manip
 #' @export
 hfd.fx <- function(country, username, password, label = country) {
-  fx <- HMDHFDplus::readHFDweb(country,
+  fx <- read_hmdhfd("hfd", country,
     item = "asfrRR",
     username = username, password = password, fixup = TRUE
   )
-  pop <- HMDHFDplus::readHFDweb(country,
+  pop <- read_hmdhfd("hfd", country,
     item = "exposRR",
     username = username, password = password, fixup = TRUE
   )

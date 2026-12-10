@@ -1,6 +1,7 @@
 # demography (development version)
 
 - New function `hfd.fx()` reads fertility rates and female exposures from the Human Fertility Database and returns a fertility `demogdata` object, just as `hmd.mx()` does for mortality data from the Human Mortality Database (#1).
+- `hfd.fx()`, `hmd.mx()`, `hmd.pop()` and `hmd.e0()` now keep downloaded data in the session's temporary directory, so the same data are not downloaded twice in a session.
 - `e0()` now explains that it needs data including age 0 and points to `flife.expectancy(age = )` for other ages, instead of stopping with "age is less than minimum age". The help pages for `life.expectancy()` and `lifetable()` now give the default `max.age`, and show how to use ages above 100 (#9).
 - `fdm(transform = FALSE)` models are no longer back-transformed in `forecast()`, `simulate()`, `update()` and `summary()`, which gave forecasts far too large. `fdm()` fits now record `transform`. `coherentfdm()` stops with an error for `transform = FALSE`, as the product-ratio model is defined on the transformed scale.
 - `forecast.fdm(pimethod = "nonparametric")` now reverses the model's Box-Cox transformation instead of always taking exponentials, which gave wrong forecasts when `lambda` was not 0 (for example, fertility data).
