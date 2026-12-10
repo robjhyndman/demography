@@ -1,4 +1,4 @@
-# Show model information for the forecast coefficients in FDM models.
+# Show model information for the forecast coefficients in FDM models
 
 The models for the time series coefficients used in forecasting fdm
 models are shown.
@@ -19,8 +19,8 @@ models(object, ...)
 
 - object:
 
-  Output from [`forecast.fdm`](forecast.fdm.md) or
-  [`forecast.fdmpr`](forecast.fdmpr.md).
+  Output from [`forecast.fdm()`](forecast.fdm.md) or
+  [`forecast.fdmpr()`](forecast.fdmpr.md).
 
 - ...:
 
@@ -33,8 +33,8 @@ models(object, ...)
 
 ## See also
 
-[`forecast.fdm`](forecast.fdm.md),
-[`forecast.fdmpr`](forecast.fdmpr.md).
+[`forecast.fdm()`](forecast.fdm.md),
+[`forecast.fdmpr()`](forecast.fdmpr.md).
 
 ## Author
 

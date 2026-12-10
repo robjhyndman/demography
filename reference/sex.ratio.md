@@ -14,9 +14,10 @@ sex.ratio(data)
 - data:
 
   Demogdata object of type “mortality” such as obtained from
-  [`read.demogdata`](read.demogdata.md), or an object of class
-  `fmforecast` such as the output from [`forecast.fdm`](forecast.fdm.md)
-  or [`forecast.lca`](forecast.lca.md).
+  [`read.demogdata()`](read.demogdata.md), or an object of class
+  `fmforecast` such as the output from
+  [`forecast.fdm()`](forecast.fdm.md) or
+  [`forecast.lca()`](forecast.lca.md).
 
 ## Value
 

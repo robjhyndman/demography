@@ -23,14 +23,14 @@ compare.demogdata(
 - data:
 
   Demogdata object such as created using
-  [`read.demogdata`](read.demogdata.md) containing actual demographic
+  [`read.demogdata()`](read.demogdata.md) containing actual demographic
   rates.
 
 - forecast:
 
   Demogdata object such as created using
-  [`forecast.fdm`](forecast.fdm.md) or
-  [`forecast.lca`](forecast.lca.md).
+  [`forecast.fdm()`](forecast.fdm.md) or
+  [`forecast.lca()`](forecast.lca.md).
 
 - series:
 
@@ -53,7 +53,7 @@ compare.demogdata(
 - interpolate:
 
   If TRUE, all zero or missing values in data are replaced by
-  interpolated estimates (as in [`lca`](lca.md)) when computing the
+  interpolated estimates (as in [`lca()`](lca.md)) when computing the
   error measures on the log scale. Error measures on the original (rate)
   scale are unchanged.
 
@@ -73,11 +73,11 @@ Object of class "errorfdm" with the following components:
 
   Years from `data` object.
 
-- \<error\>:
+- `<error>`:
 
   Matrix of forecast errors on rates.
 
-- \<logerror\>:
+- `<logerror>`:
 
   Matrix of forecast errors on log rates.
 
@@ -117,7 +117,6 @@ Rob J Hyndman
 fr.test <- extract.years(fr.sm, years = 1921:1980)
 fr.fit <- fdm(fr.test, order = 2)
 fr.error <- compare.demogdata(fr.mort, forecast(fr.fit, 20))
-#> Warning: No population data available for combining upper ages
 plot(fr.error)
 
 par(mfrow = c(2, 1))

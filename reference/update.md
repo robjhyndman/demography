@@ -1,12 +1,12 @@
-# Updating functional demographic models and coherent functional demographic models.
+# Updating functional demographic models and coherent functional demographic models
 
 `update.fmforecast()` updates `fdm` forecasts. The argument `object` is
-the output from [`forecast.fdm`](forecast.fdm.md) which has been
+the output from [`forecast.fdm()`](forecast.fdm.md) which has been
 subsequently modified with new coefficient forecasts. These new
 forecasts are used when re-calculating the forecast of the mortality or
 fertility rates, or net migration numbers. `update.fmforecast2()`
 updates `fdmpr` forecasts. The argument `object` is the output from
-[`forecast.fdmpr`](forecast.fdmpr.md) which has been subsequently
+[`forecast.fdmpr()`](forecast.fdmpr.md) which has been subsequently
 modified with new coefficient forecasts.
 
 ## Usage
@@ -23,7 +23,8 @@ update(object, ...)
 
 - object:
 
-  Output from either [`fdm`](fdm.md) or [`coherentfdm`](coherentfdm.md).
+  Output from either [`fdm()`](fdm.md) or
+  [`coherentfdm()`](coherentfdm.md).
 
 - ...:
 
@@ -35,7 +36,8 @@ A list of the same class as `object`.
 
 ## See also
 
-[`forecast.fdm`](forecast.fdm.md), [`forecast.fdmpr`](forecast.fdmpr.md)
+[`forecast.fdm()`](forecast.fdm.md),
+[`forecast.fdmpr()`](forecast.fdmpr.md)
 
 ## Author
 

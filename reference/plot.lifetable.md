@@ -24,7 +24,7 @@ lines(x, years = x$year, ...)
 
 - x:
 
-  Output from [`lifetable`](lifetable.md).
+  Output from [`lifetable()`](lifetable.md).
 
 - years:
 
@@ -45,11 +45,12 @@ lines(x, years = x$year, ...)
 - ...:
 
   Additional arguments passed to
-  [`plot.fds`](https://rdrr.io/pkg/rainbow/man/plot.fds.html).
+  [`rainbow::plot.fds()`](https://rdrr.io/pkg/rainbow/man/plot.fds.html).
 
 ## See also
 
-[`life.expectancy`](life.expectancy.md), [`lifetable`](lifetable.md).
+[`life.expectancy()`](life.expectancy.md),
+[`lifetable()`](lifetable.md).
 
 ## Author
 

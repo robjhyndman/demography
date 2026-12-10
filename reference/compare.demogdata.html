@@ -19,7 +19,8 @@ percentage forecast errors for each year."><link rel="stylesheet" href="https://
     </button>
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
-      <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+      <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../articles/demography.html">Get started</a></li>
+<li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
@@ -62,12 +63,12 @@ percentage forecast errors for each year.</p>
 
 <dl><dt id="arg-data">data<a class="anchor" aria-label="anchor" href="#arg-data"></a></dt>
 <dd><p>Demogdata object such as created using
-<code><a href="read.demogdata.html">read.demogdata</a></code> containing actual demographic rates.</p></dd>
+<code><a href="read.demogdata.html">read.demogdata()</a></code> containing actual demographic rates.</p></dd>
 
 
 <dt id="arg-forecast">forecast<a class="anchor" aria-label="anchor" href="#arg-forecast"></a></dt>
 <dd><p>Demogdata object such as created using
-<code><a href="forecast.fdm.html">forecast.fdm</a></code> or <code><a href="forecast.lca.html">forecast.lca</a></code>.</p></dd>
+<code><a href="forecast.fdm.html">forecast.fdm()</a></code> or <code><a href="forecast.lca.html">forecast.lca()</a></code>.</p></dd>
 
 
 <dt id="arg-series">series<a class="anchor" aria-label="anchor" href="#arg-series"></a></dt>
@@ -90,7 +91,7 @@ years that are common between data and forecast.</p></dd>
 
 <dt id="arg-interpolate">interpolate<a class="anchor" aria-label="anchor" href="#arg-interpolate"></a></dt>
 <dd><p>If TRUE, all zero or missing values in data are replaced
-by interpolated estimates (as in <code><a href="lca.html">lca</a></code>) when computing the error measures on the log scale. Error
+by interpolated estimates (as in <code><a href="lca.html">lca()</a></code>) when computing the error measures on the log scale. Error
 measures on the original (rate) scale are unchanged.</p></dd>
 
 </dl></div>
@@ -100,36 +101,36 @@ measures on the original (rate) scale are unchanged.</p></dd>
 <dl><dt>label</dt>
 <dd><p>Name of region from which data taken.</p></dd>
 
-  <dt>age</dt>
+<dt>age</dt>
 <dd><p>Ages from <code>data</code> object.</p></dd>
 
-  <dt>year</dt>
+<dt>year</dt>
 <dd><p>Years from <code>data</code> object.</p></dd>
 
-  <dt>&lt;error&gt;</dt>
+<dt><code>&lt;error&gt;</code></dt>
 <dd><p>Matrix of forecast errors on rates.</p></dd>
 
-  <dt>&lt;logerror&gt;</dt>
+<dt><code>&lt;logerror&gt;</code></dt>
 <dd><p>Matrix of forecast errors on log rates.</p></dd>
 
-  <dt>mean.error</dt>
+<dt>mean.error</dt>
 <dd><p>Various measures of forecast accuracy averaged across
-  years. Specifically ME=mean error, MSE=mean squared error, MPE=mean
-  percentage error and MAPE=mean absolute percentage error.</p></dd>
+years. Specifically ME=mean error, MSE=mean squared error, MPE=mean
+percentage error and MAPE=mean absolute percentage error.</p></dd>
 
-  <dt>int.error</dt>
+<dt>int.error</dt>
 <dd><p>Various measures of forecast accuracy integrated across
-  ages. Specifically IE=integrated error, ISE=integrated squared error,
-  IPE=integrated percentage error and IAPE=integrated absolute percentage
-  error.</p></dd>
+ages. Specifically IE=integrated error, ISE=integrated squared error,
+IPE=integrated percentage error and IAPE=integrated absolute percentage
+error.</p></dd>
 
-  <dt>life.expectancy</dt>
+<dt>life.expectancy</dt>
 <dd><p>If <code>data$type="mortality"</code>, function
-  returns this component which is a matrix containing actual, forecast and
-  actual-forecast for life expectancies.</p></dd>
+returns this component which is a matrix containing actual, forecast and
+actual-forecast for life expectancies.</p></dd>
 </dl><p>Note that the error matrices have
-  different names indicating if the series forecast was male, female or
-  total.</p>
+different names indicating if the series forecast was male, female or
+total.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
@@ -145,7 +146,6 @@ measures on the original (rate) scale are unchanged.</p></dd>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">fr.test</span> <span class="op">&lt;-</span> <span class="fu"><a href="extract.years.html">extract.years</a></span><span class="op">(</span><span class="va">fr.sm</span>, years <span class="op">=</span> <span class="fl">1921</span><span class="op">:</span><span class="fl">1980</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">fr.fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="fdm.html">fdm</a></span><span class="op">(</span><span class="va">fr.test</span>, order <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">fr.error</span> <span class="op">&lt;-</span> <span class="fu">compare.demogdata</span><span class="op">(</span><span class="va">fr.mort</span>, <span class="fu">forecast</span><span class="op">(</span><span class="va">fr.fit</span>, <span class="fl">20</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>No population data available for combining upper ages</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">fr.error</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="compare.demogdata-1.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span></span>

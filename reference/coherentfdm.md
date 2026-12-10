@@ -27,13 +27,15 @@ coherentfdm(data, order1 = 6, order2 = 6, ...)
 
 - ...:
 
-  Extra arguments passed to [`fdm`](fdm.md).
+  Extra arguments passed to [`fdm()`](fdm.md), except
+  `transform = FALSE`: the product and ratios are modelled on the
+  Box-Cox transformed scale.
 
 ## Value
 
 A list (of class `fdmpr`) consisting of two objects: `product` (an
-[`fdm`](fdm.md) object containing a del for the geometric mean of the
-data) and `ratio` (a list of [`fdm`](fdm.md) objects, being the models
+[`fdm()`](fdm.md) object containing a del for the geometric mean of the
+data) and `ratio` (a list of [`fdm()`](fdm.md) objects, being the models
 for the ratio of each series with the geometric mean).
 
 ## References
@@ -45,7 +47,7 @@ models. *Demography*, to appear.
 
 ## See also
 
-[`fdm`](fdm.md), [`forecast.fdmpr`](forecast.fdmpr.md)
+[`fdm()`](fdm.md), [`forecast.fdmpr()`](forecast.fdmpr.md)
 
 ## Author
 

@@ -14,8 +14,8 @@ tfr(data, PI = FALSE, nsim = 500, ...)
 - data:
 
   Demogdata object of type `"fertility"` such as obtained from
-  [`read.demogdata`](read.demogdata.md),
-  [`forecast.fdm`](forecast.fdm.md).
+  [`read.demogdata()`](read.demogdata.md),
+  [`forecast.fdm()`](forecast.fdm.md).
 
 - PI:
 
@@ -33,13 +33,13 @@ tfr(data, PI = FALSE, nsim = 500, ...)
 ## Value
 
 If data are of class `demogdata`, the function returns a time series of
-fertility rates. If data are from [`forecast.fdm`](forecast.fdm.md), the
-function returns an object of class `forecast` containing point
+fertility rates. If data are from [`forecast.fdm()`](forecast.fdm.md),
+the function returns an object of class `forecast` containing point
 forecasts and (optionally) prediction intervals.
 
 ## See also
 
-[`fdm`](fdm.md)
+[`fdm()`](fdm.md)
 
 ## Author
 

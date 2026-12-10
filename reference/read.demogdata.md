@@ -1,9 +1,9 @@
 # Read demographic data and construct demogdata object
 
 Read data from text files and construct a demogdata object suitable for
-plotting using [`plot.demogdata`](plot.demogdata.md) and fitting an LC
-or BMS model using [`lca`](lca.md) or an FDA model using
-[`fdm`](fdm.md).
+plotting using [`plot.demogdata()`](plot.demogdata.md) and fitting an LC
+or BMS model using [`lca()`](lca.md) or an FDA model using
+[`fdm()`](fdm.md).
 
 ## Usage
 
@@ -104,13 +104,13 @@ text file is assumed to contain the names of each column. Population
 data are assumed to have the same format but with population numbers in
 place of rates. The columns names in the two files should be identical.
 Note that this format is what is used by the Human Mortality Database
-<http://www.mortality.org>. If `popfile` contains the Exposures and
+<https://www.mortality.org>. If `popfile` contains the Exposures and
 `file` contains the Mx rates from the HMD, then everything will work
 seamlessly.
 
 ## See also
 
-[`demogdata`](demogdata.md)
+[`demogdata()`](demogdata.md)
 
 ## Author
 

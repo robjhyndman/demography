@@ -1,10 +1,12 @@
 <urlset xmlns = 'http://www.sitemaps.org/schemas/sitemap/0.9'>
 <url><loc>/404.html</loc></url>
+<url><loc>/articles/demography.html</loc></url>
+<url><loc>/articles/index.html</loc></url>
 <url><loc>/authors.html</loc></url>
 <url><loc>/index.html</loc></url>
 <url><loc>/news/index.html</loc></url>
 <url><loc>/reference/as.data.frame.demogdata.html</loc></url>
-<url><loc>/reference/ausfert.html</loc></url>
+<url><loc>/reference/aus.fert.html</loc></url>
 <url><loc>/reference/cm.spline.html</loc></url>
 <url><loc>/reference/coherentfdm.html</loc></url>
 <url><loc>/reference/combine.demogdata.html</loc></url>
@@ -18,6 +20,7 @@
 <url><loc>/reference/forecast.fdmpr.html</loc></url>
 <url><loc>/reference/forecast.lca.html</loc></url>
 <url><loc>/reference/fr.mort.html</loc></url>
+<url><loc>/reference/hfd.fx.html</loc></url>
 <url><loc>/reference/hmd.html</loc></url>
 <url><loc>/reference/index.html</loc></url>
 <url><loc>/reference/isfe.html</loc></url>
@@ -25,8 +28,9 @@
 <url><loc>/reference/life.expectancy.html</loc></url>
 <url><loc>/reference/lifetable.html</loc></url>
 <url><loc>/reference/mean.demogdata.html</loc></url>
-<url><loc>/reference/migration.html</loc></url>
 <url><loc>/reference/models.html</loc></url>
+<url><loc>/reference/netmigration.html</loc></url>
+<url><loc>/reference/nor.mort.html</loc></url>
 <url><loc>/reference/plot.demogdata.html</loc></url>
 <url><loc>/reference/plot.errorfdm.html</loc></url>
 <url><loc>/reference/plot.fmforecast.html</loc></url>

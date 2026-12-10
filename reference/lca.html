@@ -21,7 +21,8 @@ on the Booth-Maindonald-Smith methodology."><link rel="stylesheet" href="https:/
     </button>
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
-      <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+      <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../articles/demography.html">Get started</a></li>
+<li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
@@ -125,7 +126,7 @@ chooseperiod=TRUE.</p></dd>
 <dt id="arg-breakmethod">breakmethod<a class="anchor" aria-label="anchor" href="#arg-breakmethod"></a></dt>
 <dd><p>method to use for identifying breakpoints if
 chooseperiod=TRUE. Possibilities are “bai” (Bai's method computed
-using <code><a href="https://rdrr.io/pkg/strucchange/man/breakpoints.html" class="external-link">breakpoints</a></code> in the strucchange package)
+using <code><a href="https://rdrr.io/pkg/strucchange/man/breakpoints.html" class="external-link">strucchange::breakpoints()</a></code> in the strucchange package)
 and “bms” (method based on mean deviance ratios described in BMS).</p></dd>
 
 
@@ -159,7 +160,7 @@ youngest and oldest ages, by the rate of the nearest age with data).</p></dd>
 <dt>year</dt>
 <dd><p>Years from <code>data</code> object.</p></dd>
 
-<dt>&lt;series&gt;</dt>
+<dt><code>&lt;series&gt;</code></dt>
 <dd><p>Matrix of mortality or fertility data as contained in <code>data</code>. It takes the name given by the series argument.</p></dd>
 
 <dt>ax</dt>
@@ -181,10 +182,17 @@ youngest and oldest ages, by the rate of the nearest age with data).</p></dd>
 <dd><p>Proportion of variance explained by model.</p></dd>
 
 <dt>y</dt>
-<dd><p>The data stored as a functional time series object.</p></dd>
+<dd><p>The log rates stored as a functional time series object.</p></dd>
 
 <dt>mdev</dt>
 <dd><p>Mean deviance of total and base lack of fit, as described in Booth, Maindonald and Smith.</p></dd>
+
+<dt>adjust.failed</dt>
+<dd><p>Data frame of the years in which no \(k_t\) reproduces the
+observed total deaths (<code>adjust = "dt"</code>) or life expectancy (<code>adjust = "e0"</code>),
+with the \(k_t\) used and <code>reldiff</code>, the relative difference between the fitted
+and observed values. The \(k_t\) used is the closest value found, or the unadjusted
+\(k_t\) if none was. It has no rows when every year was adjusted.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -193,18 +201,18 @@ youngest and oldest ages, by the rate of the nearest age with data).</p></dd>
 mortality or fertility rates within <code>data$rate</code>. Each row is one age group
 (assumed to be single years). Each column is one year. The
 function produces a model for the <code>series</code> mortality or fertility rate matrix
-within <code>data$rate</code>. Forecasts from this model can be obtained using <code><a href="forecast.lca.html">forecast.lca</a></code>.</p>
+within <code>data$rate</code>. Forecasts from this model can be obtained using <code><a href="forecast.lca.html">forecast.lca()</a></code>.</p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
     <p>Booth, H., Maindonald, J., and Smith, L. (2002) Applying Lee-Carter
-under conditions of variable mortality decline. <em>Population Studies</em>, <b>56</b>, 325-336.</p>
+under conditions of variable mortality decline. <em>Population Studies</em>, <strong>56</strong>, 325-336.</p>
 <p>Lee, R.D., and Carter, L.R. (1992) Modeling and forecasting US mortality. <em>Journal of
-  the American Statistical Association</em>, <b>87</b>, 659-671.</p>
+the American Statistical Association</em>, <strong>87</strong>, 659-671.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p><code><a href="forecast.lca.html">forecast.lca</a></code>, <code><a href="plot.fmforecast.html">plot.lca</a></code>, <code><a href="summary.fdm.html">summary.lca</a></code>, <code><a href="fdm.html">fdm</a></code></p></div>
+    <div class="dont-index"><p><code><a href="forecast.lca.html">forecast.lca()</a></code>, <code><a href="plot.fmforecast.html">plot.lca()</a></code>, <code><a href="summary.fdm.html">summary.lca()</a></code>, <code><a href="fdm.html">fdm()</a></code></p></div>
     </div>
     <div class="section level2">
     <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>

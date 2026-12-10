@@ -2,12 +2,13 @@
 
 Age-specific mortality rates and population for France.
 
-## Details
+## Usage
 
-`fr.mort` contains French mortality rates and populations (1899-2005)
-for ages 0-110. Data taken from the Human Mortality Database on 20
-February 2008. `fr.sm` contains a smoothed version of `fr.mort` obtained
-using the [`smooth.demogdata`](smooth.demogdata.md) function.
+``` r
+fr.mort
+
+fr.sm
+```
 
 ## Format
 
@@ -23,8 +24,8 @@ Object of class `demogdata` containing the following components:
 
 - rate:
 
-  List of matrices containing rates with with one age group per row and
-  one column per year. Matrices: `total`, `female`, `male`.
+  List of matrices containing rates with one age group per row and one
+  column per year. Matrices: `total`, `female`, `male`.
 
 - pop:
 
@@ -32,16 +33,23 @@ Object of class `demogdata` containing the following components:
 
 - type:
 
-  Type of object. In this case, “mortality”.
+  Type of object. In this case, "mortality".
 
 - label:
 
   Character string giving area from which data are taken. In this case,
-  “France”.
+  "France".
 
 ## Source
 
-The Human Mortality Database (<http://www.mortality.org>).
+The Human Mortality Database (<https://www.mortality.org>).
+
+## Details
+
+`fr.mort` contains French mortality rates and populations (1899-2005)
+for ages 0-110. Data taken from the Human Mortality Database on 20
+February 2008. `fr.sm` contains a smoothed version of `fr.mort` obtained
+using the [`smooth.demogdata()`](smooth.demogdata.md) function.
 
 ## Author
 
@@ -50,9 +58,9 @@ Rob J Hyndman
 ## Examples
 
 ``` r
-plot(fr.mort,years=1950:1997)
+plot(fr.mort, years = 1950:1997)
 
 
-plot(fr.mort,years=1990,type='p',pch=1)
-lines(fr.sm,years=1990)
+plot(fr.mort, years = 1990, type = "p", pch = 1)
+lines(fr.sm, years = 1990)
 ```

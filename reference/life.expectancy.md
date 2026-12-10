@@ -6,7 +6,8 @@ expectancies and will optionally produce prediction intervals. Where
 appropriate, it will package the results as a forecast object which
 makes it much easier to product nice plots of forecast life
 expectancies. The `e0` function is a shorthand wrapper for
-`flife.expectancy` with `age=0`.
+`flife.expectancy` with `age=0`, so `data` must include age 0. For life
+expectancy at another age, use `flife.expectancy` with `age` set.
 
 ## Usage
 
@@ -49,11 +50,12 @@ e0(
 - data:
 
   Demogdata object of type “mortality” such as obtained from
-  [`read.demogdata`](read.demogdata.md), or an object of class
-  `fmforecast` such as the output from [`forecast.fdm`](forecast.fdm.md)
-  or [`forecast.lca`](forecast.lca.md), or an object of class
+  [`read.demogdata()`](read.demogdata.md), or an object of class
+  `fmforecast` such as the output from
+  [`forecast.fdm()`](forecast.fdm.md) or
+  [`forecast.lca()`](forecast.lca.md), or an object of class
   `fmforecast2` such as the output from
-  [`forecast.fdmpr`](forecast.fdmpr.md).
+  [`forecast.fdmpr()`](forecast.fdmpr.md).
 
 - series:
 
@@ -74,7 +76,13 @@ e0(
 
 - max.age:
 
-  Maximum age for life table calculation.
+  Maximum age for life table calculation. Ages beyond this are combined
+  into an open upper age group. The default is the smaller of 100 and
+  the highest age in `data` for demogdata objects, and the highest age
+  in `data` for forecasts. Set it explicitly to use older ages, such as
+  `max.age = 110`. Note that [`lca()`](lca.md) combines ages above its
+  own `max.age` (100 by default) before fitting, so forecasts from it
+  only go beyond 100 if the model was fitted with a higher `max.age`.
 
 - PI:
 
@@ -96,7 +104,7 @@ life expectancies (one per year).
 
 ## See also
 
-[`lifetable`](lifetable.md)
+[`lifetable()`](lifetable.md)
 
 ## Author
 

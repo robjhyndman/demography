@@ -24,7 +24,7 @@ residuals(object, ...)
 
 - object:
 
-  Output from [`fdm`](fdm.md) or [`lca`](lca.md).
+  Output from [`fdm()`](fdm.md) or [`lca()`](lca.md).
 
 - ...:
 
@@ -39,7 +39,7 @@ model.
 
 ## See also
 
-[`fdm`](fdm.md), [`lca`](lca.md), [`bms`](lca.md)
+[`fdm()`](fdm.md), [`lca()`](lca.md), [`bms()`](lca.md)
 
 ## Author
 

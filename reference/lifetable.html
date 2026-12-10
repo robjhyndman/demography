@@ -15,7 +15,8 @@
     </button>
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
-      <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+      <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../articles/demography.html">Get started</a></li>
+<li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
@@ -54,8 +55,8 @@
 
 
 <dl><dt id="arg-data">data<a class="anchor" aria-label="anchor" href="#arg-data"></a></dt>
-<dd><p>Demogdata object such as obtained from <code><a href="read.demogdata.html">read.demogdata</a></code>,
-<code><a href="forecast.fdm.html">forecast.fdm</a></code> or <code><a href="forecast.lca.html">forecast.lca</a></code>.</p></dd>
+<dd><p>Demogdata object such as obtained from <code><a href="read.demogdata.html">read.demogdata()</a></code>,
+<code><a href="forecast.fdm.html">forecast.fdm()</a></code> or <code><a href="forecast.lca.html">forecast.lca()</a></code>.</p></dd>
 
 
 <dt id="arg-series">series<a class="anchor" aria-label="anchor" href="#arg-series"></a></dt>
@@ -71,7 +72,8 @@
 
 
 <dt id="arg-max-age">max.age<a class="anchor" aria-label="anchor" href="#arg-max-age"></a></dt>
-<dd><p>Age for last row. Ages beyond this are combined.</p></dd>
+<dd><p>Age for last row. Ages beyond this are combined. The default caps the table at 100;
+set <code>max.age</code> explicitly to use older ages, such as <code>max.age = 110</code>.</p></dd>
 
 
 <dt id="arg-type">type<a class="anchor" aria-label="anchor" href="#arg-type"></a></dt>
@@ -124,6 +126,11 @@ if <code>ages</code> takes a scalar value, then the cohorts are taken to be of t
 But if <code>ages</code> is a vector of values, then the cohorts are taken to be of those ages in the first year contained in <code>years</code>.</p>
 <p>For example, if <code>ages=0</code> then lifetables of the birth cohorts for all years in <code>years</code> are computed. On the other hand,
 if <code>ages=0:100</code> and <code>years=1950:2010</code>, then lifetables of each age cohort in 1950 are computed.</p>
+<p>When <code>data</code> is a forecast from <code><a href="forecast.fdm.html">forecast.fdm()</a></code> or <code><a href="forecast.lca.html">forecast.lca()</a></code> and <code>type="cohort"</code>,
+the cohorts are followed back into the historical data to which the model was fitted. So the cohort mortality rates
+(<code>mx</code>) are observed rates for years up to the end of the data, and forecast rates after that.
+By default, the cohorts are then the age cohorts in the first forecast year. Use <code>years</code> to choose others.
+For coherent forecasts from <code><a href="forecast.fdmpr.html">forecast.fdmpr()</a></code>, pass one component, such as <code>fcast$male</code>.</p>
 <p>In all cases, \(q_x = m_x/(1+[(1-a_x)m_x])\) as per Chiang (1984).</p>
 <p>Warning: the code has only been tested for data based on single-year age groups.</p>
     </div>
@@ -135,7 +142,7 @@ if <code>ages=0:100</code> and <code>years=1950:2010</code>, then lifetables of 
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p><code><a href="life.expectancy.html">life.expectancy</a></code></p></div>
+    <div class="dont-index"><p><code><a href="life.expectancy.html">life.expectancy()</a></code></p></div>
     </div>
     <div class="section level2">
     <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>
@@ -368,6 +375,113 @@ if <code>ages=0:100</code> and <code>years=1950:2010</code>, then lifetables of 
 <span class="r-out co"><span class="r-pr">#&gt;</span> 99  1950  98 0.4717 0.3817 0.0025 0.0010 0.0020  0.0045  1.8054</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 100 1950  99 0.4779 0.3857 0.0016 0.0006 0.0013  0.0025  1.6112</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 101 1950 100 0.7639 1.0000 0.0010 0.0010 0.0013  0.0013  1.3091</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Cohort lifetable of those born in 1950, observed rates to 2006 then forecasts</span></span></span>
+<span class="r-in"><span><span class="va">france.fcast50</span> <span class="op">&lt;-</span> <span class="fu">forecast</span><span class="op">(</span><span class="va">france.LC</span>, h <span class="op">=</span> <span class="fl">50</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">lt1950</span> <span class="op">&lt;-</span> <span class="fu">lifetable</span><span class="op">(</span><span class="va">france.fcast50</span>, type <span class="op">=</span> <span class="st">"cohort"</span>, ages <span class="op">=</span> <span class="fl">0</span>, years <span class="op">=</span> <span class="fl">1950</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">lt1950</span><span class="op">$</span><span class="va">qx</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       1950 age 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 0   0.0513873463</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1   0.0055644751</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2   0.0018333179</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3   0.0010274719</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4   0.0007507181</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5   0.0005488493</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6   0.0005018740</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7   0.0004558961</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8   0.0003439408</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9   0.0003639338</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10  0.0002899580</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11  0.0002859591</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12  0.0003469398</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13  0.0003799278</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14  0.0004608938</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15  0.0005998201</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16  0.0006857648</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17  0.0008146680</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18  0.0010444543</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19  0.0011783054</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20  0.0010963986</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21  0.0012791813</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 22  0.0013041490</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 23  0.0011862959</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 24  0.0010914041</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 25  0.0010274719</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 26  0.0009925072</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 27  0.0011253664</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 28  0.0010164831</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 29  0.0011213709</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 30  0.0011063876</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 31  0.0011383517</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 32  0.0012152611</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 33  0.0013311135</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 34  0.0013910318</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 35  0.0014499481</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 36  0.0015677701</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 37  0.0015947274</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 38  0.0016855782</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 39  0.0019141662</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 40  0.0020838266</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 41  0.0023821593</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 42  0.0023552232</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 43  0.0027940911</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 44  0.0028539217</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 45  0.0029436610</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 46  0.0031629898</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 47  0.0033902434</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 48  0.0035925352</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 49  0.0038864331</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 50  0.0041633153</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 51  0.0043674419</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 52  0.0047248116</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 53  0.0050880230</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 54  0.0051845254</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 55  0.0054441402</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 56  0.0059243986</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 57  0.0051509993</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 58  0.0054565236</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 59  0.0058164304</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 60  0.0061335888</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 61  0.0064598798</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 62  0.0069343553</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 63  0.0074479465</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 64  0.0080525964</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 65  0.0087731641</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 66  0.0095533928</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 67  0.0103179212</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 68  0.0112027974</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 69  0.0120125658</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 70  0.0129027809</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 71  0.0139939625</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 72  0.0152809158</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 73  0.0168274383</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 74  0.0188513136</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 75  0.0211023708</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 76  0.0238836659</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 77  0.0269075582</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 78  0.0302774967</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 79  0.0341393993</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 80  0.0373442987</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 81  0.0417532635</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 82  0.0466224771</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 83  0.0525062334</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 84  0.0593468144</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 85  0.0684521989</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 86  0.0801627839</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 87  0.0931866109</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 88  0.1090537078</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 89  0.1261452915</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 90  0.1429236165</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 91  0.1623122178</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 92  0.1837817631</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 93  0.2080649354</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 94  0.2327309806</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 95  0.2482356359</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 96  0.2577040197</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 97  0.2666233393</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 98  0.2658969040</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 99  0.2483557971</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 100 1.0000000000</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

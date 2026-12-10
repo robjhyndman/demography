@@ -18,4 +18,4 @@ Useful links:
 Rob J Hyndman with contributions from Heather Booth, Leonie Tickle, John
 Maindonald, Simon Wood and the R Core Team.
 
-Maintainer: \<Rob.Hyndman@monash.edu\>
+Maintainer: <Rob.Hyndman@monash.edu>

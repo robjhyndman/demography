@@ -82,7 +82,7 @@ bms(
 
   method to use for identifying breakpoints if chooseperiod=TRUE.
   Possibilities are “bai” (Bai's method computed using
-  [`breakpoints`](https://rdrr.io/pkg/strucchange/man/breakpoints.html)
+  [`strucchange::breakpoints()`](https://rdrr.io/pkg/strucchange/man/breakpoints.html)
   in the strucchange package) and “bms” (method based on mean deviance
   ratios described in BMS).
 
@@ -119,7 +119,7 @@ Object of class “lca” with the following components:
 
   Years from `data` object.
 
-- \<series\>:
+- `<series>`:
 
   Matrix of mortality or fertility data as contained in `data`. It takes
   the name given by the series argument.
@@ -151,12 +151,21 @@ Object of class “lca” with the following components:
 
 - y:
 
-  The data stored as a functional time series object.
+  The log rates stored as a functional time series object.
 
 - mdev:
 
   Mean deviance of total and base lack of fit, as described in Booth,
   Maindonald and Smith.
+
+- adjust.failed:
+
+  Data frame of the years in which no \\k_t\\ reproduces the observed
+  total deaths (`adjust = "dt"`) or life expectancy (`adjust = "e0"`),
+  with the \\k_t\\ used and `reldiff`, the relative difference between
+  the fitted and observed values. The \\k_t\\ used is the closest value
+  found, or the unadjusted \\k_t\\ if none was. It has no rows when
+  every year was adjusted.
 
 ## Details
 
@@ -165,7 +174,7 @@ mortality or fertility rates within `data$rate`. Each row is one age
 group (assumed to be single years). Each column is one year. The
 function produces a model for the `series` mortality or fertility rate
 matrix within `data$rate`. Forecasts from this model can be obtained
-using [`forecast.lca`](forecast.lca.md).
+using [`forecast.lca()`](forecast.lca.md).
 
 ## References
 
@@ -179,8 +188,8 @@ mortality. *Journal of the American Statistical Association*, **87**,
 
 ## See also
 
-[`forecast.lca`](forecast.lca.md), [`plot.lca`](plot.fmforecast.md),
-[`summary.lca`](summary.fdm.md), [`fdm`](fdm.md)
+[`forecast.lca()`](forecast.lca.md), [`plot.lca()`](plot.fmforecast.md),
+[`summary.lca()`](summary.fdm.md), [`fdm()`](fdm.md)
 
 ## Author
 

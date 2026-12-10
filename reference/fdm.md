@@ -49,7 +49,7 @@ fdm(
 
   Method to use for principal components decomposition. Possibilities
   are “M”, “rapca” and “classical”. See
-  [`ftsm`](https://rdrr.io/pkg/ftsa/man/ftsm.html) for details.
+  [`ftsa::ftsm()`](https://rdrr.io/pkg/ftsa/man/ftsm.html) for details.
 
 - lambda:
 
@@ -73,7 +73,7 @@ fdm(
 - ...:
 
   Extra arguments passed to
-  [`ftsm`](https://rdrr.io/pkg/ftsa/man/ftsm.html).
+  [`ftsa::ftsm()`](https://rdrr.io/pkg/ftsa/man/ftsm.html).
 
 ## Value
 
@@ -91,7 +91,7 @@ Object of class “fdm” with the following components:
 
   Years from `data` object.
 
-- \<series\>:
+- `<series>`:
 
   Matrix of demographic data as contained in `data`. It takes the name
   given by the series argument.
@@ -138,6 +138,10 @@ Object of class “fdm” with the following components:
 
   The data stored as a functional time series object.
 
+- transform:
+
+  Whether `y` holds Box-Cox transformed data.
+
 ## References
 
 Hyndman, R.J., and Ullah, S. (2007) Robust forecasting of mortality and
@@ -147,8 +151,8 @@ Data Analysis*, **51**, 4942-4956.
 
 ## See also
 
-[`ftsm`](https://rdrr.io/pkg/ftsa/man/ftsm.html),
-[`forecast.fdm`](forecast.fdm.md)
+[`ftsa::ftsm()`](https://rdrr.io/pkg/ftsa/man/ftsm.html),
+[`forecast.fdm()`](forecast.fdm.md)
 
 ## Author
 

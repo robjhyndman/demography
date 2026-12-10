@@ -87,7 +87,7 @@ Data Analysis*, **51**, 4942-4956.
 
 ## See also
 
-[`fdm`](fdm.md), [`forecast.fdm`](forecast.fdm.md).
+[`fdm()`](fdm.md), [`forecast.fdm()`](forecast.fdm.md).
 
 ## Author
 

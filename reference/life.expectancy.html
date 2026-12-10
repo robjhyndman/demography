@@ -3,11 +3,13 @@
 The function flife.expectancy is primarily designed for forecast life expectancies and will optionally
 produce prediction intervals. Where appropriate, it will package the results as a forecast object
 which makes it much easier to product nice plots of forecast life expectancies.
-The e0 function is a shorthand wrapper for flife.expectancy with age=0."><meta property="og:description" content="All three functions estimate life expectancy from lifetable.
+The e0 function is a shorthand wrapper for flife.expectancy with age=0, so data
+must include age 0. For life expectancy at another age, use flife.expectancy with age set."><meta property="og:description" content="All three functions estimate life expectancy from lifetable.
 The function flife.expectancy is primarily designed for forecast life expectancies and will optionally
 produce prediction intervals. Where appropriate, it will package the results as a forecast object
 which makes it much easier to product nice plots of forecast life expectancies.
-The e0 function is a shorthand wrapper for flife.expectancy with age=0."><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hack-font@3/build/web/hack-subset.css"></head><body>
+The e0 function is a shorthand wrapper for flife.expectancy with age=0, so data
+must include age 0. For life expectancy at another age, use flife.expectancy with age set."><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hack-font@3/build/web/hack-subset.css"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -23,7 +25,8 @@ The e0 function is a shorthand wrapper for flife.expectancy with age=0."><link r
     </button>
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
-      <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+      <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../articles/demography.html">Get started</a></li>
+<li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
@@ -46,7 +49,8 @@ The e0 function is a shorthand wrapper for flife.expectancy with age=0."><link r
 The function <code>flife.expectancy</code> is primarily designed for forecast life expectancies and will optionally
 produce prediction intervals. Where appropriate, it will package the results as a forecast object
 which makes it much easier to product nice plots of forecast life expectancies.
-The <code>e0</code> function is a shorthand wrapper for <code>flife.expectancy</code> with <code>age=0</code>.</p>
+The <code>e0</code> function is a shorthand wrapper for <code>flife.expectancy</code> with <code>age=0</code>, so <code>data</code>
+must include age 0. For life expectancy at another age, use <code>flife.expectancy</code> with <code>age</code> set.</p>
     </div>
 
     <div class="section level2">
@@ -89,9 +93,9 @@ The <code>e0</code> function is a shorthand wrapper for <code>flife.expectancy</
 
 
 <dl><dt id="arg-data">data<a class="anchor" aria-label="anchor" href="#arg-data"></a></dt>
-<dd><p>Demogdata object of type “mortality” such as obtained from <code><a href="read.demogdata.html">read.demogdata</a></code>,
-or an object of class <code>fmforecast</code> such as the output from  <code><a href="forecast.fdm.html">forecast.fdm</a></code> or <code><a href="forecast.lca.html">forecast.lca</a></code>,
-or an object of class <code>fmforecast2</code> such as the output from <code><a href="forecast.fdmpr.html">forecast.fdmpr</a></code>.</p></dd>
+<dd><p>Demogdata object of type “mortality” such as obtained from <code><a href="read.demogdata.html">read.demogdata()</a></code>,
+or an object of class <code>fmforecast</code> such as the output from  <code><a href="forecast.fdm.html">forecast.fdm()</a></code> or <code><a href="forecast.lca.html">forecast.lca()</a></code>,
+or an object of class <code>fmforecast2</code> such as the output from <code><a href="forecast.fdmpr.html">forecast.fdmpr()</a></code>.</p></dd>
 
 
 <dt id="arg-series">series<a class="anchor" aria-label="anchor" href="#arg-series"></a></dt>
@@ -111,7 +115,11 @@ or an object of class <code>fmforecast2</code> such as the output from <code><a 
 
 
 <dt id="arg-max-age">max.age<a class="anchor" aria-label="anchor" href="#arg-max-age"></a></dt>
-<dd><p>Maximum age for life table calculation.</p></dd>
+<dd><p>Maximum age for life table calculation. Ages beyond this are combined into an open upper age group.
+The default is the smaller of 100 and the highest age in <code>data</code> for demogdata objects, and the highest age
+in <code>data</code> for forecasts. Set it explicitly to use older ages, such as <code>max.age = 110</code>.
+Note that <code><a href="lca.html">lca()</a></code> combines ages above its own <code>max.age</code> (100 by default) before fitting,
+so forecasts from it only go beyond 100 if the model was fitted with a higher <code>max.age</code>.</p></dd>
 
 
 <dt id="arg-pi">PI<a class="anchor" aria-label="anchor" href="#arg-pi"></a></dt>
@@ -132,7 +140,7 @@ or an object of class <code>fmforecast2</code> such as the output from <code><a 
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p><code><a href="lifetable.html">lifetable</a></code></p></div>
+    <div class="dont-index"><p><code><a href="lifetable.html">lifetable()</a></code></p></div>
     </div>
     <div class="section level2">
     <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>

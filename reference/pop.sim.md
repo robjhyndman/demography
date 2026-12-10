@@ -57,8 +57,8 @@ simulated sample paths.
 
 ## See also
 
-[`simulate.fmforecast`](simulate.fmforecast.md),
-[`simulate.fmforecast2`](simulate.fmforecast.md).
+[`simulate.fmforecast()`](simulate.fmforecast.md),
+[`simulate.fmforecast2()`](simulate.fmforecast.md).
 
 ## Author
 

@@ -1,4 +1,4 @@
-# Plot forecasts from a functional demographic modell
+# Plot forecasts from a functional demographic model
 
 Type of plot depends on value of `plot.type`:
 
@@ -38,8 +38,8 @@ plot(x, ...)
 - x:
 
   Output from
-  [`forecast.ftsm`](https://rdrr.io/pkg/ftsa/man/forecast.ftsm.html),
-  [`forecast.fdm`](forecast.fdm.md) or [`lca`](lca.md).
+  [`ftsa::forecast.ftsm()`](https://rdrr.io/pkg/ftsa/man/forecast.ftsm.html),
+  [`forecast.fdm()`](forecast.fdm.md) or [`lca()`](lca.md).
 
 - plot.type:
 
@@ -64,11 +64,11 @@ plot(x, ...)
 
 - ...:
 
-  Other arguments are passed to [`plot.demogdata`](plot.demogdata.md)
+  Other arguments are passed to [`plot.demogdata()`](plot.demogdata.md)
   (if `plot.type=="function"`),
-  [`plot`](https://rdrr.io/r/base/plot.html) (if
+  [`base::plot()`](https://rdrr.io/r/base/plot.html) (if
   `plot.type=="variance"`) or
-  [`plot.ftsf`](https://rdrr.io/pkg/ftsa/man/plot.ftsf.html) (if
+  [`ftsa::plot.ftsf()`](https://rdrr.io/pkg/ftsa/man/plot.ftsf.html) (if
   `plot.type=="component"`).
 
 ## Value

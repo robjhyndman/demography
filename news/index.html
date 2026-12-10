@@ -15,7 +15,8 @@
     </button>
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
-      <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+      <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../articles/demography.html">Get started</a></li>
+<li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="active nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
@@ -34,13 +35,54 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="demography-development-version">demography (development version)<a class="anchor" aria-label="anchor" href="#demography-development-version"></a></h2>
+<div class="section level3">
+<h3 id="breaking-changes-development-version">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-development-version"></a></h3>
 <ul><li>
-<code><a href="../reference/smooth.demogdata.html">smooth.demogdata()</a></code> now smooths mortality rates by Poisson likelihood when <code>weight = TRUE</code>, so cells with no deaths are kept in the fit rather than dropped. Previously the smoothed rates of small populations were biased upwards (<a href="https://github.com/robjhyndman/demography/issues/62" class="external-link">#62</a>).</li>
+<code>smooth.demogdata(weight = TRUE)</code> smooths mortality rates by Poisson likelihood, keeping cells with no deaths, so smoothed rates of small populations are no longer biased upwards (<a href="https://github.com/sinafala" class="external-link">@sinafala</a>, <a href="https://github.com/robjhyndman/demography/issues/62" class="external-link">#62</a>).</li>
 <li>
-<code>smooth.demogdata(method = "msplinecobs")</code> is deprecated; use <code>method = "mspline"</code> instead. Its least-absolute-deviation fits give biased rates when death counts are small.</li>
+<code>smooth.demogdata(method = "msplinecobs")</code> is deprecated; use <code>method = "mspline"</code> instead.</li>
 <li>
-<code>lca(interpolate = TRUE)</code> and <code>compare.demogdata(interpolate = TRUE)</code> no longer fail when an age has no positive rate in any year (for example, no exposure or no deaths). Such ages are now estimated from neighbouring ages, with a warning naming them. Without interpolation, <code><a href="../reference/lca.html">lca()</a></code> stops with an error naming the empty ages (<a href="https://github.com/robjhyndman/demography/issues/5" class="external-link">#5</a>).</li>
+<code><a href="../reference/lca.html">lca()</a></code> and <code><a href="../reference/lca.html">bms()</a></code> fits now store log rates, not rates, in their <code>y</code> component. The rates are still stored in the component named after the series (e.g. <code>total</code>).</li>
+<li>
+<code><a href="../reference/pop.sim.html">pop.sim()</a></code> labels each simulated year by the year of the population it gives, so the first is one year later than before. The female array is now labelled by year too (<a href="https://github.com/robjhyndman/demography/issues/30" class="external-link">#30</a>).</li>
 </ul></div>
+<div class="section level3">
+<h3 id="new-features-development-version">New features<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h3>
+<ul><li>
+<code><a href="../reference/hfd.fx.html">hfd.fx()</a></code> reads fertility data from the Human Fertility Database, as <code><a href="../reference/hmd.html">hmd.mx()</a></code> does for mortality data (<a href="https://github.com/robjhyndman/demography/issues/1" class="external-link">#1</a>).</li>
+<li>New vignette introducing the package (<a href="https://github.com/antagomir" class="external-link">@antagomir</a>, <a href="https://github.com/robjhyndman/demography/issues/15" class="external-link">#15</a>).</li>
+<li>New datasets <code>nor.mort</code>, <code>nor.pop</code> and <code>nor.fert</code> with Norwegian mortality (1900-2024), population (1900-2025) and fertility (1967-2024) data.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="minor-improvements-and-fixes-development-version">Minor improvements and fixes<a class="anchor" aria-label="anchor" href="#minor-improvements-and-fixes-development-version"></a></h3>
+<ul><li>
+<code>fdm(transform = FALSE)</code> forecasts are no longer back-transformed, which made them far too large. <code><a href="../reference/coherentfdm.html">coherentfdm()</a></code> stops with an error for <code>transform = FALSE</code>.</li>
+<li>
+<code>forecast.fdm(pimethod = "nonparametric")</code> reverses the model’s Box-Cox transformation rather than always taking exponentials.</li>
+<li>
+<code>lifetable(type = "cohort")</code> of a forecast from <code><a href="../reference/forecast.fdm.html">forecast.fdm()</a></code> or <code><a href="../reference/forecast.lca.html">forecast.lca()</a></code> follows each cohort back into the fitted data, so cohorts born before the forecast period can be completed (<a href="https://github.com/spedygiorgio" class="external-link">@spedygiorgio</a>, <a href="https://github.com/robjhyndman/demography/issues/17" class="external-link">#17</a>).</li>
+<li>
+<code>lca(interpolate = TRUE)</code> and <code>compare.demogdata(interpolate = TRUE)</code> estimate ages with no positive rate in any year from neighbouring ages, with a warning. Without interpolation, <code><a href="../reference/lca.html">lca()</a></code> stops with an error naming any ages with zero or missing rates (<a href="https://github.com/robjhyndman/demography/issues/5" class="external-link">#5</a>).</li>
+<li>
+<code><a href="https://rdrr.io/r/stats/simulate.html" class="external-link">simulate()</a></code> for functional model forecasts uses its <code>seed</code> argument, and simulates nearly constant coefficients without noise instead of failing (<a href="https://github.com/sinafala" class="external-link">@sinafala</a>, <a href="https://github.com/robjhyndman/demography/issues/65" class="external-link">#65</a>).</li>
+<li>Now requires forecast 9.1.0 or later, so <code><a href="https://rdrr.io/r/stats/simulate.html" class="external-link">simulate()</a></code> of <code><a href="../reference/coherentfdm.html">coherentfdm()</a></code> forecasts no longer stops with “‘ar’ part of model is not stationary” (<a href="https://github.com/sinafala" class="external-link">@sinafala</a>, <a href="https://github.com/robjhyndman/demography/issues/63" class="external-link">#63</a>).</li>
+<li>Now requires ftsa 6.4 or later, fixing forecasts of <code>fdm(method = "M")</code> fits (<a href="https://github.com/zjyap88" class="external-link">@zjyap88</a>, <a href="https://github.com/robjhyndman/demography/issues/55" class="external-link">#55</a>).</li>
+<li>
+<code>lca(adjust = "dt")</code> and <code>lca(adjust = "e0")</code> record years where no k_t can be found in a new <code>adjust.failed</code> component, with one summary warning, and use the unadjusted k_t there instead of stopping (<a href="https://github.com/sinafala" class="external-link">@sinafala</a>, <a href="https://github.com/robjhyndman/demography/issues/64" class="external-link">#64</a>).</li>
+<li>
+<code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code> of <code><a href="../reference/fdm.html">fdm()</a></code> and <code><a href="../reference/coherentfdm.html">coherentfdm()</a></code> forecasts no longer compares log rates with rates in its error measures, and labels coherent results by component.</li>
+<li>
+<code><a href="../reference/compare.demogdata.html">compare.demogdata()</a></code> combines forecast rates above age 100 using the observed populations, as it does for the data, instead of warning and cutting them off at age 100.</li>
+<li>
+<code>lca(chooseperiod = TRUE)</code> and <code><a href="../reference/lca.html">bms()</a></code> return fitted values and residuals of the type set by <code>restype</code>, and the user’s call (<a href="https://github.com/HoxD" class="external-link">@HoxD</a>, <a href="https://github.com/robjhyndman/demography/issues/56" class="external-link">#56</a>).</li>
+<li>
+<code><a href="../reference/life.expectancy.html">e0()</a></code> explains that it needs data from age 0 and points to <code>flife.expectancy(age = )</code> for other ages (<a href="https://github.com/robjhyndman/demography/issues/9" class="external-link">#9</a>).</li>
+<li>
+<code><a href="../reference/hfd.fx.html">hfd.fx()</a></code>, <code><a href="../reference/hmd.html">hmd.mx()</a></code>, <code><a href="../reference/hmd.html">hmd.pop()</a></code> and <code><a href="../reference/hmd.html">hmd.e0()</a></code> download each dataset only once per session.</li>
+<li>Bug fixes.</li>
+<li>Documentation improvements.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="2.0.1" id="demography-201">demography 2.0.1<a class="anchor" aria-label="anchor" href="#demography-201"></a></h2><p class="text-muted">CRAN release: 2025-10-06</p>
 <ul><li>Updated HMDHFDplus dependency to v2.08+</li>

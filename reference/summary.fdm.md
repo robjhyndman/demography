@@ -17,7 +17,7 @@ summary(object, ...)
 
 - object:
 
-  Output from [`fdm`](fdm.md) or [`lca`](lca.md).
+  Output from [`fdm()`](fdm.md) or [`lca()`](lca.md).
 
 - ...:
 
@@ -25,8 +25,8 @@ summary(object, ...)
 
 ## See also
 
-[`fdm`](fdm.md), [`lca`](lca.md), [`bms`](lca.md),
-[`compare.demogdata`](compare.demogdata.md)
+[`fdm()`](fdm.md), [`lca()`](lca.md), [`bms()`](lca.md),
+[`compare.demogdata()`](compare.demogdata.md)
 
 ## Author
 

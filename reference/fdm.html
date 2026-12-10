@@ -19,7 +19,8 @@ decomposition."><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hack-f
     </button>
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
-      <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+      <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../articles/demography.html">Get started</a></li>
+<li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
@@ -88,7 +89,7 @@ upper age group.</p></dd>
 <dt id="arg-method">method<a class="anchor" aria-label="anchor" href="#arg-method"></a></dt>
 <dd><p>Method to use for principal components decomposition.
 Possibilities are “M”, “rapca” and “classical”. See
-<code><a href="https://rdrr.io/pkg/ftsa/man/ftsm.html" class="external-link">ftsm</a></code> for details.</p></dd>
+<code><a href="https://rdrr.io/pkg/ftsa/man/ftsm.html" class="external-link">ftsa::ftsm()</a></code> for details.</p></dd>
 
 
 <dt id="arg-lambda">lambda<a class="anchor" aria-label="anchor" href="#arg-lambda"></a></dt>
@@ -111,7 +112,7 @@ transformation before the model is fitted.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>Extra arguments passed to <code><a href="https://rdrr.io/pkg/ftsa/man/ftsm.html" class="external-link">ftsm</a></code>.</p></dd>
+<dd><p>Extra arguments passed to <code><a href="https://rdrr.io/pkg/ftsa/man/ftsm.html" class="external-link">ftsa::ftsm()</a></code>.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -122,54 +123,57 @@ transformation before the model is fitted.</p></dd>
  <dt>age</dt>
 <dd><p>Ages from <code>data</code> object.</p></dd>
 
-  <dt>year</dt>
+<dt>year</dt>
 <dd><p>Years from <code>data</code> object.</p></dd>
- <dt>&lt;series&gt;</dt>
+ <dt><code>&lt;series&gt;</code></dt>
 <dd><p>Matrix of
-  demographic data as contained in <code>data</code>. It takes the name given by
-  the series argument.</p></dd>
+demographic data as contained in <code>data</code>. It takes the name given by
+the series argument.</p></dd>
  <dt>fitted</dt>
 <dd><p>Matrix of fitted values.</p></dd>
 
-  <dt>residuals</dt>
+<dt>residuals</dt>
 <dd><p>Residuals (difference between observed and fitted).</p></dd>
 
-  <dt>basis</dt>
+<dt>basis</dt>
 <dd><p>Matrix of basis functions evaluated at each age level (one
-  column for each basis function). The first column is the fitted mean.</p></dd>
+column for each basis function). The first column is the fitted mean.</p></dd>
 
-  <dt>coeffs</dt>
+<dt>coeffs</dt>
 <dd><p>Matrix of coefficients (one column for each coefficient
-  series). The first column are all ones.</p></dd>
+series). The first column are all ones.</p></dd>
  <dt>mean.se</dt>
 <dd><p>Standard errors for
-  the estimated mean function.</p></dd>
+the estimated mean function.</p></dd>
  <dt>varprop</dt>
 <dd><p>Proportion of variation
-  explained by each basis function.</p></dd>
+explained by each basis function.</p></dd>
  <dt>weights</dt>
 <dd><p>Weight associated with
-  each time period.</p></dd>
+each time period.</p></dd>
  <dt>v</dt>
 <dd><p>Measure of variation for each time period.</p></dd>
 
-  <dt>type</dt>
+<dt>type</dt>
 <dd><p>Data type (mortality, fertility, etc.)</p></dd>
  <dt>y</dt>
 <dd><p>The data
-  stored as a functional time series object.</p></dd>
+stored as a functional time series object.</p></dd>
+ <dt>transform</dt>
+<dd><p>Whether
+<code>y</code> holds Box-Cox transformed data.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
     <p>Hyndman, R.J., and Ullah, S. (2007) Robust forecasting of
 mortality and fertility rates: a functional data approach.
-<em>Computational Statistics &amp; Data Analysis</em>, <b>51</b>, 4942-4956.
+<em>Computational Statistics &amp; Data Analysis</em>, <strong>51</strong>, 4942-4956.
 <a href="https://robjhyndman.com/publications/funcfor/" class="external-link">https://robjhyndman.com/publications/funcfor/</a></p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p><code><a href="https://rdrr.io/pkg/ftsa/man/ftsm.html" class="external-link">ftsm</a></code>, <code><a href="forecast.fdm.html">forecast.fdm</a></code></p></div>
+    <div class="dont-index"><p><code><a href="https://rdrr.io/pkg/ftsa/man/ftsm.html" class="external-link">ftsa::ftsm()</a></code>, <code><a href="forecast.fdm.html">forecast.fdm()</a></code></p></div>
     </div>
     <div class="section level2">
     <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>

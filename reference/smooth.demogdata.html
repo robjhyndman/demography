@@ -15,7 +15,8 @@
     </button>
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
-      <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+      <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../articles/demography.html">Get started</a></li>
+<li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
@@ -60,14 +61,14 @@
 
 
 <dl><dt id="arg-data">data<a class="anchor" aria-label="anchor" href="#arg-data"></a></dt>
-<dd><p>Demogdata object such as created using <code><a href="read.demogdata.html">read.demogdata</a></code>.</p></dd>
+<dd><p>Demogdata object such as created using <code><a href="read.demogdata.html">read.demogdata()</a></code>.</p></dd>
 
 
 <dt id="arg-method">method<a class="anchor" aria-label="anchor" href="#arg-method"></a></dt>
 <dd><p>Method of smoothing. Possibilities: <code>"mspline"</code> (monotonic regression splines),
 <code>"cspline"</code> (concave regression splines),
 <code>"spline"</code> (unconstrained regression splines),
-<code>"loess"</code> (local quadratic using <code><a href="https://rdrr.io/r/stats/loess.html" class="external-link">loess</a></code>).</p></dd>
+<code>"loess"</code> (local quadratic using <code><a href="https://rdrr.io/r/stats/loess.html" class="external-link">loess()</a></code>).</p></dd>
 
 
 <dt id="arg-age-grid">age.grid<a class="anchor" aria-label="anchor" href="#arg-age-grid"></a></dt>
@@ -120,19 +121,19 @@ variances of the estimated smooth curves.</p>
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>The value of <code>method</code> determines the type of smoothing used.</p><dl><dt>method="mspline"</dt>
 <dd><p>Weighted penalized regression splines with a monotonicity constraint. The curves are monotonically
-      increasing for age greater than b. Smoothness controlled by <code>k</code>. Methodology based on Wood (1994). Code calls <code><a href="https://rdrr.io/pkg/mgcv/man/gam.html" class="external-link">gam</a></code> for the basic
-      computations.</p></dd>
+increasing for age greater than b. Smoothness controlled by <code>k</code>. Methodology based on Wood (1994). Code calls <code><a href="https://rdrr.io/pkg/mgcv/man/gam.html" class="external-link">mgcv::gam()</a></code> for the basic
+computations.</p></dd>
 
-    <dt>method="cspline"</dt>
+<dt>method="cspline"</dt>
 <dd><p>Weighted regression B-splines with a concavity constraint. Smoothness controlled by <code>lambda</code>.
-      Methodology based on He and Ng (1999). Code calls <code><a href="https://rdrr.io/pkg/cobs/man/cobs.html" class="external-link">cobs</a></code> for the basic computations.</p></dd>
+Methodology based on He and Ng (1999). Code calls <code><a href="https://rdrr.io/pkg/cobs/man/cobs.html" class="external-link">cobs::cobs()</a></code> for the basic computations.</p></dd>
 
-    <dt>method="spline"</dt>
+<dt>method="spline"</dt>
 <dd><p>Unconstrained weighted penalized regression splines. Equivalent to "mspline" but with <code>b=Inf</code>.</p></dd>
 
-    <dt>method="loess"</dt>
+<dt>method="loess"</dt>
 <dd><p>Weighted locally quadratic regression. Smoothness controlled by span. Code calls
-      <code><a href="https://rdrr.io/r/stats/loess.html" class="external-link">loess</a></code> for the basic computations.</p></dd>
+<code><a href="https://rdrr.io/r/stats/loess.html" class="external-link">loess()</a></code> for the basic computations.</p></dd>
 
 
 </dl><p>For mortality data with <code>weight=TRUE</code>, the log rates are smoothed by maximising the Poisson likelihood of the

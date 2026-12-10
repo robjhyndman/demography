@@ -1,4 +1,4 @@
-# Combine the upperages of a demogdata object.
+# Combine the upperages of a demogdata object
 
 Computes demographic rates by combining age groups.
 
@@ -13,8 +13,8 @@ set.upperage(data, max.age)
 - data:
 
   Demogdata object such as created using
-  [`read.demogdata`](read.demogdata.md) or
-  [`smooth.demogdata`](smooth.demogdata.md).
+  [`read.demogdata()`](read.demogdata.md) or
+  [`smooth.demogdata()`](smooth.demogdata.md).
 
 - max.age:
 

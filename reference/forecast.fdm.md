@@ -1,4 +1,4 @@
-# Forecast functional demographic model.
+# Forecast functional demographic model
 
 The coefficients from the fitted object are forecast using a univariate
 time series model. The forecast coefficients are then multiplied by the
@@ -23,7 +23,7 @@ forecast(
 
 - object:
 
-  Output from [`fdm`](fdm.md).
+  Output from [`fdm()`](fdm.md).
 
 - h:
 
@@ -52,7 +52,7 @@ forecast(
 - ...:
 
   Other arguments as for
-  [`forecast.ftsm`](https://rdrr.io/pkg/ftsa/man/forecast.ftsm.html).
+  [`ftsa::forecast.ftsm()`](https://rdrr.io/pkg/ftsa/man/forecast.ftsm.html).
 
 ## Value
 
@@ -108,8 +108,8 @@ Object of class `fmforecast` with the following components:
 
 ## See also
 
-[`fdm`](fdm.md), [`forecast.lca`](forecast.lca.md),
-[`forecast.ftsm`](https://rdrr.io/pkg/ftsa/man/forecast.ftsm.html).
+[`fdm()`](fdm.md), [`forecast.lca()`](forecast.lca.md),
+[`ftsa::forecast.ftsm()`](https://rdrr.io/pkg/ftsa/man/forecast.ftsm.html).
 
 ## Author
 

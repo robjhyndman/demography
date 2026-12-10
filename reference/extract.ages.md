@@ -13,8 +13,8 @@ extract.ages(data, ages, combine.upper = TRUE)
 - data:
 
   Demogdata object such as created using
-  [`read.demogdata`](read.demogdata.md) or
-  [`smooth.demogdata`](smooth.demogdata.md).
+  [`read.demogdata()`](read.demogdata.md) or
+  [`smooth.demogdata()`](smooth.demogdata.md).
 
 - ages:
 

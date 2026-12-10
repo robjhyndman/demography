@@ -54,7 +54,7 @@ Object of class “demogdata” with the following components:
 
 ## See also
 
-[`demogdata`](demogdata.md)
+[`demogdata()`](demogdata.md)
 
 ## Author
 

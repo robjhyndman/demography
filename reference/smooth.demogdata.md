@@ -27,14 +27,14 @@ smooth.demogdata(
 - data:
 
   Demogdata object such as created using
-  [`read.demogdata`](read.demogdata.md).
+  [`read.demogdata()`](read.demogdata.md).
 
 - method:
 
   Method of smoothing. Possibilities: `"mspline"` (monotonic regression
   splines), `"cspline"` (concave regression splines), `"spline"`
   (unconstrained regression splines), `"loess"` (local quadratic using
-  [`loess`](https://rdrr.io/r/stats/loess.html)).
+  [`loess()`](https://rdrr.io/r/stats/loess.html)).
 
 - age.grid:
 
@@ -97,15 +97,15 @@ The value of `method` determines the type of smoothing used.
   Weighted penalized regression splines with a monotonicity constraint.
   The curves are monotonically increasing for age greater than b.
   Smoothness controlled by `k`. Methodology based on Wood (1994). Code
-  calls [`gam`](https://rdrr.io/pkg/mgcv/man/gam.html) for the basic
-  computations.
+  calls [`mgcv::gam()`](https://rdrr.io/pkg/mgcv/man/gam.html) for the
+  basic computations.
 
 - method="cspline":
 
   Weighted regression B-splines with a concavity constraint. Smoothness
   controlled by `lambda`. Methodology based on He and Ng (1999). Code
-  calls [`cobs`](https://rdrr.io/pkg/cobs/man/cobs.html) for the basic
-  computations.
+  calls [`cobs::cobs()`](https://rdrr.io/pkg/cobs/man/cobs.html) for the
+  basic computations.
 
 - method="spline":
 
@@ -115,8 +115,8 @@ The value of `method` determines the type of smoothing used.
 - method="loess":
 
   Weighted locally quadratic regression. Smoothness controlled by span.
-  Code calls [`loess`](https://rdrr.io/r/stats/loess.html) for the basic
-  computations.
+  Code calls [`loess()`](https://rdrr.io/r/stats/loess.html) for the
+  basic computations.
 
 For mortality data with `weight=TRUE`, the log rates are smoothed by
 maximising the Poisson likelihood of the deaths (rate times population)

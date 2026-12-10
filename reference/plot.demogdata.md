@@ -48,8 +48,8 @@ points(..., pch = 1)
 - x:
 
   Demogdata object such as created using
-  [`read.demogdata`](read.demogdata.md) or
-  [`smooth.demogdata`](smooth.demogdata.md).
+  [`read.demogdata()`](read.demogdata.md) or
+  [`smooth.demogdata()`](smooth.demogdata.md).
 
 - series:
 
@@ -85,7 +85,7 @@ points(..., pch = 1)
 - type:
 
   What type of plot should be drawn. See
-  [`plot`](https://rdrr.io/r/base/plot.html) for possible types.
+  [`base::plot()`](https://rdrr.io/r/base/plot.html) for possible types.
 
 - main:
 

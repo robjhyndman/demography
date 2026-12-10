@@ -1,8 +1,8 @@
 # Create demogdata object from raw data matrices
 
 Create demogdata object suitable for plotting using
-[`plot.demogdata`](plot.demogdata.md) and fitting an LC or BMS model
-using [`lca`](lca.md) or an FDA model using [`fdm`](fdm.md).
+[`plot.demogdata()`](plot.demogdata.md) and fitting an LC or BMS model
+using [`lca()`](lca.md) or an FDA model using [`fdm()`](fdm.md).
 
 ## Usage
 
@@ -84,7 +84,7 @@ Object of class “demogdata” with the following components:
 
 ## See also
 
-[`read.demogdata`](read.demogdata.md)
+[`read.demogdata()`](read.demogdata.md)
 
 ## Author
 

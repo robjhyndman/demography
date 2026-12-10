@@ -2,12 +2,12 @@
 
 `hmd.mx` reads "Mx" (1x1) data from the Human Mortality Database (HMD
 <https://www.mortality.org>) and constructs a demogdata object suitable
-for plotting using [`plot.demogdata`](plot.demogdata.md) and fitting an
-LC or BMS model using [`lca`](lca.md) or an FDA model using
-[`fdm`](fdm.md). `hmd.pop` reads "Population" (1x1) data from the HMD
+for plotting using [`plot.demogdata()`](plot.demogdata.md) and fitting
+an LC or BMS model using [`lca()`](lca.md) or an FDA model using
+[`fdm()`](fdm.md). `hmd.pop` reads "Population" (1x1) data from the HMD
 and constructs a demogdata object suitable for plotting using
-[`plot.demogdata`](plot.demogdata.md). `hmd.e0` reads life expectancy at
-birth from the HMD and returns the result as a `ts` object.
+[`plot.demogdata()`](plot.demogdata.md). `hmd.e0` reads life expectancy
+at birth from the HMD and returns the result as a `ts` object.
 
 ## Usage
 
@@ -78,10 +78,14 @@ In order to read the data, users are required to create their account
 via the HMD website (<https://www.mortality.org>), and obtain a valid
 username and password.
 
+Downloaded data are kept in the R session's temporary directory, so
+repeated calls for the same country in a session do not download the
+data again.
+
 ## See also
 
-[`demogdata`](demogdata.md),[`read.demogdata`](read.demogdata.md),[`plot.demogdata`](plot.demogdata.md),
-[`life.expectancy`](life.expectancy.md)
+[`demogdata()`](demogdata.md),[`read.demogdata()`](read.demogdata.md),[`plot.demogdata()`](plot.demogdata.md),
+[`life.expectancy()`](life.expectancy.md)
 
 ## Author
 

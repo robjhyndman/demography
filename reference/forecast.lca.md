@@ -1,4 +1,4 @@
-# Forecast demogdata data using Lee-Carter method.
+# Forecast demogdata data using Lee-Carter method
 
 The kt coefficients are forecast using a random walk with drift. The
 forecast coefficients are then multiplied by bx to obtain a forecast
@@ -22,7 +22,7 @@ forecast(
 
 - object:
 
-  Output from [`lca`](lca.md).
+  Output from [`lca()`](lca.md).
 
 - h:
 
@@ -93,7 +93,7 @@ Other components included are
 
 ## See also
 
-[`lca`](lca.md), [`plot.fmforecast`](plot.fmforecast.md)
+[`lca()`](lca.md), [`plot.fmforecast()`](plot.fmforecast.md)
 
 ## Author
 

@@ -19,7 +19,7 @@ cm.splinefun(x, y = NULL, ...)
 
   vectors giving the coordinates of the points to be interpolated.
   Alternatively a single plotting structure can be specified: see
-  [`xy.coords`](https://rdrr.io/r/grDevices/xy.coords.html).
+  [`grDevices::xy.coords()`](https://rdrr.io/r/grDevices/xy.coords.html).
 
 - n:
 
@@ -53,8 +53,8 @@ cm.splinefun(x, y = NULL, ...)
 ## Details
 
 These are simply wrappers to the
-[`splinefun`](https://rdrr.io/r/stats/splinefun.html) function family
-from the stats package.
+[`stats::splinefun()`](https://rdrr.io/r/stats/splinefun.html) function
+family from the stats package.
 
 ## References
 

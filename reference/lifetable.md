@@ -21,9 +21,9 @@ lifetable(
 - data:
 
   Demogdata object such as obtained from
-  [`read.demogdata`](read.demogdata.md),
-  [`forecast.fdm`](forecast.fdm.md) or
-  [`forecast.lca`](forecast.lca.md).
+  [`read.demogdata()`](read.demogdata.md),
+  [`forecast.fdm()`](forecast.fdm.md) or
+  [`forecast.lca()`](forecast.lca.md).
 
 - series:
 
@@ -40,7 +40,9 @@ lifetable(
 
 - max.age:
 
-  Age for last row. Ages beyond this are combined.
+  Age for last row. Ages beyond this are combined. The default caps the
+  table at 100; set `max.age` explicitly to use older ages, such as
+  `max.age = 110`.
 
 - type:
 
@@ -112,6 +114,16 @@ years in `years` are computed. On the other hand, if `ages=0:100` and
 `years=1950:2010`, then lifetables of each age cohort in 1950 are
 computed.
 
+When `data` is a forecast from [`forecast.fdm()`](forecast.fdm.md) or
+[`forecast.lca()`](forecast.lca.md) and `type="cohort"`, the cohorts are
+followed back into the historical data to which the model was fitted. So
+the cohort mortality rates (`mx`) are observed rates for years up to the
+end of the data, and forecast rates after that. By default, the cohorts
+are then the age cohorts in the first forecast year. Use `years` to
+choose others. For coherent forecasts from
+[`forecast.fdmpr()`](forecast.fdmpr.md), pass one component, such as
+`fcast$male`.
+
 In all cases, \\q_x = m_x/(1+\[(1-a_x)m_x\])\\ as per Chiang (1984).
 
 Warning: the code has only been tested for data based on single-year age
@@ -130,7 +142,7 @@ measuring and modeling population processes*. Blackwell
 
 ## See also
 
-[`life.expectancy`](life.expectancy.md)
+[`life.expectancy()`](life.expectancy.md)
 
 ## Author
 
@@ -364,4 +376,111 @@ lifetable(fr.mort, years = 1950)
 #> 99  1950  98 0.4717 0.3817 0.0025 0.0010 0.0020  0.0045  1.8054
 #> 100 1950  99 0.4779 0.3857 0.0016 0.0006 0.0013  0.0025  1.6112
 #> 101 1950 100 0.7639 1.0000 0.0010 0.0010 0.0013  0.0013  1.3091
+
+# Cohort lifetable of those born in 1950, observed rates to 2006 then forecasts
+france.fcast50 <- forecast(france.LC, h = 50)
+lt1950 <- lifetable(france.fcast50, type = "cohort", ages = 0, years = 1950)
+lt1950$qx
+#>       1950 age 0
+#> 0   0.0513873463
+#> 1   0.0055644751
+#> 2   0.0018333179
+#> 3   0.0010274719
+#> 4   0.0007507181
+#> 5   0.0005488493
+#> 6   0.0005018740
+#> 7   0.0004558961
+#> 8   0.0003439408
+#> 9   0.0003639338
+#> 10  0.0002899580
+#> 11  0.0002859591
+#> 12  0.0003469398
+#> 13  0.0003799278
+#> 14  0.0004608938
+#> 15  0.0005998201
+#> 16  0.0006857648
+#> 17  0.0008146680
+#> 18  0.0010444543
+#> 19  0.0011783054
+#> 20  0.0010963986
+#> 21  0.0012791813
+#> 22  0.0013041490
+#> 23  0.0011862959
+#> 24  0.0010914041
+#> 25  0.0010274719
+#> 26  0.0009925072
+#> 27  0.0011253664
+#> 28  0.0010164831
+#> 29  0.0011213709
+#> 30  0.0011063876
+#> 31  0.0011383517
+#> 32  0.0012152611
+#> 33  0.0013311135
+#> 34  0.0013910318
+#> 35  0.0014499481
+#> 36  0.0015677701
+#> 37  0.0015947274
+#> 38  0.0016855782
+#> 39  0.0019141662
+#> 40  0.0020838266
+#> 41  0.0023821593
+#> 42  0.0023552232
+#> 43  0.0027940911
+#> 44  0.0028539217
+#> 45  0.0029436610
+#> 46  0.0031629898
+#> 47  0.0033902434
+#> 48  0.0035925352
+#> 49  0.0038864331
+#> 50  0.0041633153
+#> 51  0.0043674419
+#> 52  0.0047248116
+#> 53  0.0050880230
+#> 54  0.0051845254
+#> 55  0.0054441402
+#> 56  0.0059243986
+#> 57  0.0051509993
+#> 58  0.0054565236
+#> 59  0.0058164304
+#> 60  0.0061335888
+#> 61  0.0064598798
+#> 62  0.0069343553
+#> 63  0.0074479465
+#> 64  0.0080525964
+#> 65  0.0087731641
+#> 66  0.0095533928
+#> 67  0.0103179212
+#> 68  0.0112027974
+#> 69  0.0120125658
+#> 70  0.0129027809
+#> 71  0.0139939625
+#> 72  0.0152809158
+#> 73  0.0168274383
+#> 74  0.0188513136
+#> 75  0.0211023708
+#> 76  0.0238836659
+#> 77  0.0269075582
+#> 78  0.0302774967
+#> 79  0.0341393993
+#> 80  0.0373442987
+#> 81  0.0417532635
+#> 82  0.0466224771
+#> 83  0.0525062334
+#> 84  0.0593468144
+#> 85  0.0684521989
+#> 86  0.0801627839
+#> 87  0.0931866109
+#> 88  0.1090537078
+#> 89  0.1261452915
+#> 90  0.1429236165
+#> 91  0.1623122178
+#> 92  0.1837817631
+#> 93  0.2080649354
+#> 94  0.2327309806
+#> 95  0.2482356359
+#> 96  0.2577040197
+#> 97  0.2666233393
+#> 98  0.2658969040
+#> 99  0.2483557971
+#> 100 1.0000000000
 ```

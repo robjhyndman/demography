@@ -1,6 +1,6 @@
-# Forecast coherent functional demographic model.
+# Forecast coherent functional demographic model
 
-The product and ratio models from [`coherentfdm`](coherentfdm.md) are
+The product and ratio models from [`coherentfdm()`](coherentfdm.md) are
 forecast, and the results combined to give forecasts for each group in
 the original data.
 
@@ -15,7 +15,7 @@ forecast(object, h = 50, level = 80, K = 100, drange = c(0, 0.5), ...)
 
 - object:
 
-  Output from [`coherentfdm`](coherentfdm.md).
+  Output from [`coherentfdm()`](coherentfdm.md).
 
 - h:
 
@@ -36,7 +36,7 @@ forecast(object, h = 50, level = 80, K = 100, drange = c(0, 0.5), ...)
 
 - ...:
 
-  Other arguments as for [`forecast.fdm`](forecast.fdm.md).
+  Other arguments as for [`forecast.fdm()`](forecast.fdm.md).
 
 ## Value
 
@@ -47,7 +47,7 @@ list of forecasts from each of the ratio models.
 
 ## See also
 
-[`coherentfdm`](coherentfdm.md), [`forecast.fdm`](forecast.fdm.md).
+[`coherentfdm()`](coherentfdm.md), [`forecast.fdm()`](forecast.fdm.md).
 
 ## Author
 
@@ -100,10 +100,15 @@ models(fr.fcast)
 #> 
 #> -- Coefficient 4 --
 #> Series: xx[, i] 
-#> ARIMA(0,0,0) with zero mean 
+#> ARIMA(1,0,0) with zero mean 
 #> 
-#> sigma^2 = 0.03996:  log likelihood = 10.89
-#> AIC=-19.78   AICc=-19.71   BIC=-17.74
+#> Coefficients:
+#>          ar1
+#>       0.1974
+#> s.e.  0.1320
+#> 
+#> sigma^2 = 0.03911:  log likelihood = 11.99
+#> AIC=-19.97   AICc=-19.75   BIC=-15.88
 #> 
 #> -- Coefficient 5 --
 #> Series: xx[, i] 

@@ -21,7 +21,8 @@ it will use all available groups."><link rel="stylesheet" href="https://cdn.jsde
     </button>
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
-      <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+      <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../articles/demography.html">Get started</a></li>
+<li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
@@ -69,16 +70,17 @@ mean.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>Extra arguments passed to <code><a href="fdm.html">fdm</a></code>.</p></dd>
+<dd><p>Extra arguments passed to <code><a href="fdm.html">fdm()</a></code>, except <code>transform = FALSE</code>:
+the product and ratios are modelled on the Box-Cox transformed scale.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A list (of class <code>fdmpr</code>) consisting of two objects:
-  <code>product</code> (an <code><a href="fdm.html">fdm</a></code> object containing a del for the
-  geometric mean of the data) and <code>ratio</code> (a list of <code><a href="fdm.html">fdm</a></code>
-  objects, being the models for the ratio of each series with the geometric
-  mean).</p>
+<code>product</code> (an <code><a href="fdm.html">fdm()</a></code> object containing a del for the
+geometric mean of the data) and <code>ratio</code> (a list of <code><a href="fdm.html">fdm()</a></code>
+objects, being the models for the ratio of each series with the geometric
+mean).</p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
@@ -89,7 +91,7 @@ models. <em>Demography</em>, to appear.
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p><code><a href="fdm.html">fdm</a></code>, <code><a href="forecast.fdmpr.html">forecast.fdmpr</a></code></p></div>
+    <div class="dont-index"><p><code><a href="fdm.html">fdm()</a></code>, <code><a href="forecast.fdmpr.html">forecast.fdmpr()</a></code></p></div>
     </div>
     <div class="section level2">
     <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>

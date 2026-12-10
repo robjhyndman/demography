@@ -1,9 +1,9 @@
-# Simulate future sample paths from functional demographic model forecasts.
+# Simulate future sample paths from functional demographic model forecasts
 
 This function will simulate future sample paths given forecasting models
 from a functional demographic model such as those obtained using
-[`forecast.fdm`](forecast.fdm.md) or
-[`forecast.fdmpr`](forecast.fdmpr.md).
+[`forecast.fdm()`](forecast.fdm.md) or
+[`forecast.fdmpr()`](forecast.fdmpr.md).
 
 ## Usage
 
@@ -19,7 +19,7 @@ simulate(
 )
 
 # S3 method for class 'fmforecast2'
-simulate(object, ...)
+simulate(object, nsim = 100, seed = NULL, ...)
 ```
 
 ## Arguments
@@ -27,7 +27,7 @@ simulate(object, ...)
 - object:
 
   Object of class `fmforecast`. Typically, this is output from
-  [`forecast.fdm`](forecast.fdm.md).
+  [`forecast.fdm()`](forecast.fdm.md).
 
 - nsim:
 
@@ -36,7 +36,7 @@ simulate(object, ...)
 - seed:
 
   Either NULL or an integer that will be used in a call to set.seed
-  before simulating the time seriers. The default, NULL will not change
+  before simulating the time series. The default, NULL will not change
   the random generator state.
 
 - bootstrap:
@@ -61,8 +61,9 @@ simulated values (in the case of a `fmforecast2` object).
 
 ## See also
 
-[`forecast.fdm`](forecast.fdm.md), [`forecast.lca`](forecast.lca.md),
-[`forecast.ftsm`](https://rdrr.io/pkg/ftsa/man/forecast.ftsm.html).
+[`forecast.fdm()`](forecast.fdm.md),
+[`forecast.lca()`](forecast.lca.md),
+[`ftsa::forecast.ftsm()`](https://rdrr.io/pkg/ftsa/man/forecast.ftsm.html).
 
 ## Author
 

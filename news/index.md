@@ -2,20 +2,96 @@
 
 ## demography (development version)
 
-- [`smooth.demogdata()`](../reference/smooth.demogdata.md) now smooths
-  mortality rates by Poisson likelihood when `weight = TRUE`, so cells
-  with no deaths are kept in the fit rather than dropped. Previously the
-  smoothed rates of small populations were biased upwards
-  ([\#62](https://github.com/robjhyndman/demography/issues/62)).
+### Breaking changes
+
+- `smooth.demogdata(weight = TRUE)` smooths mortality rates by Poisson
+  likelihood, keeping cells with no deaths, so smoothed rates of small
+  populations are no longer biased upwards
+  ([@sinafala](https://github.com/sinafala),
+  [\#62](https://github.com/robjhyndman/demography/issues/62)).
 - `smooth.demogdata(method = "msplinecobs")` is deprecated; use
-  `method = "mspline"` instead. Its least-absolute-deviation fits give
-  biased rates when death counts are small.
+  `method = "mspline"` instead.
+- [`lca()`](../reference/lca.md) and [`bms()`](../reference/lca.md) fits
+  now store log rates, not rates, in their `y` component. The rates are
+  still stored in the component named after the series (e.g. `total`).
+- [`pop.sim()`](../reference/pop.sim.md) labels each simulated year by
+  the year of the population it gives, so the first is one year later
+  than before. The female array is now labelled by year too
+  ([\#30](https://github.com/robjhyndman/demography/issues/30)).
+
+### New features
+
+- [`hfd.fx()`](../reference/hfd.fx.md) reads fertility data from the
+  Human Fertility Database, as [`hmd.mx()`](../reference/hmd.md) does
+  for mortality data
+  ([\#1](https://github.com/robjhyndman/demography/issues/1)).
+- New vignette introducing the package
+  ([@antagomir](https://github.com/antagomir),
+  [\#15](https://github.com/robjhyndman/demography/issues/15)).
+- New datasets `nor.mort`, `nor.pop` and `nor.fert` with Norwegian
+  mortality (1900-2024), population (1900-2025) and fertility
+  (1967-2024) data.
+
+### Minor improvements and fixes
+
+- `fdm(transform = FALSE)` forecasts are no longer back-transformed,
+  which made them far too large.
+  [`coherentfdm()`](../reference/coherentfdm.md) stops with an error for
+  `transform = FALSE`.
+- `forecast.fdm(pimethod = "nonparametric")` reverses the model’s
+  Box-Cox transformation rather than always taking exponentials.
+- `lifetable(type = "cohort")` of a forecast from
+  [`forecast.fdm()`](../reference/forecast.fdm.md) or
+  [`forecast.lca()`](../reference/forecast.lca.md) follows each cohort
+  back into the fitted data, so cohorts born before the forecast period
+  can be completed ([@spedygiorgio](https://github.com/spedygiorgio),
+  [\#17](https://github.com/robjhyndman/demography/issues/17)).
 - `lca(interpolate = TRUE)` and `compare.demogdata(interpolate = TRUE)`
-  no longer fail when an age has no positive rate in any year (for
-  example, no exposure or no deaths). Such ages are now estimated from
-  neighbouring ages, with a warning naming them. Without interpolation,
-  [`lca()`](../reference/lca.md) stops with an error naming the empty
-  ages ([\#5](https://github.com/robjhyndman/demography/issues/5)).
+  estimate ages with no positive rate in any year from neighbouring
+  ages, with a warning. Without interpolation,
+  [`lca()`](../reference/lca.md) stops with an error naming any ages
+  with zero or missing rates
+  ([\#5](https://github.com/robjhyndman/demography/issues/5)).
+- [`simulate()`](https://rdrr.io/r/stats/simulate.html) for functional
+  model forecasts uses its `seed` argument, and simulates nearly
+  constant coefficients without noise instead of failing
+  ([@sinafala](https://github.com/sinafala),
+  [\#65](https://github.com/robjhyndman/demography/issues/65)).
+- Now requires forecast 9.1.0 or later, so
+  [`simulate()`](https://rdrr.io/r/stats/simulate.html) of
+  [`coherentfdm()`](../reference/coherentfdm.md) forecasts no longer
+  stops with “‘ar’ part of model is not stationary”
+  ([@sinafala](https://github.com/sinafala),
+  [\#63](https://github.com/robjhyndman/demography/issues/63)).
+- Now requires ftsa 6.4 or later, fixing forecasts of
+  `fdm(method = "M")` fits ([@zjyap88](https://github.com/zjyap88),
+  [\#55](https://github.com/robjhyndman/demography/issues/55)).
+- `lca(adjust = "dt")` and `lca(adjust = "e0")` record years where no
+  k_t can be found in a new `adjust.failed` component, with one summary
+  warning, and use the unadjusted k_t there instead of stopping
+  ([@sinafala](https://github.com/sinafala),
+  [\#64](https://github.com/robjhyndman/demography/issues/64)).
+- [`summary()`](https://rdrr.io/r/base/summary.html) of
+  [`fdm()`](../reference/fdm.md) and
+  [`coherentfdm()`](../reference/coherentfdm.md) forecasts no longer
+  compares log rates with rates in its error measures, and labels
+  coherent results by component.
+- [`compare.demogdata()`](../reference/compare.demogdata.md) combines
+  forecast rates above age 100 using the observed populations, as it
+  does for the data, instead of warning and cutting them off at age 100.
+- `lca(chooseperiod = TRUE)` and [`bms()`](../reference/lca.md) return
+  fitted values and residuals of the type set by `restype`, and the
+  user’s call ([@HoxD](https://github.com/HoxD),
+  [\#56](https://github.com/robjhyndman/demography/issues/56)).
+- [`e0()`](../reference/life.expectancy.md) explains that it needs data
+  from age 0 and points to `flife.expectancy(age = )` for other ages
+  ([\#9](https://github.com/robjhyndman/demography/issues/9)).
+- [`hfd.fx()`](../reference/hfd.fx.md),
+  [`hmd.mx()`](../reference/hmd.md), [`hmd.pop()`](../reference/hmd.md)
+  and [`hmd.e0()`](../reference/hmd.md) download each dataset only once
+  per session.
+- Bug fixes.
+- Documentation improvements.
 
 ## demography 2.0.1
 

@@ -20,9 +20,8 @@ You can also install the **development** version from
 
 ``` r
 
-# install.packages("devtools")
-library(devtools)
-install_github("robjhyndman/demography")
+# install.packages("pak")
+pak::pak("robjhyndman/demography")
 ```
 
 ## License
