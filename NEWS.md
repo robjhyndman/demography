@@ -1,5 +1,6 @@
 # demography (development version)
 
+- `e0()` now explains that it needs data including age 0 and points to `flife.expectancy(age = )` for other ages, instead of stopping with "age is less than minimum age". The help pages for `life.expectancy()` and `lifetable()` now give the default `max.age`, and show how to use ages above 100 (#9).
 - `fdm(transform = FALSE)` models are no longer back-transformed in `forecast()`, `simulate()`, `update()` and `summary()`, which gave forecasts far too large. `fdm()` fits now record `transform`. `coherentfdm()` stops with an error for `transform = FALSE`, as the product-ratio model is defined on the transformed scale.
 - `forecast.fdm(pimethod = "nonparametric")` now reverses the model's Box-Cox transformation instead of always taking exponentials, which gave wrong forecasts when `lambda` was not 0 (for example, fertility data).
 - `summary()` of forecasts from `fdm()` and `coherentfdm()` now reports meaningful error measures. Previously it treated the stored log rates as rates, giving large rate-scale errors and `NaN` on the log scale. Coherent summaries are now labelled by component, and years with missing values no longer turn the averages across years into `NaN`.

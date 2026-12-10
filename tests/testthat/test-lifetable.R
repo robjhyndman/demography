@@ -44,3 +44,14 @@ test_that("cohort lifetables work for other series of a forecast", {
   expect_equal(lt$mx[obs, 1], ltm$mx[obs, 1])
   expect_true(all(lt$mx[!obs, 1] >= ltm$mx[!obs, 1]))
 })
+
+test_that("e0() explains missing age 0 and max.age can exceed 100", {
+  x <- extract.ages(fr.mort, 1:110)
+  expect_error(e0(x), "flife.expectancy\\(data, age = 1\\)")
+  expect_equal(flife.expectancy(x, age = 1), life.expectancy(x, age = 1))
+  e100 <- e0(fr.mort)
+  e110 <- e0(fr.mort, max.age = 110)
+  expect_equal(e100, life.expectancy(fr.mort, max.age = 100))
+  expect_equal(e110, life.expectancy(fr.mort, max.age = 110))
+  expect_false(isTRUE(all.equal(e100, e110)))
+})

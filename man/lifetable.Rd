@@ -23,7 +23,8 @@ lifetable(
 
 \item{ages}{Vector indicating which ages to include in table.}
 
-\item{max.age}{Age for last row. Ages beyond this are combined.}
+\item{max.age}{Age for last row. Ages beyond this are combined. The default caps the table at 100;
+set \code{max.age} explicitly to use older ages, such as \code{max.age = 110}.}
 
 \item{type}{Type of lifetable: \code{period} or \code{cohort}.}
 }

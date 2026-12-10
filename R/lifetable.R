@@ -27,7 +27,8 @@
 #' @param series Name of series to use.  Default is the first series in \code{data[["rate"]]}.
 #' @param years Vector indicating which years to include in the tables.
 #' @param ages Vector indicating which ages to include in table.
-#' @param max.age Age for last row. Ages beyond this are combined.
+#' @param max.age Age for last row. Ages beyond this are combined. The default caps the table at 100;
+#' set \code{max.age} explicitly to use older ages, such as \code{max.age = 110}.
 #' @param type Type of lifetable: \code{period} or \code{cohort}.
 #'
 #' @return Object of class \dQuote{lifetable} containing the following components:
@@ -508,7 +509,8 @@ get.e0 <- function(x, agegroup, sex, startage = 0) {
 #' The function \code{flife.expectancy} is primarily designed for forecast life expectancies and will optionally
 #' produce prediction intervals. Where appropriate, it will package the results as a forecast object
 #' which makes it much easier to product nice plots of forecast life expectancies.
-#' The \code{e0} function is a shorthand wrapper for \code{flife.expectancy} with \code{age=0}.
+#' The \code{e0} function is a shorthand wrapper for \code{flife.expectancy} with \code{age=0}, so \code{data}
+#' must include age 0. For life expectancy at another age, use \code{flife.expectancy} with \code{age} set.
 #'
 #' @return Time series of life expectancies (one per year), or a forecast object of life expectancies (one per year).
 #'
@@ -519,7 +521,11 @@ get.e0 <- function(x, agegroup, sex, startage = 0) {
 #' @param years Vector indicating which years to use.
 #' @param type Either \code{period} or \code{cohort}.
 #' @param age Age at which life expectancy is to be calculated.
-#' @param max.age Maximum age for life table calculation.
+#' @param max.age Maximum age for life table calculation. Ages beyond this are combined into an open upper age group.
+#' The default is the smaller of 100 and the highest age in \code{data} for demogdata objects, and the highest age
+#' in \code{data} for forecasts. Set it explicitly to use older ages, such as \code{max.age = 110}.
+#' Note that \code{\link{lca}} combines ages above its own \code{max.age} (100 by default) before fitting,
+#' so forecasts from it only go beyond 100 if the model was fitted with a higher \code{max.age}.
 #' @param PI If TRUE, produce a prediction interval.
 #' @param nsim Number of simulations to use when computing a prediction interval.
 #' @param ... Other arguments passed to \code{simulate} when producing prediction intervals.
@@ -816,6 +822,13 @@ flife.expectancy <- function(
 e0 <- function(
     data, series = NULL, years = data$year,
     type = c("period", "cohort"), max.age = NULL, PI = FALSE, nsim = 500, ...) {
+  ages <- if (is.element("fmforecast2", class(data))) data[[1]]$age else data$age
+  if (min(ages) > 0) {
+    stop(
+      "e0() gives life expectancy at birth, but data has no age 0. ",
+      "Use flife.expectancy(data, age = ", min(ages), ") for life expectancy at age ", min(ages), "."
+    )
+  }
   flife.expectancy(data,
     series = series, years = years, age = 0,
     type = type, max.age = max.age, PI = PI, nsim = nsim, ...
