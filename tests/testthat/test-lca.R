@@ -43,6 +43,19 @@ test_that("lca() without interpolation names the empty ages", {
   expect_error(lca(d), "No positive mortality rates in any year at ages 5, 100")
 })
 
+test_that("lca() without interpolation names ages with zero rates in some years", {
+  ages <- 0:100
+  years <- 1971:2020
+  m0 <- 0.0003 + exp(-10 + 0.1 * ages)
+  mx <- sapply(seq_along(years), function(t) m0 * exp(-0.015 * t))
+  # No deaths at ages 5 and 7 in one year, with exposure as in other years
+  mx[ages %in% c(5, 7), 3] <- 0
+  d <- demogdata(mx, matrix(1e5, length(ages), length(years)), ages, years, "mortality", "Synthetic", "female")
+  expect_error(lca(d), "Zero or missing mortality rates in some years at ages 5, 7")
+  expect_warning(fit <- lca(d, interpolate = TRUE), "Replacing zero values")
+  expect_true(all(is.finite(fit$kt)))
+})
+
 test_that("fill.zero.matrix() handles edge cases", {
   mx <- matrix(c(0, 0, 0.1, 0.2, 0, 0.4), nrow = 3, byrow = TRUE)
   expect_warning(out <- fill.zero.matrix(mx, 0:2), "at age 0;")

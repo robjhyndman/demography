@@ -2,6 +2,7 @@
 
 - New vignette introducing the package, covering demogdata objects, plots, life tables, smoothing, Lee-Carter and functional data models, coherent forecasts, fertility, and stochastic population forecasting (#15).
 - New datasets `nor.mort`, `nor.pop` and `nor.fert` containing Norwegian mortality rates with exposures (1900-2024), populations on 1 January (1900-2025) and fertility rates (1967-2024).
+- `lca()` without interpolation now stops with an error naming the ages with zero or missing rates in some years, suggesting `interpolate = TRUE`, instead of failing in `svd()` with "infinite or missing values in 'x'".
 - `smooth.demogdata()` now smooths mortality rates by Poisson likelihood when `weight = TRUE`, so cells with no deaths are kept in the fit rather than dropped. Previously the smoothed rates of small populations were biased upwards (#62).
 - `smooth.demogdata(method = "msplinecobs")` is deprecated; use `method = "mspline"` instead. Its least-absolute-deviation fits give biased rates when death counts are small.
 - `lca(interpolate = TRUE)` and `compare.demogdata(interpolate = TRUE)` no longer fail when an age has no positive rate in any year (for example, no exposure or no deaths). Such ages are now estimated from neighbouring ages, with a warning naming them. Without interpolation, `lca()` stops with an error naming the empty ages (#5).

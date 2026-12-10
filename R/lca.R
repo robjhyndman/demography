@@ -165,6 +165,13 @@ lca <- function(
       data$type, age.list(ages[empty])
     ))
   }
+  gaps <- colSums(is.na(logrates)) > 0
+  if (any(gaps)) {
+    stop(sprintf(
+      "Zero or missing %s rates in some years at %s.\n Try setting interpolate=TRUE.",
+      data$type, age.list(ages[gaps])
+    ))
+  }
   clogrates <- sweep(logrates, 2, ax) # central log rates (with ax subtracted) (dimensions m*n)
   svd.mx <- svd(clogrates)
 
