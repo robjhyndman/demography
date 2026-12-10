@@ -661,6 +661,15 @@ compare.demogdata <- function(
   # Add life expectancies
   if (data$type == "mortality") {
     actual.le <- life.expectancy(subdata, series = series)
+    if (!is.null(subdata$pop)) {
+      # Forecasts have no populations: use the observed ones, so the forecast
+      # rates of the oldest ages are combined just as the data are
+      fdata <- subdata
+      fdata$rate <- list(fmx)
+      fdata$pop <- list(get.series(subdata$pop, series))
+      names(fdata$rate) <- names(fdata$pop) <- series
+      forecast <- fdata
+    }
     forecast.le <- life.expectancy(forecast, series = series)
     fred$life.expectancy <- cbind(actual.le, forecast.le, forecast.le - actual.le)
     dimnames(fred$life.expectancy)[[2]] <- c("Actual", "Forecast", "Error")

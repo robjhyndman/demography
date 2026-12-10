@@ -25,7 +25,7 @@ test_that("plot methods draw without error", {
     plot(fc, plot.type = "component")
   })
 
-  err <- suppressWarnings(compare.demogdata(extract.years(fr.mort, 2002:2006), fc))
+  err <- compare.demogdata(extract.years(fr.mort, 2002:2006), fc)
   expect_no_error({
     plot(err)
     plot(err, transform = FALSE)

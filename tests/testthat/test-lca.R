@@ -136,3 +136,17 @@ test_that("lca(chooseperiod = TRUE) keeps restype and the user's call (#56)", {
     expect_true(fit$call$chooseperiod)
   }
 })
+
+test_that("compare.demogdata() combines the oldest forecast ages as it does the data", {
+  fit <- suppressWarnings(fdm(extract.years(fr.sm, 1960:2001), series = "male", order = 2))
+  fc <- forecast(fit, h = 5)
+  data <- extract.years(fr.mort, 2002:2006)
+  # Forecasts go to age 110 but have no populations to combine ages over 100
+  err <- expect_no_warning(compare.demogdata(data, fc))
+  expect_equal(err$life.expectancy[, "Actual"], life.expectancy(data, series = "male"), ignore_attr = "names")
+  # The forecast rates are combined using the observed populations
+  fdata <- data
+  fdata$rate <- list(male = fc$rate$male)
+  fdata$pop <- data$pop["male"]
+  expect_equal(err$life.expectancy[, "Forecast"], life.expectancy(fdata, series = "male"), ignore_attr = "names")
+})
