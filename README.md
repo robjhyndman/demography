@@ -1,5 +1,6 @@
 
-<!-- README.md is generated from README.Rmd. Please edit that file -->
+
+<!-- README.md is generated from README.qmd. Please edit that file -->
 
 # demography
 
@@ -32,9 +33,8 @@ You can also install the **development** version from
 [Github](https://github.com/robjhyndman/demography)
 
 ``` r
-# install.packages("devtools")
-library(devtools)
-install_github("robjhyndman/demography")
+# install.packages("pak")
+pak::pak("robjhyndman/demography")
 ```
 
 ## License

@@ -4,7 +4,7 @@
 ^revdep$
 ^\.github$
 ^LICENSE\.md$
-README.Rmd
+^README\.qmd$
 rstudio
 Makefile
 ^pkgdown$
