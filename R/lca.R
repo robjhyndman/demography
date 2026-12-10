@@ -60,7 +60,7 @@
 #' \item{residuals}{Functional time series of residuals.}
 #' \item{fitted}{Functional time series containing estimated mortality or fertility rates from model}
 #' \item{varprop}{Proportion of variance explained by model.}
-#' \item{y}{The data stored as a functional time series object.}
+#' \item{y}{The log rates stored as a functional time series object.}
 #' \item{mdev}{Mean deviance of total and base lack of fit, as described in Booth, Maindonald and Smith.}
 #' \item{adjust.failed}{Data frame of the years in which no \eqn{k_t} reproduces the
 #'   observed total deaths (\code{adjust = "dt"}) or life expectancy (\code{adjust = "e0"}),
@@ -345,7 +345,7 @@ lca <- function(
     label = data$label, age = ages, year = year, mx = t(mx),
     ax = ax, bx = bx, kt = ts(kt, start = startyear, deltat = deltat), residuals = residuals, fitted = fitted,
     varprop = svd.mx$d[1]^2 / sum(svd.mx$d^2),
-    y = fts(ages, t(mx),
+    y = fts(ages, t(logrates),
       start = years[1], frequency = 1 / deltat, xname = "Age",
       yname = ifelse(data$type == "mortality", "Mortality", "Fertility")
     ),
@@ -444,9 +444,9 @@ printout <- function(output) {
   rownames(junk2) <- output$year
   colnames(junk2) <- c("IE", "ISE", "IPE", "IAPE")
   cat(paste("\nAverages across ages:\n"))
-  print(round(apply(junk1, 2, mean), 5))
+  print(round(colMeans(junk1, na.rm = TRUE), 5))
   cat(paste("\nAverages across years:\n"))
-  print(round(apply(junk2, 2, mean), 5))
+  print(round(colMeans(junk2, na.rm = TRUE), 5))
   cat("\n")
 }
 

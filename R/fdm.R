@@ -774,20 +774,29 @@ isfe.demogdata <- function(data, series = names(data$rate)[1], max.order = N - 3
 #' @export
 summary.fmforecast <- function(object, ...) {
   print(object)
+  # The data and one-step forecasts are both on the transformed scale
+  actual <- object$model$y$y
+  fitted <- object$fitted$y
+  lambda <- object$lambda
+  years <- object$model$year
 
   cat(sprintf("\nERROR MEASURES BASED ON %s RATES\n", toupper(object$type)))
-  printout(fdmMISE(object$model$y$y, exp(object$fitted$y), age = object$age, years = object$model$year))
+  printout(fdmMISE(InvBoxCox(actual, lambda), InvBoxCox(fitted, lambda), age = object$age, years = years))
 
-  cat(sprintf("\nERROR MEASURES BASED ON LOG %s RATES\n", toupper(object$type)))
-  printout(fdmMISE(log(object$model$y$y), object$fitted$y, age = object$age, years = object$model$year))
+  scale <- if (lambda == 0) "LOG" else "TRANSFORMED"
+  cat(sprintf("\nERROR MEASURES BASED ON %s %s RATES\n", scale, toupper(object$type)))
+  printout(fdmMISE(actual, fitted, age = object$age, years = years))
 }
 
 #' @export
 summary.fmforecast2 <- function(object, ...) {
   if (is.element("product", names(object))) # Assume coherent model
     {
+      cat("*** PRODUCT MODEL ***\n")
       summary(object$product)
+      cat("\n*** RATIO MODELS ***\n")
       for (i in 1:length(object$ratio)) {
+        cat(paste("\n", toupper(names(object$ratio))[i], "\n", sep = ""))
         summary(object$ratio[[i]])
       }
     } else {

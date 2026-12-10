@@ -1,5 +1,7 @@
 # demography (development version)
 
+- `summary()` of forecasts from `fdm()` and `coherentfdm()` now reports meaningful error measures. Previously it treated the stored log rates as rates, giving large rate-scale errors and `NaN` on the log scale. Coherent summaries are now labelled by component, and years with missing values no longer turn the averages across years into `NaN`.
+- The `y` component of `lca()` and `bms()` fits now holds log rates, as in `fdm()` fits, matching their fitted values and residuals. The rates themselves are still in the component named after the series.
 - New vignette introducing the package, covering demogdata objects, plots, life tables, smoothing, Lee-Carter and functional data models, coherent forecasts, fertility, and stochastic population forecasting (#15).
 - New datasets `nor.mort`, `nor.pop` and `nor.fert` containing Norwegian mortality rates with exposures (1900-2024), populations on 1 January (1900-2025) and fertility rates (1967-2024).
 - `lca()` without interpolation now stops with an error naming the ages with zero or missing rates in some years, suggesting `interpolate = TRUE`, instead of failing in `svd()` with "infinite or missing values in 'x'".
