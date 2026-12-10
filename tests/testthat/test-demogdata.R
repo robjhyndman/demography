@@ -56,6 +56,24 @@ test_that("read.demogdata() reads rates and populations written in long format",
     type = "mortality", label = "France", max.mx = 1e4, scale = 1000
   )
   expect_equal(r1000$rate$male, x$rate$male)
+
+  # Population names in the same order as the rates take the rate names
+  popfile2 <- tempfile()
+  writeLines(sub("Female Male Total", "F M T", readLines(popfile)), popfile2)
+  expect_warning(
+    r2 <- read.demogdata(ratefile, popfile2, type = "mortality", label = "France"),
+    "Population names different"
+  )
+  expect_equal(r2$pop, r$pop)
+
+  # A population file with fewer, differently named series keeps its own names
+  popfile3 <- tempfile()
+  pop3 <- utils::read.table(popfile, header = TRUE, skip = 2)[, c("Year", "Age", "Male", "Female")]
+  writeLines(c("Country, pop", ""), popfile3)
+  suppressWarnings(utils::write.table(pop3, popfile3, append = TRUE, row.names = FALSE, quote = FALSE))
+  r3 <- suppressWarnings(read.demogdata(ratefile, popfile3, type = "mortality", label = "France"))
+  expect_named(r3$pop, c("male", "female"))
+  expect_equal(r3$pop$male, x$pop$male)
 })
 
 test_that("extract.years() and extract.ages() subset all series", {

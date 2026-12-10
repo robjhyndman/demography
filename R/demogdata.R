@@ -192,7 +192,7 @@ read.demogdata <- function(file, popfile, type, label, max.mx = 10, skip = 2, po
     if (mfile) {
       if (sum(pnames == mnames) != length(pnames)) {
         warning("Population names different from rates names")
-        if (length(pnames) <- length(mnames)) {
+        if (length(pnames) == length(mnames)) {
           pnames <- mnames
         }
       }
