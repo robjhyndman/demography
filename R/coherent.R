@@ -11,7 +11,8 @@
 #' @param order1 Number of basis functions to fit to the model for the geometric
 #'   mean.
 #' @param order2 Number of basis functions to fit to the models for each ratio.
-#' @param ... Extra arguments passed to \code{\link{fdm}}.
+#' @param ... Extra arguments passed to \code{\link{fdm}}, except \code{transform = FALSE}:
+#'   the product and ratios are modelled on the Box-Cox transformed scale.
 #'
 #' @return A list (of class \code{fdmpr}) consisting of two objects:
 #'   \code{product} (an \code{\link{fdm}} object containing a del for the
@@ -38,6 +39,9 @@
 #'
 #' @export
 coherentfdm <- function(data, order1 = 6, order2 = 6, ...) {
+  if (isFALSE(list(...)$transform)) {
+    stop("coherentfdm() models the product and ratios on the Box-Cox transformed scale, so transform = FALSE is not supported")
+  }
   # Check if missing data
 
   # Use male and female if available

@@ -14,7 +14,8 @@ mean.}
 
 \item{order2}{Number of basis functions to fit to the models for each ratio.}
 
-\item{...}{Extra arguments passed to \code{\link{fdm}}.}
+\item{...}{Extra arguments passed to \code{\link{fdm}}, except \code{transform = FALSE}:
+the product and ratios are modelled on the Box-Cox transformed scale.}
 }
 \value{
 A list (of class \code{fdmpr}) consisting of two objects:

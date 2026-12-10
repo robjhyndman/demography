@@ -90,7 +90,7 @@ simulate.fmforecast <- function(object, nsim = 100, seed = NULL, bootstrap = FAL
     }
   }
   dimnames(output) <- list(object$age, object$year, 1:nsim)
-  output <- InvBoxCox(output, object$lambda)
+  output <- fdm_untransform(output, object$lambda, object$model$transform)
   output[is.na(output)] <- 0
   if (object$type != "migration") {
     output[output < 0] <- 0

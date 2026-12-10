@@ -62,7 +62,8 @@ Object of class \dQuote{fdm} with the following components:
   explained by each basis function.} \item{weights}{Weight associated with
   each time period.} \item{v}{Measure of variation for each time period.}
   \item{type}{Data type (mortality, fertility, etc.)} \item{y}{The data
-  stored as a functional time series object.}
+  stored as a functional time series object.} \item{transform}{Whether
+  \code{y} holds Box-Cox transformed data.}
 }
 \description{
 Fits a basis function model to demographic data. The function uses optimal

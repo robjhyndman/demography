@@ -41,7 +41,8 @@
 #'   explained by each basis function.} \item{weights}{Weight associated with
 #'   each time period.} \item{v}{Measure of variation for each time period.}
 #'   \item{type}{Data type (mortality, fertility, etc.)} \item{y}{The data
-#'   stored as a functional time series object.}
+#'   stored as a functional time series object.} \item{transform}{Whether
+#'   \code{y} holds Box-Cox transformed data.}
 #'
 #' @author Rob J Hyndman
 #' @references Hyndman, R.J., and Ullah, S. (2007) Robust forecasting of
@@ -120,6 +121,7 @@ fdm <- function(
     basis2 = fit$basis2,
     coeff2 = fit$coeff2,
     lambda = data$lambda,
+    transform = transform,
     call = match.call()
   )
   names(output)[4] <- series
@@ -310,9 +312,9 @@ forecast.fdm <- function(
 
     # Correct prediction intervals and reverse transform
     fse <- stats::qnorm(.5 + fcast$coeff[[1]]$level / 200) * sqrt(fcast$var$total)
-    fcast$upper$y <- InvBoxCox(fcast$mean$y + fse, object$lambda)
-    fcast$lower$y <- InvBoxCox(fcast$mean$y - fse, object$lambda)
-    fcast$mean$y <- InvBoxCox(fcast$mean$y, object$lambda)
+    fcast$upper$y <- fdm_untransform(fcast$mean$y + fse, object$lambda, object$transform)
+    fcast$lower$y <- fdm_untransform(fcast$mean$y - fse, object$lambda, object$transform)
+    fcast$mean$y <- fdm_untransform(fcast$mean$y, object$lambda, object$transform)
     if (object$type != "migration") {
       fcast$mean$y <- pmax(fcast$mean$y, 0.000000001)
       fcast$lower$y <- pmax(fcast$lower$y, 0.000000001)
@@ -774,15 +776,21 @@ isfe.demogdata <- function(data, series = names(data$rate)[1], max.order = N - 3
 #' @export
 summary.fmforecast <- function(object, ...) {
   print(object)
-  # The data and one-step forecasts are both on the transformed scale
+  # The data and one-step forecasts are both on the scale the model was fitted on
   actual <- object$model$y$y
   fitted <- object$fitted$y
   lambda <- object$lambda
+  transform <- object$model$transform
   years <- object$model$year
 
   cat(sprintf("\nERROR MEASURES BASED ON %s RATES\n", toupper(object$type)))
-  printout(fdmMISE(InvBoxCox(actual, lambda), InvBoxCox(fitted, lambda), age = object$age, years = years))
+  printout(fdmMISE(fdm_untransform(actual, lambda, transform), fdm_untransform(fitted, lambda, transform),
+    age = object$age, years = years
+  ))
 
+  if (isFALSE(transform)) {
+    return(invisible())
+  }
   scale <- if (lambda == 0) "LOG" else "TRANSFORMED"
   cat(sprintf("\nERROR MEASURES BASED ON %s %s RATES\n", scale, toupper(object$type)))
   printout(fdmMISE(actual, fitted, age = object$age, years = years))
@@ -804,4 +812,11 @@ summary.fmforecast2 <- function(object, ...) {
       summary(object[[i]])
     }
   }
+}
+
+# Reverse the Box-Cox transformation used when fitting a model.
+# fdm(transform = FALSE) fits the untransformed data, and models fitted
+# before fdm() recorded `transform` were always transformed.
+fdm_untransform <- function(x, lambda, transform = TRUE) {
+  if (isFALSE(transform)) x else InvBoxCox(x, lambda)
 }

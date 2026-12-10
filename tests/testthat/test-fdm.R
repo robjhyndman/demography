@@ -41,3 +41,21 @@ test_that("summary() of fdm forecasts compares rates on the right scale", {
   expect_false(any(grepl("NaN", out2)))
   expect_true(all(c("*** PRODUCT MODEL ***", "FEMALE", "MALE") %in% out2))
 })
+
+test_that("forecasts from untransformed fdm models are not back-transformed", {
+  fit <- fdm(aus.fert, transform = FALSE, order = 2)
+  fc <- forecast(fit, h = 5)
+  last <- aus.fert$rate$female[, ncol(aus.fert$rate$female)]
+  expect_lt(max(fc$rate$female), 2 * max(last))
+  coef1 <- sapply(fc$coeff, function(cf) cf$mean[1])
+  expect_equal(fc$rate$female[, 1], pmax(c(fit$basis %*% coef1), 1e-9), ignore_attr = TRUE)
+
+  sim <- simulate(fc, nsim = 20, seed = 1)
+  expect_lt(max(sim), 2 * max(last))
+  expect_equal(update(fc)$rate$female, fc$rate$female)
+
+  out <- expect_no_warning(capture.output(summary(fc)))
+  expect_length(grep("ERROR MEASURES", out), 1)
+
+  expect_error(coherentfdm(fr.sm, transform = FALSE), "transform = FALSE")
+})

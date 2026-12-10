@@ -85,9 +85,9 @@ update.fmforecast <- function(object, ...) {
   # Update forecast intervals
   # Only parametric intervals computed here.
   tmp <- qconf * sqrt(object$var$total)
-  object$rate$lower <- InvBoxCox(object$rate[[1]] - tmp, object$lambda)
-  object$rate$upper <- InvBoxCox(object$rate[[1]] + tmp, object$lambda)
-  object$rate[[1]] <- InvBoxCox(object$rate[[1]], object$lambda)
+  object$rate$lower <- fdm_untransform(object$rate[[1]] - tmp, object$lambda, object$model$transform)
+  object$rate$upper <- fdm_untransform(object$rate[[1]] + tmp, object$lambda, object$model$transform)
+  object$rate[[1]] <- fdm_untransform(object$rate[[1]], object$lambda, object$model$transform)
   if (object$type != "migration") {
     object$rate[[1]] <- pmax(object$rate[[1]], 0.000000001)
     object$rate$lower <- pmax(object$rate$lower, 0.000000001)
