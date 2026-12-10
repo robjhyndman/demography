@@ -1,30 +1,35 @@
 # demography (development version)
 
-- New function `hfd.fx()` reads fertility rates and female exposures from the Human Fertility Database and returns a fertility `demogdata` object, just as `hmd.mx()` does for mortality data from the Human Mortality Database (#1).
-- `hfd.fx()`, `hmd.mx()`, `hmd.pop()` and `hmd.e0()` now keep downloaded data in the session's temporary directory, so the same data are not downloaded twice in a session.
-- `read.demogdata()` no longer fails with "undefined columns selected" when the population file has fewer series than the rates file and their names differ. The population series now keep their own names.
-- `set.upperage()` now trims the observational variances of smoothed data (`obs.var`) to the new ages, the open age group taking the variance at `max.age`. Previously they kept the original ages and no longer matched the rates.
-- `compare.demogdata()` no longer warns "No population data available for combining upper ages" when forecasts go beyond age 100. Forecast life expectancies now combine the oldest ages using the observed populations, as the actual life expectancies do, rather than treating the rate at age 100 as the rate of the open age group.
-- `e0()` now explains that it needs data including age 0 and points to `flife.expectancy(age = )` for other ages, instead of stopping with "age is less than minimum age". The help pages for `life.expectancy()` and `lifetable()` now give the default `max.age`, and show how to use ages above 100 (#9).
-- `fdm(transform = FALSE)` models are no longer back-transformed in `forecast()`, `simulate()`, `update()` and `summary()`, which gave forecasts far too large. `fdm()` fits now record `transform`. `coherentfdm()` stops with an error for `transform = FALSE`, as the product-ratio model is defined on the transformed scale.
-- `forecast.fdm(pimethod = "nonparametric")` now reverses the model's Box-Cox transformation instead of always taking exponentials, which gave wrong forecasts when `lambda` was not 0 (for example, fertility data).
-- `summary()` of forecasts from `fdm()` and `coherentfdm()` now reports meaningful error measures. Previously it treated the stored log rates as rates, giving large rate-scale errors and `NaN` on the log scale. Coherent summaries are now labelled by component, and years with missing values no longer turn the averages across years into `NaN`.
-- The `y` component of `lca()` and `bms()` fits now holds log rates, as in `fdm()` fits, matching their fitted values and residuals. The rates themselves are still in the component named after the series.
-- New vignette introducing the package, covering demogdata objects, plots, life tables, smoothing, Lee-Carter and functional data models, coherent forecasts, fertility, and stochastic population forecasting (#15).
-- New datasets `nor.mort`, `nor.pop` and `nor.fert` containing Norwegian mortality rates with exposures (1900-2024), populations on 1 January (1900-2025) and fertility rates (1967-2024).
-- `lca()` without interpolation now stops with an error naming the ages with zero or missing rates in some years, suggesting `interpolate = TRUE`, instead of failing in `svd()` with "infinite or missing values in 'x'".
-- `smooth.demogdata()` now smooths mortality rates by Poisson likelihood when `weight = TRUE`, so cells with no deaths are kept in the fit rather than dropped. Previously the smoothed rates of small populations were biased upwards (#62).
-- `smooth.demogdata(method = "msplinecobs")` is deprecated; use `method = "mspline"` instead. Its least-absolute-deviation fits give biased rates when death counts are small.
-- `lca(interpolate = TRUE)` and `compare.demogdata(interpolate = TRUE)` no longer fail when an age has no positive rate in any year (for example, no exposure or no deaths). Such ages are now estimated from neighbouring ages, with a warning naming them. Without interpolation, `lca()` stops with an error naming the empty ages (#5).
-- `lca(adjust = "dt")` and `lca(adjust = "e0")` now record the years in which no k_t reproduces the observed deaths (or life expectancy) in a new component `adjust.failed`, with the k_t used and the relative difference left, and give one summary warning instead of one per year. If no value can be found for a year, the unadjusted k_t is used instead of stopping with "Unable to find root". The "Inf replaced by maximum positive value" warnings from the search are no longer shown (#64).
-- Now requires forecast 9.1.0 or later, whose `arfima()` no longer returns a non-stationary AR part when MLE fails. Such models came up in the ratio models of `coherentfdm()` forecasts: they gave point forecasts, but `simulate()` stopped with "'ar' part of model is not stationary" (#63).
-- `simulate()` for functional model forecasts now uses its `seed` argument, which was documented but ignored. For coherent forecasts the seed is set once, so the product and ratio simulations do not share random numbers (#65).
-- `simulate()` no longer fails when a coefficient of a functional model is nearly constant and so has a constant forecast; such coefficients are now simulated without noise (#65).
-- `lca(chooseperiod = TRUE)`, and so `bms()`, now return fitted values and residuals of the type set by `restype`; previously they were always log rates. The returned `call` is now the user's call rather than the internal refit over the chosen period (@HoxD, #56).
-- `pop.sim()` now labels each simulated year by the year of the population it gives. The first simulated population follows `firstyearpop`, so it is now labelled one year later than before. The female array is now also labelled by year; previously its columns were numbered `1:h` (#30).
-- `lifetable(type = "cohort")` applied to a forecast from `forecast.fdm()` or `forecast.lca()` now follows each cohort back into the historical data the model was fitted to. The cohort tables then hold observed mortality rates up to the last year of data and forecast rates after, so cohorts born before the forecast period can be completed (#17).
-- Printing a cohort lifetable, or converting it to a data frame, no longer gives `NA` years with a coercion warning.
-- `pop.sim()` without fertility forecasts no longer returns `NaN` populations after the first year.
+## Breaking changes
+
+- `smooth.demogdata(weight = TRUE)` smooths mortality rates by Poisson likelihood, keeping cells with no deaths, so smoothed rates of small populations are no longer biased upwards (@sinafala, #62).
+- `smooth.demogdata(method = "msplinecobs")` is deprecated; use `method = "mspline"` instead.
+- `lca()` and `bms()` fits now hold log rates in their `y` component, as `fdm()` fits do. The rates are still in the component named after the series.
+- `pop.sim()` labels each simulated year by the year of the population it gives, so the first is one year later than before. The female array is now labelled by year too (#30).
+
+## New features
+
+- `hfd.fx()` reads fertility data from the Human Fertility Database, as `hmd.mx()` does for mortality data (#1).
+- New vignette introducing the package (@antagomir, #15).
+- New datasets `nor.mort`, `nor.pop` and `nor.fert` with Norwegian mortality (1900-2024), population (1900-2025) and fertility (1967-2024) data.
+
+## Minor improvements and fixes
+
+- `fdm(transform = FALSE)` forecasts are no longer back-transformed, which made them far too large. `coherentfdm()` stops with an error for `transform = FALSE`.
+- `forecast.fdm(pimethod = "nonparametric")` reverses the model's Box-Cox transformation rather than always taking exponentials.
+- `lifetable(type = "cohort")` of a forecast from `forecast.fdm()` or `forecast.lca()` follows each cohort back into the fitted data, so cohorts born before the forecast period can be completed (@spedygiorgio, #17).
+- `lca(interpolate = TRUE)` and `compare.demogdata(interpolate = TRUE)` estimate ages with no positive rate in any year from neighbouring ages, with a warning. Without interpolation, `lca()` stops with an error naming those ages (#5).
+- `simulate()` for functional model forecasts uses its `seed` argument, and simulates nearly constant coefficients without noise instead of failing (@sinafala, #65).
+- Now requires forecast 9.1.0 or later, so `simulate()` of `coherentfdm()` forecasts no longer stops with "'ar' part of model is not stationary" (@sinafala, #63).
+- Now requires ftsa 6.4 or later, fixing forecasts of `fdm(method = "M")` fits (@zjyap88, #55).
+- `lca(adjust = "dt")` and `lca(adjust = "e0")` record years where no k_t can be found in a new `adjust.failed` component, with one summary warning, and use the unadjusted k_t there instead of stopping (@sinafala, #64).
+- `summary()` of `fdm()` and `coherentfdm()` forecasts reports error measures on the right scale, labelled by component for coherent models.
+- `compare.demogdata()` combines the oldest forecast ages using the observed populations, as for the actual life expectancies, and no longer warns when forecasts go beyond age 100.
+- `lca(chooseperiod = TRUE)` and `bms()` return fitted values and residuals of the type set by `restype`, and the user's call (@HoxD, #56).
+- `e0()` explains that it needs data from age 0 and points to `flife.expectancy(age = )` for other ages (#9).
+- `hfd.fx()`, `hmd.mx()`, `hmd.pop()` and `hmd.e0()` download each dataset only once per session.
+- Bug fixes.
+- Documentation improvements.
 
 # demography 2.0.1
 
