@@ -7,7 +7,7 @@
 extract.years(data, years)
 }
 \arguments{
-\item{data}{Demogdata object such as created using \code{\link{read.demogdata}} or \code{\link{smooth.demogdata}}.}
+\item{data}{Demogdata object such as created using \code{\link[=read.demogdata]{read.demogdata()}} or \code{\link[=smooth.demogdata]{smooth.demogdata()}}.}
 
 \item{years}{Vector of years to extract from data.}
 }

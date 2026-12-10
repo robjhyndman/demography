@@ -37,11 +37,11 @@ Object of class \dQuote{demogdata} with the following components:
 \item{lambda}{lambda}
 }
 \description{
-Create demogdata object suitable for plotting using \code{\link{plot.demogdata}} and
-fitting an LC or BMS model using \code{\link{lca}} or an FDA model using \code{\link{fdm}}.
+Create demogdata object suitable for plotting using \code{\link[=plot.demogdata]{plot.demogdata()}} and
+fitting an LC or BMS model using \code{\link[=lca]{lca()}} or an FDA model using \code{\link[=fdm]{fdm()}}.
 }
 \seealso{
-\code{\link{read.demogdata}}
+\code{\link[=read.demogdata]{read.demogdata()}}
 }
 \author{
 Rob J Hyndman

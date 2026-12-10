@@ -6,17 +6,17 @@
 
 #' Model mortality or fertility data using Lee-Carter approach
 #'
-#' Lee-Carter model of mortality or fertility rates. \code{lca} produces a
+#' Lee-Carter model of mortality or fertility rates. `lca` produces a
 #' standard Lee-Carter model by default, although many other options are
-#' available. \code{bms} is a wrapper for \code{lca} and returns a model based
+#' available. `bms` is a wrapper for `lca` and returns a model based
 #' on the Booth-Maindonald-Smith methodology.
 #'
 #'
 #' All mortality or fertility data are assumed to be in matrices of
-#' mortality or fertility rates within \code{data$rate}. Each row is one age group
+#' mortality or fertility rates within `data$rate`. Each row is one age group
 #' (assumed to be single years). Each column is one year. The
-#' function produces a model for the \code{series} mortality or fertility rate matrix
-#' within \code{data$rate}. Forecasts from this model can be obtained using \code{\link{forecast.lca}}.
+#' function produces a model for the `series` mortality or fertility rate matrix
+#' within `data$rate`. Forecasts from this model can be obtained using [forecast.lca()].
 #'
 #' @param data demogdata object of type \dQuote{mortality} or
 #'   \dQuote{fertility}. Output from read.demogdata.
@@ -24,20 +24,20 @@
 #'   values (1x1)
 #' @param years years to include in fit. Default: all available years.
 #' @param ages ages to include in fit. Default: all available ages up to
-#'   \code{max.age}.
+#'   `max.age`.
 #' @param max.age upper age to include in fit. Ages beyond this are collapsed
 #'   into the upper age group.
 #' @param adjust method to use for adjustment of coefficients \eqn{k_t kt}.
 #'   Possibilities are \dQuote{dxt} (BMS method), \dQuote{dt} (Lee-Carter
 #'   method), \dQuote{e0} (method based on life expectancy) and \dQuote{none}.
-#'   Defaults are \dQuote{dxt} for \code{bms()} and \dQuote{dt} for
-#'   \code{lca()}.
+#'   Defaults are \dQuote{dxt} for `bms()` and \dQuote{dt} for
+#'   `lca()`.
 #' @param chooseperiod If TRUE, it will choose the best fitting period.
 #' @param minperiod Minimum number of years to include in fitting period if
 #'   chooseperiod=TRUE.
 #' @param breakmethod method to use for identifying breakpoints if
 #'   chooseperiod=TRUE. Possibilities are \dQuote{bai} (Bai's method computed
-#'   using \code{\link[strucchange]{breakpoints}} in the strucchange package)
+#'   using [strucchange::breakpoints()] in the strucchange package)
 #'   and \dQuote{bms} (method based on mean deviance ratios described in BMS).
 #' @param scale If TRUE, it will rescale bx and kt so that kt has drift
 #'   parameter = 1.
@@ -51,9 +51,9 @@
 #'
 #' @return Object of class \dQuote{lca} with the following components:
 #' \item{label}{Name of region}
-#' \item{age}{Ages from \code{data} object.}
-#' \item{year}{Years from \code{data} object.}
-#' \item{<series>}{Matrix of mortality or fertility data as contained in \code{data}. It takes the name given by the series argument.}
+#' \item{age}{Ages from `data` object.}
+#' \item{year}{Years from `data` object.}
+#' \item{`<series>`}{Matrix of mortality or fertility data as contained in `data`. It takes the name given by the series argument.}
 #' \item{ax}{Average deathrates across fitting period}
 #' \item{bx}{First principal component in Lee-Carter model}
 #' \item{kt}{Coefficient of first principal component}
@@ -63,20 +63,20 @@
 #' \item{y}{The log rates stored as a functional time series object.}
 #' \item{mdev}{Mean deviance of total and base lack of fit, as described in Booth, Maindonald and Smith.}
 #' \item{adjust.failed}{Data frame of the years in which no \eqn{k_t} reproduces the
-#'   observed total deaths (\code{adjust = "dt"}) or life expectancy (\code{adjust = "e0"}),
-#'   with the \eqn{k_t} used and \code{reldiff}, the relative difference between the fitted
+#'   observed total deaths (`adjust = "dt"`) or life expectancy (`adjust = "e0"`),
+#'   with the \eqn{k_t} used and `reldiff`, the relative difference between the fitted
 #'   and observed values. The \eqn{k_t} used is the closest value found, or the unadjusted
 #'   \eqn{k_t} if none was. It has no rows when every year was adjusted.}
 #'
 #' @references Booth, H., Maindonald, J., and Smith, L. (2002) Applying Lee-Carter
-#' under conditions of variable mortality decline. \emph{Population Studies}, \bold{56}, 325-336.
+#' under conditions of variable mortality decline. *Population Studies*, **56**, 325-336.
 #'
-#' Lee, R.D., and Carter, L.R. (1992) Modeling and forecasting US mortality. \emph{Journal of
-#'   the American Statistical Association}, \bold{87}, 659-671.
+#' Lee, R.D., and Carter, L.R. (1992) Modeling and forecasting US mortality. *Journal of
+#'   the American Statistical Association*, **87**, 659-671.
 #'
 #' @author Heather Booth, Leonie Tickle, John Maindonald and Rob J Hyndman.
 #'
-#' @seealso \code{\link{forecast.lca}}, \code{\link{plot.lca}}, \code{\link{summary.lca}}, \code{\link{fdm}}
+#' @seealso [forecast.lca()], [plot.lca()], [summary.lca()], [fdm()]
 #' @examples
 #' \dontrun{
 #' france.LC1 <- lca(fr.mort, adjust = "e0")
@@ -452,23 +452,23 @@ printout <- function(output) {
 
 # Function performs predictions of k and life expectancy based on leecarter results (in lcaout)
 
-#' Forecast demogdata data using Lee-Carter method.
+#' Forecast demogdata data using Lee-Carter method
 #'
 #' The kt coefficients are forecast using a random walk with drift.
 #' The forecast coefficients are then multiplied by bx to
 #' obtain a forecast demographic rate curve.
 #'
-#' @param object Output from \code{\link{lca}}.
+#' @param object Output from [lca()].
 #' @param h Number of years ahead to forecast.
 #' @param se Method used for computation of standard error. Possibilities: \dQuote{innovdrift} (innovations and drift) and \dQuote{innovonly} (innovations only).
 #' @param jumpchoice Method used for computation of jumpchoice. Possibilities: \dQuote{actual} (use actual rates from final year) and \dQuote{fit} (use fitted rates).
 #' @param level Confidence level for prediction intervals.
 #' @param ... Other arguments.
 #'
-#' @return Object of class \code{fmforecast} with the following components:
+#' @return Object of class `fmforecast` with the following components:
 #' \item{label}{Region from which the data are taken.}
-#' \item{age}{Ages from \code{object}.}
-#' \item{year}{Years from \code{object}.}
+#' \item{age}{Ages from `object`.}
+#' \item{year}{Years from `object`.}
 #' \item{rate}{List of matrices containing forecasts, lower bound and upper bound of prediction intervals.
 #'   Point forecast matrix takes the same name as the series that has been forecast.}
 #' \item{fitted}{Matrix of one-step forecasts for historical data}
@@ -479,7 +479,7 @@ printout <- function(output) {
 #' \item{model}{Details about the fitted model}
 #'
 #' @author Rob J Hyndman
-#' @seealso \code{\link{lca}}, \code{\link{plot.fmforecast}}
+#' @seealso [lca()], [plot.fmforecast()]
 #' @examples
 #' france.lca <- lca(fr.mort, adjust = "e0")
 #' france.fcast <- forecast(france.lca, 50)

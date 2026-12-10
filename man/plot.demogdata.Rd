@@ -37,7 +37,7 @@
 \method{points}{demogdata}(..., pch = 1)
 }
 \arguments{
-\item{x}{Demogdata object such as created using \code{\link{read.demogdata}} or \code{\link{smooth.demogdata}}.}
+\item{x}{Demogdata object such as created using \code{\link[=read.demogdata]{read.demogdata()}} or \code{\link[=smooth.demogdata]{smooth.demogdata()}}.}
 
 \item{series}{Name of series to plot. Default: the first matrix within \code{datatype}.}
 
@@ -53,7 +53,7 @@
 
 \item{plot.type}{Type of plot: either \dQuote{functions} or \dQuote{time}.}
 
-\item{type}{What type of plot should be drawn. See \code{\link[base]{plot}} for possible types.}
+\item{type}{What type of plot should be drawn. See \code{\link[base:plot]{base::plot()}} for possible types.}
 
 \item{main}{Main title for the plot.}
 

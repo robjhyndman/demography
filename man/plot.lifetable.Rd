@@ -17,7 +17,7 @@
 \method{lines}{lifetable}(x, years = x$year, ...)
 }
 \arguments{
-\item{x}{Output from \code{\link{lifetable}}.}
+\item{x}{Output from \code{\link[=lifetable]{lifetable()}}.}
 
 \item{years}{Years to plot. Default: all available years.}
 
@@ -27,7 +27,7 @@
 
 \item{ylab}{Label for y-axis.}
 
-\item{...}{Additional arguments passed to \code{\link[rainbow]{plot.fds}}.}
+\item{...}{Additional arguments passed to \code{\link[rainbow:plot.fds]{rainbow::plot.fds()}}.}
 }
 \description{
 plots life expectancy for each age and each year as functional time series.
@@ -42,7 +42,7 @@ france.lt.f <- lifetable(france.fcast)
 plot(france.lt.f, years = 2010)
 }
 \seealso{
-\code{\link{life.expectancy}}, \code{\link{lifetable}}.
+\code{\link[=life.expectancy]{life.expectancy()}}, \code{\link[=lifetable]{lifetable()}}.
 }
 \author{
 Rob J Hyndman

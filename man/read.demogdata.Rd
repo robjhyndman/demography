@@ -38,17 +38,17 @@ either \dQuote{mortality}, \dQuote{fertility} or \dQuote{migration}.}
 }
 \value{
 Object of class \dQuote{demogdata} with the following components:
-  \item{year}{Vector of years} \item{age}{Vector of ages} \item{rate}{A list
-  containing one or more rate matrices with one age group per row and one
-  column per year.} \item{pop}{A list of the same form as \code{rate} but
-  containing population numbers instead of demographic rates.}
-  \item{type}{Type of object: \dQuote{mortality}, \dQuote{fertility} or
-  \dQuote{migration}.} \item{label}{label}
+\item{year}{Vector of years} \item{age}{Vector of ages} \item{rate}{A list
+containing one or more rate matrices with one age group per row and one
+column per year.} \item{pop}{A list of the same form as \code{rate} but
+containing population numbers instead of demographic rates.}
+\item{type}{Type of object: \dQuote{mortality}, \dQuote{fertility} or
+\dQuote{migration}.} \item{label}{label}
 }
 \description{
 Read data from text files and construct a demogdata object suitable for
-plotting using \code{\link{plot.demogdata}} and fitting an LC or BMS model
-using \code{\link{lca}} or an FDA model using \code{\link{fdm}}.
+plotting using \code{\link[=plot.demogdata]{plot.demogdata()}} and fitting an LC or BMS model
+using \code{\link[=lca]{lca()}} or an FDA model using \code{\link[=fdm]{fdm()}}.
 }
 \details{
 All data are assumed to be tab-delimited text files with the first column
@@ -58,7 +58,7 @@ of the population. The first row of the text file is assumed to contain the
 names of each column. Population data are assumed to have the same format but
 with population numbers in place of  rates.  The columns names in the two
 files should be identical. Note that this format is what is used by the Human
-Mortality Database \url{http://www.mortality.org}. If \code{popfile} contains
+Mortality Database \url{https://www.mortality.org}. If \code{popfile} contains
 the Exposures and \code{file} contains the Mx rates from the HMD, then
 everything will work seamlessly.
 }
@@ -67,7 +67,7 @@ everything will work seamlessly.
   "Exposures_1x1.txt", type="mortality", label="Norway")}
 }
 \seealso{
-\code{\link{demogdata}}
+\code{\link[=demogdata]{demogdata()}}
 }
 \author{
 Rob J Hyndman

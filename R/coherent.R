@@ -3,20 +3,20 @@
 #' Coherent functional demographic model for grouped data
 #'
 #' Fits a coherent functional model to demographic data as described in Hyndman,
-#' Booth & Yasmeen (2012). If two of the series in \code{data} are named
-#' \code{male} and \code{female}, then it will use these two groups. Otherwise
+#' Booth & Yasmeen (2012). If two of the series in `data` are named
+#' `male` and `female`, then it will use these two groups. Otherwise
 #' it will use all available groups.
 #'
 #' @param data demogdata object containing at least two groups.
 #' @param order1 Number of basis functions to fit to the model for the geometric
 #'   mean.
 #' @param order2 Number of basis functions to fit to the models for each ratio.
-#' @param ... Extra arguments passed to \code{\link{fdm}}, except \code{transform = FALSE}:
+#' @param ... Extra arguments passed to [fdm()], except `transform = FALSE`:
 #'   the product and ratios are modelled on the Box-Cox transformed scale.
 #'
-#' @return A list (of class \code{fdmpr}) consisting of two objects:
-#'   \code{product} (an \code{\link{fdm}} object containing a del for the
-#'   geometric mean of the data) and \code{ratio} (a list of \code{\link{fdm}}
+#' @return A list (of class `fdmpr`) consisting of two objects:
+#'   `product` (an [fdm()] object containing a del for the
+#'   geometric mean of the data) and `ratio` (a list of [fdm()]
 #'   objects, being the models for the ratio of each series with the geometric
 #'   mean).
 #'
@@ -24,10 +24,10 @@
 #'
 #' @references Hyndman, R.J., Booth, H., and Yasmeen, F. (2012) Coherent
 #' mortality forecasting: the product-ratio method with functional time series
-#' models. \emph{Demography}, to appear.
-#' \url{https://robjhyndman.com/publications/coherentfdm/}
+#' models. *Demography*, to appear.
+#' <https://robjhyndman.com/publications/coherentfdm/>
 #'
-#' @seealso \code{\link{fdm}}, \code{\link{forecast.fdmpr}}
+#' @seealso [fdm()], [forecast.fdmpr()]
 #'
 #' @examples
 #' fr.short <- extract.years(fr.sm, 1950:2006)
@@ -105,26 +105,26 @@ coherentfdm <- function(data, order1 = 6, order2 = 6, ...) {
 
 
 
-#' Forecast coherent functional demographic model.
+#' Forecast coherent functional demographic model
 #'
-#' The product and ratio models from \code{\link{coherentfdm}} are forecast, and
+#' The product and ratio models from [coherentfdm()] are forecast, and
 #' the results combined to give forecasts for each group in the original data.
 #'
-#' @param object Output from \code{\link{coherentfdm}}.
+#' @param object Output from [coherentfdm()].
 #' @param h Forecast horizon.
 #' @param level Confidence level for prediction intervals.
 #' @param K Maximum number of years to use in forecasting coefficients for ratio
 #'   components.
 #' @param drange Range of fractional differencing parameter for the ratio
 #'   coefficients.
-#' @param ... Other arguments as for \code{\link{forecast.fdm}}.
+#' @param ... Other arguments as for [forecast.fdm()].
 #'
-#' @return Object of class \code{fmforecast2} containing a list of objects each
-#'   of class \code{fmforecast}. The forecasts for each group in the original
+#' @return Object of class `fmforecast2` containing a list of objects each
+#'   of class `fmforecast`. The forecasts for each group in the original
 #'   data are given first. Then the forecasts from the product model, and
 #'   finally a list of forecasts from each of the ratio models.
 #' @author Rob J Hyndman
-#' @seealso \code{\link{coherentfdm}}, \code{\link{forecast.fdm}}.
+#' @seealso [coherentfdm()], [forecast.fdm()].
 #' @examples fr.short <- extract.years(fr.sm, 1950:2006)
 #' fr.fit <- coherentfdm(fr.short)
 #' fr.fcast <- forecast(fr.fit)

@@ -16,10 +16,10 @@ compare.demogdata(
 }
 \arguments{
 \item{data}{Demogdata object such as created using
-\code{\link{read.demogdata}} containing actual demographic rates.}
+\code{\link[=read.demogdata]{read.demogdata()}} containing actual demographic rates.}
 
 \item{forecast}{Demogdata object such as created using
-\code{\link{forecast.fdm}} or \code{\link{forecast.lca}}.}
+\code{\link[=forecast.fdm]{forecast.fdm()}} or \code{\link[=forecast.lca]{forecast.lca()}}.}
 
 \item{series}{Name of series to use. Default: the first matrix within
 \code{forecast$rate}.}
@@ -32,28 +32,28 @@ compare.demogdata(
 years that are common between data and forecast.}
 
 \item{interpolate}{If TRUE, all zero or missing values in data are replaced
-by interpolated estimates (as in \code{\link{lca}}) when computing the error measures on the log scale. Error
+by interpolated estimates (as in \code{\link[=lca]{lca()}}) when computing the error measures on the log scale. Error
 measures on the original (rate) scale are unchanged.}
 }
 \value{
 Object of class "errorfdm" with the following components:
-  \item{label}{Name of region from which data taken.}
-  \item{age}{Ages from \code{data} object.}
-  \item{year}{Years from \code{data} object.}
-  \item{<error>}{Matrix of forecast errors on rates.}
-  \item{<logerror>}{Matrix of forecast errors on log rates.}
-  \item{mean.error}{Various measures of forecast accuracy averaged across
-  years. Specifically ME=mean error, MSE=mean squared error, MPE=mean
-  percentage error and MAPE=mean absolute percentage error.}
-  \item{int.error}{Various measures of forecast accuracy integrated across
-  ages. Specifically IE=integrated error, ISE=integrated squared error,
-  IPE=integrated percentage error and IAPE=integrated absolute percentage
-  error.}
-  \item{life.expectancy}{If \code{data$type="mortality"}, function
-  returns this component which is a matrix containing actual, forecast and
-  actual-forecast for life expectancies.} Note that the error matrices have
-  different names indicating if the series forecast was male, female or
-  total.
+\item{label}{Name of region from which data taken.}
+\item{age}{Ages from \code{data} object.}
+\item{year}{Years from \code{data} object.}
+\item{\verb{<error>}}{Matrix of forecast errors on rates.}
+\item{\verb{<logerror>}}{Matrix of forecast errors on log rates.}
+\item{mean.error}{Various measures of forecast accuracy averaged across
+years. Specifically ME=mean error, MSE=mean squared error, MPE=mean
+percentage error and MAPE=mean absolute percentage error.}
+\item{int.error}{Various measures of forecast accuracy integrated across
+ages. Specifically IE=integrated error, ISE=integrated squared error,
+IPE=integrated percentage error and IAPE=integrated absolute percentage
+error.}
+\item{life.expectancy}{If \code{data$type="mortality"}, function
+returns this component which is a matrix containing actual, forecast and
+actual-forecast for life expectancies.} Note that the error matrices have
+different names indicating if the series forecast was male, female or
+total.
 }
 \description{
 Computes mean forecast errors and mean square forecast errors for each age

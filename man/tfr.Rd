@@ -8,7 +8,7 @@ tfr(data, PI = FALSE, nsim = 500, ...)
 }
 \arguments{
 \item{data}{Demogdata object of type \code{"fertility"} such as obtained from
-\code{\link{read.demogdata}}, \code{\link{forecast.fdm}}.}
+\code{\link[=read.demogdata]{read.demogdata()}}, \code{\link[=forecast.fdm]{forecast.fdm()}}.}
 
 \item{PI}{If TRUE, produce a prediction interval.}
 
@@ -20,9 +20,9 @@ prediction intervals.}
 }
 \value{
 If data are of class \code{demogdata}, the function returns a time
-  series of fertility rates. If data are from \code{\link{forecast.fdm}}, the
-  function returns an object of class \code{forecast} containing point
-  forecasts and (optionally) prediction intervals.
+series of fertility rates. If data are from \code{\link[=forecast.fdm]{forecast.fdm()}}, the
+function returns an object of class \code{forecast} containing point
+forecasts and (optionally) prediction intervals.
 }
 \description{
 Compute total fertility rates from age-specific fertility rates contained in
@@ -34,7 +34,7 @@ ausfert.fcast <- forecast(fdm(aus.fert))
 plot(tfr(ausfert.fcast, PI = TRUE, nsim = 400))
 }
 \seealso{
-\code{\link{fdm}}
+\code{\link[=fdm]{fdm()}}
 }
 \author{
 Rob J Hyndman

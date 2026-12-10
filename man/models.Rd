@@ -4,7 +4,7 @@
 \alias{models}
 \alias{models.fmforecast}
 \alias{models.fmforecast2}
-\title{Show model information for the forecast coefficients in FDM models.}
+\title{Show model information for the forecast coefficients in FDM models}
 \usage{
 models(object, ...)
 
@@ -13,7 +13,7 @@ models(object, ...)
 \method{models}{fmforecast2}(object, ...)
 }
 \arguments{
-\item{object}{Output from \code{\link{forecast.fdm}} or \code{\link{forecast.fdmpr}}.}
+\item{object}{Output from \code{\link[=forecast.fdm]{forecast.fdm()}} or \code{\link[=forecast.fdmpr]{forecast.fdmpr()}}.}
 
 \item{...}{Other arguments.}
 
@@ -35,7 +35,7 @@ models(fr.fcast, select = 1:3)
 }
 }
 \seealso{
-\code{\link{forecast.fdm}}, \code{\link{forecast.fdmpr}}.
+\code{\link[=forecast.fdm]{forecast.fdm()}}, \code{\link[=forecast.fdmpr]{forecast.fdmpr()}}.
 }
 \author{
 Rob J Hyndman

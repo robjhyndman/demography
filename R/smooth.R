@@ -51,44 +51,44 @@ smooth.fts <- function(data, k = -1, xgrid = data$x, se.fit = FALSE, w = rep(1, 
 ## Number of knots for smoothing set by k
 #' Create smooth demogdata functions
 #'
-#' Smooth demogdata data using one of four methods depending on the value of \code{method}
+#' Smooth demogdata data using one of four methods depending on the value of `method`
 #'
 #'
 #'
-#' The value of \code{method} determines the type of smoothing used.
+#' The value of `method` determines the type of smoothing used.
 #'   \describe{
 #'     \item{method="mspline"}{Weighted penalized regression splines with a monotonicity constraint. The curves are monotonically
-#'       increasing for age greater than b. Smoothness controlled by \code{k}. Methodology based on Wood (1994). Code calls \code{\link[mgcv]{gam}} for the basic
+#'       increasing for age greater than b. Smoothness controlled by `k`. Methodology based on Wood (1994). Code calls [mgcv::gam()] for the basic
 #'       computations.}
-#'     \item{method="cspline"}{Weighted regression B-splines with a concavity constraint. Smoothness controlled by \code{lambda}.
-#'       Methodology based on He and Ng (1999). Code calls \code{\link[cobs]{cobs}} for the basic computations.}
-#'     \item{method="spline"}{Unconstrained weighted penalized regression splines. Equivalent to "mspline" but with \code{b=Inf}.}
+#'     \item{method="cspline"}{Weighted regression B-splines with a concavity constraint. Smoothness controlled by `lambda`.
+#'       Methodology based on He and Ng (1999). Code calls [cobs::cobs()] for the basic computations.}
+#'     \item{method="spline"}{Unconstrained weighted penalized regression splines. Equivalent to "mspline" but with `b=Inf`.}
 #'     \item{method="loess"}{Weighted locally quadratic regression. Smoothness controlled by span. Code calls
-#'       \code{\link{loess}} for the basic computations.}
+#'       [loess()] for the basic computations.}
 #'   }
 #'
-#' For mortality data with \code{weight=TRUE}, the log rates are smoothed by maximising the Poisson likelihood of the
+#' For mortality data with `weight=TRUE`, the log rates are smoothed by maximising the Poisson likelihood of the
 #' deaths (rate times population) given the population exposures, using penalized iteratively reweighted least squares
 #' around the chosen smoother. Cells with no deaths are therefore retained in the fit.
-#' @param data Demogdata object such as created using \code{\link{read.demogdata}}.
-#' @param method Method of smoothing. Possibilities: \code{"mspline"} (monotonic regression splines),
-#'   \code{"cspline"} (concave regression splines),
-#'   \code{"spline"} (unconstrained regression splines),
-#'   \code{"loess"} (local quadratic using \code{\link{loess}}).
+#' @param data Demogdata object such as created using [read.demogdata()].
+#' @param method Method of smoothing. Possibilities: `"mspline"` (monotonic regression splines),
+#'   `"cspline"` (concave regression splines),
+#'   `"spline"` (unconstrained regression splines),
+#'   `"loess"` (local quadratic using [loess()]).
 #' @param age.grid Ages to use for smoothed curves. Default is single years over a slightly greater range than the unsmoothed data.
 #' @param power Power transformation for age variable before smoothing. Default is 0.4 for mortality data and 1 (no transformation) for fertility or migration data.
-#' @param b Lower age for monotonicity if \code{method=="mspline"}. Above this, the smooth curve
+#' @param b Lower age for monotonicity if `method=="mspline"`. Above this, the smooth curve
 #'   is assumed to be monotonically increasing.
-#' @param k Number of knots to use for penalized regression spline estimate. Ignored if \code{method=="loess"}.
-#' @param span Span for loess smooth if \code{method=="loess"}.
-#' @param lambda Penalty for constrained regression spline if \code{method=="cspline"}.
-#' @param interpolate If \code{interpolate==TRUE}, a linear interpolation is used instead of smoothing.
+#' @param k Number of knots to use for penalized regression spline estimate. Ignored if `method=="loess"`.
+#' @param span Span for loess smooth if `method=="loess"`.
+#' @param lambda Penalty for constrained regression spline if `method=="cspline"`.
+#' @param interpolate If `interpolate==TRUE`, a linear interpolation is used instead of smoothing.
 #' @param weight If TRUE, uses weighted smoothing.
 #' @param obs.var Method for computing observational variance. Possible values: \dQuote{empirical} or \dQuote{theoretical}.
 #'
 
 #'
-#' @return Demogdata object identical to \code{data} except all
+#' @return Demogdata object identical to `data` except all
 #' rate matrices are replaced with smooth versions and pop matrices are replaced with disaggregated population estimates obtained
 #' using monotonic spline interpolation applied to the cumulative population data.
 #' Weight

@@ -17,7 +17,7 @@ Object of class \dQuote{demogdata} with the following components:
 \item{age}{Vector of ages}
 \item{rate}{Matrix of rates with with one age group per row and one column per year.}
 \item{pop}{Matrix of populations in same form as \code{rate} and containing population numbers. This is only
-  produced when both objects contain a \code{pop} component.}
+produced when both objects contain a \code{pop} component.}
 \item{type}{Type of object: \dQuote{mortality}, \dQuote{fertility} or \dQuote{migration}.}
 \item{label}{Name of area from which the data are taken.}
 }
@@ -36,7 +36,7 @@ plot(life.expectancy(france2))
 lines(rep(max(fr.mort$year) + 0.5, 2), c(0, 100), lty = 3)
 }
 \seealso{
-\code{\link{demogdata}}
+\code{\link[=demogdata]{demogdata()}}
 }
 \author{
 Rob J Hyndman

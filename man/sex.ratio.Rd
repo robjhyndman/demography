@@ -7,8 +7,8 @@
 sex.ratio(data)
 }
 \arguments{
-\item{data}{Demogdata object of type \dQuote{mortality} such as obtained from \code{\link{read.demogdata}},
-or an object of class \code{fmforecast} such as the output from  \code{\link{forecast.fdm}} or \code{\link{forecast.lca}}.}
+\item{data}{Demogdata object of type \dQuote{mortality} such as obtained from \code{\link[=read.demogdata]{read.demogdata()}},
+or an object of class \code{fmforecast} such as the output from  \code{\link[=forecast.fdm]{forecast.fdm()}} or \code{\link[=forecast.lca]{forecast.lca()}}.}
 }
 \value{
 Functional time series of sex ratios.

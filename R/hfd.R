@@ -1,14 +1,14 @@
 #' Read data from HFD and construct a fertility demogdata object
 #'
-#' \code{hfd.fx} reads period age-specific fertility rates ("asfrRR") and female
+#' `hfd.fx` reads period age-specific fertility rates ("asfrRR") and female
 #' exposures ("exposRR") by calendar year and single year of age from the
-#' Human Fertility Database (HFD \url{https://www.humanfertility.org}), and
+#' Human Fertility Database (HFD <https://www.humanfertility.org>), and
 #' constructs a demogdata object suitable for plotting using
-#' \code{\link{plot.demogdata}} and fitting an FDA model using
-#' \code{\link{fdm}}.
+#' [plot.demogdata()] and fitting an FDA model using
+#' [fdm()].
 #'
 #' In order to read the data, users are required to create their account via
-#' the HFD website (\url{https://www.humanfertility.org}), and obtain a valid
+#' the HFD website (<https://www.humanfertility.org>), and obtain a valid
 #' username and password. HFD accounts are separate from HMD accounts.
 #'
 #' Downloaded data are kept in the R session's temporary directory, so
@@ -22,20 +22,20 @@
 #' @param label Character string giving name of country from which the data are
 #'   taken.
 #'
-#' @return An object of class \code{demogdata} with the following components:
+#' @return An object of class `demogdata` with the following components:
 #' \item{year}{Vector of years}
 #' \item{age}{Vector of ages. The lowest and highest ages are open intervals
 #'   (for example, 12 means 12 and under, and 55 means 55 and over).}
-#' \item{rate}{A list containing one matrix, \code{female}, of fertility rates
+#' \item{rate}{A list containing one matrix, `female`, of fertility rates
 #'   per 1000 women, with one age group per row and one column per year.}
-#' \item{pop}{A list of the same form as \code{rate} but containing female
+#' \item{pop}{A list of the same form as `rate` but containing female
 #'   exposures instead of fertility rates.}
 #' \item{type}{\dQuote{fertility}}
 #' \item{label}{label}
 #' \item{lambda}{0.4}
 #'
-#' @seealso \code{\link{hmd}}, \code{\link{demogdata}},
-#'   \code{\link{plot.demogdata}}, \code{\link{tfr}}, \code{\link{nor.fert}}
+#' @seealso [hmd()], [demogdata()],
+#'   [plot.demogdata()], [tfr()], [nor.fert()]
 #' @author Rob J Hyndman
 #' @examples
 #' \dontrun{

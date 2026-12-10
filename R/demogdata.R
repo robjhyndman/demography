@@ -13,15 +13,15 @@
 
 #' Create demogdata object from raw data matrices
 #'
-#' Create demogdata object suitable for plotting using \code{\link{plot.demogdata}} and
-#' fitting an LC or BMS model using \code{\link{lca}} or an FDA model using \code{\link{fdm}}.
+#' Create demogdata object suitable for plotting using [plot.demogdata()] and
+#' fitting an LC or BMS model using [lca()] or an FDA model using [fdm()].
 #'
 #' @param data Matrix of data: either mortality rates or fertility rates
 #' @param pop Matrix of population values of same dimension as data.
 #' These are population numbers as at 30 June of each year (i.e., the "exposures").
 #' So, for example, the number of deaths is data*pop if data contains mortality rates.
-#' @param ages Vector of ages corresponding to rows of \code{data}.
-#' @param years Vector of years corresponding to columns of \code{data}.
+#' @param ages Vector of ages corresponding to rows of `data`.
+#' @param years Vector of years corresponding to columns of `data`.
 #' @param type Character string showing type of demographic series:
 #' either \dQuote{mortality}, \dQuote{fertility} or \dQuote{migration}.
 #' @param label Character string of the name of area from which the data are taken.
@@ -32,12 +32,12 @@
 #' \item{year}{Vector of years}
 #' \item{age}{Vector of ages}
 #' \item{rate}{A list containing one or more rate matrices with one age group per row and one column per year.}
-#' \item{pop}{A list of the same form as \code{rate} but containing population numbers instead of demographic rates.}
+#' \item{pop}{A list of the same form as `rate` but containing population numbers instead of demographic rates.}
 #' \item{type}{Type of object: \dQuote{mortality}, \dQuote{fertility} or \dQuote{migration}.}
 #' \item{label}{label}
 #' \item{lambda}{lambda}
 #'
-#' @seealso \code{\link{read.demogdata}}
+#' @seealso [read.demogdata()]
 #' @author Rob J Hyndman
 #' @keywords manip
 #' @export
@@ -101,8 +101,8 @@ demogdata <- function(data, pop, ages, years, type, label, name, lambda) {
 #' Read demographic data and construct demogdata object
 #'
 #' Read data from text files and construct a demogdata object suitable for
-#' plotting using \code{\link{plot.demogdata}} and fitting an LC or BMS model
-#' using \code{\link{lca}} or an FDA model using \code{\link{fdm}}.
+#' plotting using [plot.demogdata()] and fitting an LC or BMS model
+#' using [lca()] or an FDA model using [fdm()].
 #'
 #' All data are assumed to be tab-delimited text files with the first column
 #' containing the year of observation and the second column containing the age
@@ -111,8 +111,8 @@ demogdata <- function(data, pop, ages, years, type, label, name, lambda) {
 #' names of each column. Population data are assumed to have the same format but
 #' with population numbers in place of  rates.  The columns names in the two
 #' files should be identical. Note that this format is what is used by the Human
-#' Mortality Database \url{http://www.mortality.org}. If \code{popfile} contains
-#' the Exposures and \code{file} contains the Mx rates from the HMD, then
+#' Mortality Database <https://www.mortality.org>. If `popfile` contains
+#' the Exposures and `file` contains the Mx rates from the HMD, then
 #' everything will work seamlessly.
 #'
 #' @param file Filename containing demographic rates.
@@ -121,20 +121,20 @@ demogdata <- function(data, pop, ages, years, type, label, name, lambda) {
 #'     either \dQuote{mortality}, \dQuote{fertility} or \dQuote{migration}.
 #' @param label Name of area from which the data are taken.
 #' @param max.mx Maximum allowable value for demographic rate. All values greater than max.mx will be set to max.mx.
-#' @param skip Number of lines to skip at the start of \code{file}.
-#' @param popskip Number of lines to skip at the start of \code{popfile}.
+#' @param skip Number of lines to skip at the start of `file`.
+#' @param popskip Number of lines to skip at the start of `popfile`.
 #' @param lambda Box-Cox transformation parameter to be used in modelling and plotting. If missing, default values are 0 (for mortality), 0.4 (for fertility) and 1 (for migration).
-#' @param scale Number of people in the rate definition. \code{scale=1} indicates the rates are per person; \code{scale=1000} indicates the rates are per 1000 people.
+#' @param scale Number of people in the rate definition. `scale=1` indicates the rates are per person; `scale=1000` indicates the rates are per 1000 people.
 #'
 #' @return Object of class \dQuote{demogdata} with the following components:
 #'   \item{year}{Vector of years} \item{age}{Vector of ages} \item{rate}{A list
 #'   containing one or more rate matrices with one age group per row and one
-#'   column per year.} \item{pop}{A list of the same form as \code{rate} but
+#'   column per year.} \item{pop}{A list of the same form as `rate` but
 #'   containing population numbers instead of demographic rates.}
 #'   \item{type}{Type of object: \dQuote{mortality}, \dQuote{fertility} or
 #'   \dQuote{migration}.} \item{label}{label}
 #'
-#' @seealso \code{\link{demogdata}}
+#' @seealso [demogdata()]
 #'
 #' @examples
 #'   \dontrun{norway <- read.demogdata("Mx_1x1.txt",
@@ -226,25 +226,25 @@ read.demogdata <- function(file, popfile, type, label, max.mx = 10, skip = 2, po
 #' Plot age-specific demographic functions
 #'
 #'
-#' If \code{plot.type="functions"}, then years are plotted using a rainbow palette so the
+#' If `plot.type="functions"`, then years are plotted using a rainbow palette so the
 #' earliest years are red, followed by orange, yellow, green, blue
 #' and indigo with the most recent years plotted in violet.
-#' If \code{plot.type="time"}, then each age is shown as a separate time series in a time plot.
+#' If `plot.type="time"`, then each age is shown as a separate time series in a time plot.
 #'
-#' @param x Demogdata object such as created using \code{\link{read.demogdata}} or \code{\link{smooth.demogdata}}.
-#' @param series Name of series to plot. Default: the first matrix within \code{datatype}.
+#' @param x Demogdata object such as created using [read.demogdata()] or [smooth.demogdata()].
+#' @param series Name of series to plot. Default: the first matrix within `datatype`.
 #' @param datatype Name of demogdata object which contains series. Default \dQuote{rate}. Alternative: \dQuote{pop}.
 #' @param years Vector indicating which years to plot. Default: all available years.
 #' @param ages Vector indicating which ages to plot. Default: all available ages.
 #' @param max.age Maximum age to plot. Default: all available ages.
 #' @param transform Should a transformation of the data be plotted? Default is TRUE if the object contains mortality data and datatype="rate", and FALSE otherwise.
 #' @param plot.type Type of plot: either \dQuote{functions} or \dQuote{time}.
-#' @param type What type of plot should be drawn. See \code{\link[base]{plot}} for possible types.
+#' @param type What type of plot should be drawn. See [base::plot()] for possible types.
 #' @param main Main title for the plot.
 #' @param xlab Label for x-axis.
 #' @param ylab Label for y-axis.
 #' @param pch Plotting character.
-#' @param ... Other plotting parameters. In \code{points.demogdata}, all arguments are passed to \code{lines.demogdata}.
+#' @param ... Other plotting parameters. In `points.demogdata`, all arguments are passed to `lines.demogdata`.
 #'
 #' @return None. Function produces a plot
 #' @author Rob J Hyndman
@@ -421,10 +421,10 @@ summary.demogdata <- function(object, ...) {
 #'
 #' Creates subset of demogdata object.
 #'
-#' @param data Demogdata object such as created using \code{\link{read.demogdata}} or \code{\link{smooth.demogdata}}.
+#' @param data Demogdata object such as created using [read.demogdata()] or [smooth.demogdata()].
 #' @param years Vector of years to extract from data.
 #'
-#' @return Demogdata object with same components as \code{data} but with a subset of years.
+#' @return Demogdata object with same components as `data` but with a subset of years.
 #'
 #' @author Rob J Hyndman
 #' @examples
@@ -479,10 +479,10 @@ extract.years <- function(data, years) {
 #'
 #' Creates subset of demogdata object.
 #'
-#' @param data Demogdata object such as created using \code{\link{read.demogdata}} or \code{\link{smooth.demogdata}}.
+#' @param data Demogdata object such as created using [read.demogdata()] or [smooth.demogdata()].
 #' @param ages Vector of ages to extract from data.
-#' @param combine.upper If TRUE, ages beyond the maximum of \code{ages} are combined into the upper age group.
-#' @return Demogdata object with same components as \code{data} but with a subset of ages.
+#' @param combine.upper If TRUE, ages beyond the maximum of `ages` are combined into the upper age group.
+#' @return Demogdata object with same components as `data` but with a subset of ages.
 #' @author Rob J Hyndman
 #' @examples
 #' france.teens <- extract.ages(fr.mort, 13:19, FALSE)
@@ -540,14 +540,14 @@ extract.ages <- function(data, ages, combine.upper = TRUE) {
   return(data)
 }
 
-#' Combine the upperages of a demogdata object.
+#' Combine the upperages of a demogdata object
 #'
 #' Computes demographic rates by combining age groups.
 #'
-#' @param data Demogdata object such as created using \code{\link{read.demogdata}} or \code{\link{smooth.demogdata}}.
+#' @param data Demogdata object such as created using [read.demogdata()] or [smooth.demogdata()].
 #' @param max.age Upper age group. Ages beyond this are combined into the upper age group.
 #'
-#' @return Demogdata object with same components as \code{data} but with a subset of ages.
+#' @return Demogdata object with same components as `data` but with a subset of ages.
 #' @author Rob J Hyndman
 #' @examples
 #' france.short <- set.upperage(fr.mort, 85)
@@ -654,12 +654,12 @@ get.series <- function(data, series) {
 #' \item{year}{Vector of years}
 #' \item{age}{Vector of ages}
 #' \item{rate}{Matrix of rates with with one age group per row and one column per year.}
-#' \item{pop}{Matrix of populations in same form as \code{rate} and containing population numbers. This is only
-#'   produced when both objects contain a \code{pop} component.}
+#' \item{pop}{Matrix of populations in same form as `rate` and containing population numbers. This is only
+#'   produced when both objects contain a `pop` component.}
 #' \item{type}{Type of object: \dQuote{mortality}, \dQuote{fertility} or \dQuote{migration}.}
 #' \item{label}{Name of area from which the data are taken.}
 #'
-#' @seealso \code{\link{demogdata}}
+#' @seealso [demogdata()]
 #' @author Rob J Hyndman
 #' @examples
 #' fit <- fdm(fr.mort)
@@ -731,7 +731,7 @@ combine.demogdata <- function(obj1, obj2) {
 #'
 #' Computes mean or median of demographic rates for each age level.
 #'
-#' @param x Demogdata object such as created using \code{\link{read.demogdata}} or \code{\link{smooth.demogdata}}.
+#' @param x Demogdata object such as created using [read.demogdata()] or [smooth.demogdata()].
 #' @param series Name of demogdata series to plot..
 #' @param transform Should transform of data be taken first?
 #' @param na.rm a logical value indicating whether NA values should be stripped before the computation proceeds.
@@ -739,11 +739,11 @@ combine.demogdata <- function(obj1, obj2) {
 #'   L1-median using the Hossjer-Croux algorithm.
 #' @param ... Other arguments.
 #'
-#' @return A list containing \code{x}=ages and \code{y}=mean or median rates.
+#' @return A list containing `x`=ages and `y`=mean or median rates.
 #' @author Rob J Hyndman
 #' @references
 #' Hossjer, O., and Croux, C. (1995) Generalized univariate signed rank statistics for testing
-#' and estimating a multivariate location parameter. \emph{Nonparametric Statistics}, \bold{4}, 293-308.
+#' and estimating a multivariate location parameter. *Nonparametric Statistics*, **4**, 293-308.
 #'
 #' @examples
 #' plot(fr.mort)
@@ -784,8 +784,8 @@ median.demogdata <- function(
 #'
 #' Calculates the Male/Female ratios from historical or forecasted mortality rates.
 #'
-#' @param data Demogdata object of type \dQuote{mortality} such as obtained from \code{\link{read.demogdata}},
-#' or an object of class \code{fmforecast} such as the output from  \code{\link{forecast.fdm}} or \code{\link{forecast.lca}}.
+#' @param data Demogdata object of type \dQuote{mortality} such as obtained from [read.demogdata()],
+#' or an object of class `fmforecast` such as the output from  [forecast.fdm()] or [forecast.lca()].
 #'
 #' @return Functional time series of sex ratios.
 #'

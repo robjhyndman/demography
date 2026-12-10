@@ -57,7 +57,7 @@ aus.sim <- pop.sim(mort.fcast, fert.fcast, mig.fcast, australia)
 }
 }
 \seealso{
-\code{\link{simulate.fmforecast}}, \code{\link{simulate.fmforecast2}}.
+\code{\link[=simulate.fmforecast]{simulate.fmforecast()}}, \code{\link[=simulate.fmforecast2]{simulate.fmforecast2()}}.
 }
 \author{
 Rob J Hyndman

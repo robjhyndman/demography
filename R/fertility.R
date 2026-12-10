@@ -1,23 +1,23 @@
 #' Compute total fertility rate from fertility rates
 #'
 #' Compute total fertility rates from age-specific fertility rates contained in
-#' a \code{demogdata} object.
+#' a `demogdata` object.
 #'
-#' @param data Demogdata object of type \code{"fertility"} such as obtained from
-#'   \code{\link{read.demogdata}}, \code{\link{forecast.fdm}}.
+#' @param data Demogdata object of type `"fertility"` such as obtained from
+#'   [read.demogdata()], [forecast.fdm()].
 #' @param PI If TRUE, produce a prediction interval.
 #' @param nsim Number of simulations to use when computing a prediction
 #'   interval.
-#' @param ... Other arguments passed to \code{simulate} when producing
+#' @param ... Other arguments passed to `simulate` when producing
 #'   prediction intervals.
 #'
-#' @return If data are of class \code{demogdata}, the function returns a time
-#'   series of fertility rates. If data are from \code{\link{forecast.fdm}}, the
-#'   function returns an object of class \code{forecast} containing point
+#' @return If data are of class `demogdata`, the function returns a time
+#'   series of fertility rates. If data are from [forecast.fdm()], the
+#'   function returns an object of class `forecast` containing point
 #'   forecasts and (optionally) prediction intervals.
 #'
 #' @author Rob J Hyndman
-#' @seealso \code{\link{fdm}}
+#' @seealso [fdm()]
 #' @examples
 #' plot(tfr(aus.fert))
 #' ausfert.fcast <- forecast(fdm(aus.fert))

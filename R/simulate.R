@@ -1,23 +1,23 @@
 # Function to simulate future sample paths of functional data
 # given output from forecast.fdm
-#' Simulate future sample paths from functional demographic model forecasts.
+#' Simulate future sample paths from functional demographic model forecasts
 #'
 #' This function will simulate future sample paths given forecasting models
-#' from a functional demographic model such as those obtained using \code{\link{forecast.fdm}} or \code{\link{forecast.fdmpr}}.
+#' from a functional demographic model such as those obtained using [forecast.fdm()] or [forecast.fdmpr()].
 #'
-#' @param object Object of class \code{fmforecast}. Typically, this is output from \code{\link{forecast.fdm}}.
+#' @param object Object of class `fmforecast`. Typically, this is output from [forecast.fdm()].
 #' @param nsim Number of sample paths to simulate.
 #' @param seed Either NULL or an integer that will be used in a call to set.seed before simulating the time series.
 #'   The default, NULL will not change the random generator state.
 #' @param bootstrap If TRUE, simulation uses resampled errors rather than normally distributed errors.
 #' @param adjust.modelvar If TRUE, will adjust the model variance by the ratio of the empirical and theoretical variances for one-step forecasts.
-#' @param ... Other arguments passed to \code{simulate.fmforecast}.
+#' @param ... Other arguments passed to `simulate.fmforecast`.
 #'
-#' @return An array containing the future simulated values (in the case of a \code{fmforecast} object),
-#' or a list of arrays containing the future simulated values (in the case of a \code{fmforecast2} object).
+#' @return An array containing the future simulated values (in the case of a `fmforecast` object),
+#' or a list of arrays containing the future simulated values (in the case of a `fmforecast2` object).
 #'
 #' @author Rob J Hyndman
-#' @seealso \code{\link{forecast.fdm}}, \code{\link{forecast.lca}}, \code{\link[ftsa]{forecast.ftsm}}.
+#' @seealso [forecast.fdm()], [forecast.lca()], [ftsa::forecast.ftsm()].
 #' @examples
 #' \dontrun{
 #' france.fit <- fdm(fr.mort, order = 2)

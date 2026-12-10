@@ -20,12 +20,12 @@ smooth.demogdata(
 )
 }
 \arguments{
-\item{data}{Demogdata object such as created using \code{\link{read.demogdata}}.}
+\item{data}{Demogdata object such as created using \code{\link[=read.demogdata]{read.demogdata()}}.}
 
 \item{method}{Method of smoothing. Possibilities: \code{"mspline"} (monotonic regression splines),
 \code{"cspline"} (concave regression splines),
 \code{"spline"} (unconstrained regression splines),
-\code{"loess"} (local quadratic using \code{\link{loess}}).}
+\code{"loess"} (local quadratic using \code{\link[=loess]{loess()}}).}
 
 \item{age.grid}{Ages to use for smoothed curves. Default is single years over a slightly greater range than the unsmoothed data.}
 
@@ -59,16 +59,16 @@ Smooth demogdata data using one of four methods depending on the value of \code{
 }
 \details{
 The value of \code{method} determines the type of smoothing used.
-  \describe{
-    \item{method="mspline"}{Weighted penalized regression splines with a monotonicity constraint. The curves are monotonically
-      increasing for age greater than b. Smoothness controlled by \code{k}. Methodology based on Wood (1994). Code calls \code{\link[mgcv]{gam}} for the basic
-      computations.}
-    \item{method="cspline"}{Weighted regression B-splines with a concavity constraint. Smoothness controlled by \code{lambda}.
-      Methodology based on He and Ng (1999). Code calls \code{\link[cobs]{cobs}} for the basic computations.}
-    \item{method="spline"}{Unconstrained weighted penalized regression splines. Equivalent to "mspline" but with \code{b=Inf}.}
-    \item{method="loess"}{Weighted locally quadratic regression. Smoothness controlled by span. Code calls
-      \code{\link{loess}} for the basic computations.}
-  }
+\describe{
+\item{method="mspline"}{Weighted penalized regression splines with a monotonicity constraint. The curves are monotonically
+increasing for age greater than b. Smoothness controlled by \code{k}. Methodology based on Wood (1994). Code calls \code{\link[mgcv:gam]{mgcv::gam()}} for the basic
+computations.}
+\item{method="cspline"}{Weighted regression B-splines with a concavity constraint. Smoothness controlled by \code{lambda}.
+Methodology based on He and Ng (1999). Code calls \code{\link[cobs:cobs]{cobs::cobs()}} for the basic computations.}
+\item{method="spline"}{Unconstrained weighted penalized regression splines. Equivalent to "mspline" but with \code{b=Inf}.}
+\item{method="loess"}{Weighted locally quadratic regression. Smoothness controlled by span. Code calls
+\code{\link[=loess]{loess()}} for the basic computations.}
+}
 
 For mortality data with \code{weight=TRUE}, the log rates are smoothed by maximising the Poisson likelihood of the
 deaths (rate times population) given the population exposures, using penalized iteratively reweighted least squares

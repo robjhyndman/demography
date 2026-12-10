@@ -1,3 +1,34 @@
+#' Calculate net migration from mortality and fertility data
+#'
+#' Function to compute the net number of migrants in each year and for each
+#' age, based on the total population numbers, deaths and births in each year.
+#'
+#' @param mort Demogdata object of type `"mortality"`
+#' @param fert Demogdata object of type `"fertility"`
+#' @param startyearpop Demogdata object containing population data for first
+#'   year of calculation.
+#' @param mfratio Male-female ratio to be used in simulating births.
+#'
+#' @return Object of class "demogdata" with the following components:
+#' \item{year}{Vector of years}
+#' \item{age}{Vector of ages}
+#' \item{rate}{List containing matrices of net migration numbers (not "rates")
+#'   with one age group per row and one column per year. Names of matrices are
+#'   the same as for `mort$rate`.}
+#' \item{pop}{List containing matrices of populations in same form as
+#'   `rate` and containing population numbers.}
+#' \item{type}{Type of object. In this case, "migration".}
+#' \item{label}{label from `mort$label`}
+#'
+#' @seealso [demogdata()]
+#' @author Rob J Hyndman
+#' @keywords manip
+#' @examples
+#' \dontrun{
+#' require(addb)
+#' aus.mig <- netmigration(australia, aus.fertility)
+#' plot(aus.mig)
+#' }
 #' @export
 netmigration <- function(mort, fert, startyearpop = mort, mfratio = 1.05) {
   # Basic checks on inputs
@@ -78,9 +109,9 @@ netmigration <- function(mort, fert, startyearpop = mort, mfratio = 1.05) {
 #'
 #' Simulate future sample paths of a population using functional models for mortality, fertility and migration.
 #'
-#' @param mort Forecasts of class \code{fmforecast2} for mortality.
-#' @param fert Forecasts of class \code{fmforecast} for female fertility.
-#' @param mig Forecasts of class \code{fmforecast2} for net migration.
+#' @param mort Forecasts of class `fmforecast2` for mortality.
+#' @param fert Forecasts of class `fmforecast` for female fertility.
+#' @param mig Forecasts of class `fmforecast2` for net migration.
 #' @param firstyearpop Population for first year of simulation.
 #' @param N Number of sample paths to simulate.
 #' @param mfratio Male-female ratio used in distributing births.
@@ -90,7 +121,7 @@ netmigration <- function(mort, fert, startyearpop = mort, mfratio = 1.05) {
 #' The arrays are of dimension (p,h,N) where p is the number of age groups, h is the forecast horizon
 #' and N is the number of simulated sample paths.
 #' @author Rob J Hyndman
-#' @seealso \code{\link{simulate.fmforecast}}, \code{\link{simulate.fmforecast2}}.
+#' @seealso [simulate.fmforecast()], [simulate.fmforecast2()].
 #' @examples
 #' \dontrun{
 #' require(addb)

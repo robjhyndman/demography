@@ -32,7 +32,7 @@ upper age group.}
 
 \item{method}{Method to use for principal components decomposition.
 Possibilities are \dQuote{M}, \dQuote{rapca} and \dQuote{classical}. See
-\code{\link[ftsa]{ftsm}} for details.}
+\code{\link[ftsa:ftsm]{ftsa::ftsm()}} for details.}
 
 \item{lambda}{Tuning parameter for robustness when \code{method="M"}.}
 
@@ -45,25 +45,25 @@ depends on the year but not on ages.}
 \item{transform}{If TRUE, the data are transformed with a Box-Cox
 transformation before the model is fitted.}
 
-\item{...}{Extra arguments passed to \code{\link[ftsa]{ftsm}}.}
+\item{...}{Extra arguments passed to \code{\link[ftsa:ftsm]{ftsa::ftsm()}}.}
 }
 \value{
 Object of class \dQuote{fdm} with the following components:
-  \item{label}{Name of country} \item{age}{Ages from \code{data} object.}
-  \item{year}{Years from \code{data} object.} \item{<series>}{Matrix of
-  demographic data as contained in \code{data}. It takes the name given by
-  the series argument.} \item{fitted}{Matrix of fitted values.}
-  \item{residuals}{Residuals (difference between observed and fitted).}
-  \item{basis}{Matrix of basis functions evaluated at each age level (one
-  column for each basis function). The first column is the fitted mean.}
-  \item{coeffs}{Matrix of coefficients (one column for each coefficient
-  series). The first column are all ones.} \item{mean.se}{Standard errors for
-  the estimated mean function.} \item{varprop}{Proportion of variation
-  explained by each basis function.} \item{weights}{Weight associated with
-  each time period.} \item{v}{Measure of variation for each time period.}
-  \item{type}{Data type (mortality, fertility, etc.)} \item{y}{The data
-  stored as a functional time series object.} \item{transform}{Whether
-  \code{y} holds Box-Cox transformed data.}
+\item{label}{Name of country} \item{age}{Ages from \code{data} object.}
+\item{year}{Years from \code{data} object.} \item{\verb{<series>}}{Matrix of
+demographic data as contained in \code{data}. It takes the name given by
+the series argument.} \item{fitted}{Matrix of fitted values.}
+\item{residuals}{Residuals (difference between observed and fitted).}
+\item{basis}{Matrix of basis functions evaluated at each age level (one
+column for each basis function). The first column is the fitted mean.}
+\item{coeffs}{Matrix of coefficients (one column for each coefficient
+series). The first column are all ones.} \item{mean.se}{Standard errors for
+the estimated mean function.} \item{varprop}{Proportion of variation
+explained by each basis function.} \item{weights}{Weight associated with
+each time period.} \item{v}{Measure of variation for each time period.}
+\item{type}{Data type (mortality, fertility, etc.)} \item{y}{The data
+stored as a functional time series object.} \item{transform}{Whether
+\code{y} holds Box-Cox transformed data.}
 }
 \description{
 Fits a basis function model to demographic data. The function uses optimal
@@ -79,11 +79,11 @@ plot(residuals(france.fit))
 \references{
 Hyndman, R.J., and Ullah, S. (2007) Robust forecasting of
 mortality and fertility rates: a functional data approach.
-\emph{Computational Statistics & Data Analysis}, \bold{51}, 4942-4956.
+\emph{Computational Statistics & Data Analysis}, \strong{51}, 4942-4956.
 \url{https://robjhyndman.com/publications/funcfor/}
 }
 \seealso{
-\code{\link[ftsa]{ftsm}}, \code{\link{forecast.fdm}}
+\code{\link[ftsa:ftsm]{ftsa::ftsm()}}, \code{\link[=forecast.fdm]{forecast.fdm()}}
 }
 \author{
 Rob J Hyndman

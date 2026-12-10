@@ -2,12 +2,12 @@
 % Please edit documentation in R/coherent.R
 \name{forecast.fdmpr}
 \alias{forecast.fdmpr}
-\title{Forecast coherent functional demographic model.}
+\title{Forecast coherent functional demographic model}
 \usage{
 \method{forecast}{fdmpr}(object, h = 50, level = 80, K = 100, drange = c(0, 0.5), ...)
 }
 \arguments{
-\item{object}{Output from \code{\link{coherentfdm}}.}
+\item{object}{Output from \code{\link[=coherentfdm]{coherentfdm()}}.}
 
 \item{h}{Forecast horizon.}
 
@@ -19,16 +19,16 @@ components.}
 \item{drange}{Range of fractional differencing parameter for the ratio
 coefficients.}
 
-\item{...}{Other arguments as for \code{\link{forecast.fdm}}.}
+\item{...}{Other arguments as for \code{\link[=forecast.fdm]{forecast.fdm()}}.}
 }
 \value{
 Object of class \code{fmforecast2} containing a list of objects each
-  of class \code{fmforecast}. The forecasts for each group in the original
-  data are given first. Then the forecasts from the product model, and
-  finally a list of forecasts from each of the ratio models.
+of class \code{fmforecast}. The forecasts for each group in the original
+data are given first. Then the forecasts from the product model, and
+finally a list of forecasts from each of the ratio models.
 }
 \description{
-The product and ratio models from \code{\link{coherentfdm}} are forecast, and
+The product and ratio models from \code{\link[=coherentfdm]{coherentfdm()}} are forecast, and
 the results combined to give forecasts for each group in the original data.
 }
 \examples{
@@ -40,7 +40,7 @@ plot(fr.fcast$ratio$male, plot.type = "component", components = 3)
 models(fr.fcast)
 }
 \seealso{
-\code{\link{coherentfdm}}, \code{\link{forecast.fdm}}.
+\code{\link[=coherentfdm]{coherentfdm()}}, \code{\link[=forecast.fdm]{forecast.fdm()}}.
 }
 \author{
 Rob J Hyndman

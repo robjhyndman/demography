@@ -17,15 +17,15 @@ Lee-Carter model}
 \method{residuals}{lca}(object, ...)
 }
 \arguments{
-\item{object}{Output from \code{\link{fdm}} or \code{\link{lca}}.}
+\item{object}{Output from \code{\link[=fdm]{fdm()}} or \code{\link[=lca]{lca()}}.}
 
 \item{...}{Other arguments.}
 }
 \value{
 \code{residuals.fdm} and \code{residuals.lca} produce an object of
-  class \dQuote{fmres} containing the residuals from the model.
-  \code{fitted.fdm} and \code{fitted.lca} produce an object of class
-  \dQuote{fts} containing the fitted values from the model.
+class \dQuote{fmres} containing the residuals from the model.
+\code{fitted.fdm} and \code{fitted.lca} produce an object of class
+\dQuote{fts} containing the fitted values from the model.
 }
 \description{
 After fitting a Lee-Carter model or functional demographic model, it is
@@ -38,7 +38,7 @@ plot(residuals(fit1))
 plot(fitted(fit1))
 }
 \seealso{
-\code{\link{fdm}}, \code{\link{lca}}, \code{\link{bms}}
+\code{\link[=fdm]{fdm()}}, \code{\link[=lca]{lca()}}, \code{\link[=bms]{bms()}}
 }
 \author{
 Rob J Hyndman.

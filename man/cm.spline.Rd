@@ -11,7 +11,7 @@ cm.spline(x, y = NULL, n = 3 * length(x), xmin = min(x), xmax = max(x), ...)
 cm.splinefun(x, y = NULL, ...)
 }
 \arguments{
-\item{x, y}{vectors giving the coordinates of the points to be interpolated. Alternatively a single plotting structure can be specified: see \code{\link[grDevices]{xy.coords}}.}
+\item{x, y}{vectors giving the coordinates of the points to be interpolated. Alternatively a single plotting structure can be specified: see \code{\link[grDevices:xy.coords]{grDevices::xy.coords()}}.}
 
 \item{n}{interpolation takes place at n equally spaced points spanning the interval [\code{xmin}, \code{xmax}].}
 
@@ -29,7 +29,7 @@ cm.splinefun(x, y = NULL, ...)
 Perform cubic spline monotonic interpolation of given data points, returning either a list of points obtained by the interpolation or a function performing the interpolation. The splines are constrained to be monotonically increasing (i.e., the slope is never negative).
 }
 \details{
-These are simply wrappers to the \code{\link[stats]{splinefun}} function family from the stats package.
+These are simply wrappers to the \code{\link[stats:splinefun]{stats::splinefun()}} function family from the stats package.
 }
 \examples{
 x <- seq(0, 4, l = 20)
@@ -40,8 +40,8 @@ lines(cm.spline(x, y, n = 201), col = 3) # Monotonic
 }
 \references{
 Forsythe, G. E., Malcolm, M. A. and Moler, C. B. (1977) \emph{Computer Methods for Mathematical Computations}.
-Hyman (1983) \emph{SIAM J. Sci. Stat. Comput.} \bold{4}(4):645-654.
-Dougherty, Edelman and Hyman 1989 \emph{Mathematics of Computation}, \bold{52}: 471-494.
+Hyman (1983) \emph{SIAM J. Sci. Stat. Comput.} \strong{4}(4):645-654.
+Dougherty, Edelman and Hyman 1989 \emph{Mathematics of Computation}, \strong{52}: 471-494.
 }
 \author{
 Rob J Hyndman

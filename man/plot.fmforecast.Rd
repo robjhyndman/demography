@@ -18,8 +18,8 @@
 \method{plot}{lca}(x, ...)
 }
 \arguments{
-\item{x}{Output from \code{\link[ftsa]{forecast.ftsm}},
-\code{\link{forecast.fdm}} or \code{\link{lca}}.}
+\item{x}{Output from \code{\link[ftsa:forecast.ftsm]{ftsa::forecast.ftsm()}},
+\code{\link[=forecast.fdm]{forecast.fdm()}} or \code{\link[=lca]{lca()}}.}
 
 \item{plot.type}{Type of plot. See details.}
 
@@ -32,9 +32,9 @@
 \item{h}{If \code{plot.type="variance"}, h gives the forecast horizon for
 which the variance is plotted.}
 
-\item{...}{Other arguments are passed to \code{\link{plot.demogdata}} (if
-\code{plot.type=="function"}), \code{\link[base]{plot}} (if
-\code{plot.type=="variance"}) or \code{\link[ftsa]{plot.ftsf}} (if
+\item{...}{Other arguments are passed to \code{\link[=plot.demogdata]{plot.demogdata()}} (if
+\code{plot.type=="function"}), \code{\link[base:plot]{base::plot()}} (if
+\code{plot.type=="variance"}) or \code{\link[ftsa:plot.ftsf]{ftsa::plot.ftsf()}} (if
 \code{plot.type=="component"}).}
 }
 \value{

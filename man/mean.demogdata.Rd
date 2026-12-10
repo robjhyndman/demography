@@ -17,7 +17,7 @@
 )
 }
 \arguments{
-\item{x}{Demogdata object such as created using \code{\link{read.demogdata}} or \code{\link{smooth.demogdata}}.}
+\item{x}{Demogdata object such as created using \code{\link[=read.demogdata]{read.demogdata()}} or \code{\link[=smooth.demogdata]{smooth.demogdata()}}.}
 
 \item{series}{Name of demogdata series to plot..}
 
@@ -43,7 +43,7 @@ lines(median(fr.mort), lwd = 2, col = 2)
 }
 \references{
 Hossjer, O., and Croux, C. (1995) Generalized univariate signed rank statistics for testing
-and estimating a multivariate location parameter. \emph{Nonparametric Statistics}, \bold{4}, 293-308.
+and estimating a multivariate location parameter. \emph{Nonparametric Statistics}, \strong{4}, 293-308.
 }
 \author{
 Rob J Hyndman

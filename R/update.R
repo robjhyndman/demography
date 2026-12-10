@@ -1,14 +1,14 @@
-#' Updating functional demographic models and coherent functional demographic models.
+#' Updating functional demographic models and coherent functional demographic models
 #'
-#' \code{update.fmforecast()} updates \code{fdm} forecasts. The argument \code{object} is the output from \code{\link{forecast.fdm}} which has been subsequently modified with new coefficient forecasts. These new forecasts are used when re-calculating the forecast of the mortality or fertility rates, or net migration numbers.
-#' \code{update.fmforecast2()} updates \code{fdmpr} forecasts. The argument \code{object} is the output from \code{\link{forecast.fdmpr}} which has been subsequently modified with new coefficient forecasts.
+#' `update.fmforecast()` updates `fdm` forecasts. The argument `object` is the output from [forecast.fdm()] which has been subsequently modified with new coefficient forecasts. These new forecasts are used when re-calculating the forecast of the mortality or fertility rates, or net migration numbers.
+#' `update.fmforecast2()` updates `fdmpr` forecasts. The argument `object` is the output from [forecast.fdmpr()] which has been subsequently modified with new coefficient forecasts.
 #'
-#' @param object Output from either \code{\link{fdm}} or \code{\link{coherentfdm}}.
+#' @param object Output from either [fdm()] or [coherentfdm()].
 #' @param ... Extra arguments currently ignored.
 #'
-#' @return A list of the same class as \code{object}.
+#' @return A list of the same class as `object`.
 #' @author Rob J Hyndman.
-#' @seealso \code{\link{forecast.fdm}}, \code{\link{forecast.fdmpr}}
+#' @seealso [forecast.fdm()], [forecast.fdmpr()]
 #' @examples
 #' \dontrun{
 #' france.fit <- fdm(fr.mort, order = 2)

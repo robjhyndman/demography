@@ -2,7 +2,7 @@
 % Please edit documentation in R/lca.R
 \name{forecast.lca}
 \alias{forecast.lca}
-\title{Forecast demogdata data using Lee-Carter method.}
+\title{Forecast demogdata data using Lee-Carter method}
 \usage{
 \method{forecast}{lca}(
   object,
@@ -14,7 +14,7 @@
 )
 }
 \arguments{
-\item{object}{Output from \code{\link{lca}}.}
+\item{object}{Output from \code{\link[=lca]{lca()}}.}
 
 \item{h}{Number of years ahead to forecast.}
 
@@ -32,7 +32,7 @@ Object of class \code{fmforecast} with the following components:
 \item{age}{Ages from \code{object}.}
 \item{year}{Years from \code{object}.}
 \item{rate}{List of matrices containing forecasts, lower bound and upper bound of prediction intervals.
-  Point forecast matrix takes the same name as the series that has been forecast.}
+Point forecast matrix takes the same name as the series that has been forecast.}
 \item{fitted}{Matrix of one-step forecasts for historical data}
 Other components included are
 \item{e0}{Forecasts of life expectancies (including lower and upper bounds)}
@@ -52,7 +52,7 @@ plot(france.fcast)
 plot(france.fcast, "c")
 }
 \seealso{
-\code{\link{lca}}, \code{\link{plot.fmforecast}}
+\code{\link[=lca]{lca()}}, \code{\link[=plot.fmforecast]{plot.fmforecast()}}
 }
 \author{
 Rob J Hyndman

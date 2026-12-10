@@ -10,7 +10,7 @@
 \method{summary}{lca}(object, ...)
 }
 \arguments{
-\item{object}{Output from \code{\link{fdm}} or \code{\link{lca}}.}
+\item{object}{Output from \code{\link[=fdm]{fdm()}} or \code{\link[=lca]{lca()}}.}
 
 \item{...}{Other arguments.}
 }
@@ -27,8 +27,8 @@ summary(fit2)
 summary(fit3)
 }
 \seealso{
-\code{\link{fdm}}, \code{\link{lca}}, \code{\link{bms}},
-  \code{\link{compare.demogdata}}
+\code{\link[=fdm]{fdm()}}, \code{\link[=lca]{lca()}}, \code{\link[=bms]{bms()}},
+\code{\link[=compare.demogdata]{compare.demogdata()}}
 }
 \author{
 Rob J Hyndman

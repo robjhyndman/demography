@@ -21,11 +21,11 @@ taken.}
 An object of class \code{demogdata} with the following components:
 \item{year}{Vector of years}
 \item{age}{Vector of ages. The lowest and highest ages are open intervals
-  (for example, 12 means 12 and under, and 55 means 55 and over).}
+(for example, 12 means 12 and under, and 55 means 55 and over).}
 \item{rate}{A list containing one matrix, \code{female}, of fertility rates
-  per 1000 women, with one age group per row and one column per year.}
+per 1000 women, with one age group per row and one column per year.}
 \item{pop}{A list of the same form as \code{rate} but containing female
-  exposures instead of fertility rates.}
+exposures instead of fertility rates.}
 \item{type}{\dQuote{fertility}}
 \item{label}{label}
 \item{lambda}{0.4}
@@ -35,8 +35,8 @@ An object of class \code{demogdata} with the following components:
 exposures ("exposRR") by calendar year and single year of age from the
 Human Fertility Database (HFD \url{https://www.humanfertility.org}), and
 constructs a demogdata object suitable for plotting using
-\code{\link{plot.demogdata}} and fitting an FDA model using
-\code{\link{fdm}}.
+\code{\link[=plot.demogdata]{plot.demogdata()}} and fitting an FDA model using
+\code{\link[=fdm]{fdm()}}.
 }
 \details{
 In order to read the data, users are required to create their account via
@@ -54,8 +54,8 @@ summary(norway)
 }
 }
 \seealso{
-\code{\link{hmd}}, \code{\link{demogdata}},
-  \code{\link{plot.demogdata}}, \code{\link{tfr}}, \code{\link{nor.fert}}
+\code{\link[=hmd]{hmd()}}, \code{\link[=demogdata]{demogdata()}},
+\code{\link[=plot.demogdata]{plot.demogdata()}}, \code{\link[=tfr]{tfr()}}, \code{\link[=nor.fert]{nor.fert()}}
 }
 \author{
 Rob J Hyndman

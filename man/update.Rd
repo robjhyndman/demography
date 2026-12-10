@@ -4,14 +4,14 @@
 \alias{update}
 \alias{update.fmforecast}
 \alias{update.fmforecast2}
-\title{Updating functional demographic models and coherent functional demographic models.}
+\title{Updating functional demographic models and coherent functional demographic models}
 \usage{
 \method{update}{fmforecast}(object, ...)
 
 \method{update}{fmforecast2}(object, ...)
 }
 \arguments{
-\item{object}{Output from either \code{\link{fdm}} or \code{\link{coherentfdm}}.}
+\item{object}{Output from either \code{\link[=fdm]{fdm()}} or \code{\link[=coherentfdm]{coherentfdm()}}.}
 
 \item{...}{Extra arguments currently ignored.}
 }
@@ -19,8 +19,8 @@
 A list of the same class as \code{object}.
 }
 \description{
-\code{update.fmforecast()} updates \code{fdm} forecasts. The argument \code{object} is the output from \code{\link{forecast.fdm}} which has been subsequently modified with new coefficient forecasts. These new forecasts are used when re-calculating the forecast of the mortality or fertility rates, or net migration numbers.
-\code{update.fmforecast2()} updates \code{fdmpr} forecasts. The argument \code{object} is the output from \code{\link{forecast.fdmpr}} which has been subsequently modified with new coefficient forecasts.
+\code{update.fmforecast()} updates \code{fdm} forecasts. The argument \code{object} is the output from \code{\link[=forecast.fdm]{forecast.fdm()}} which has been subsequently modified with new coefficient forecasts. These new forecasts are used when re-calculating the forecast of the mortality or fertility rates, or net migration numbers.
+\code{update.fmforecast2()} updates \code{fdmpr} forecasts. The argument \code{object} is the output from \code{\link[=forecast.fdmpr]{forecast.fdmpr()}} which has been subsequently modified with new coefficient forecasts.
 }
 \examples{
 \dontrun{
@@ -46,7 +46,7 @@ plot(fr.fcast$male)
 }
 }
 \seealso{
-\code{\link{forecast.fdm}}, \code{\link{forecast.fdmpr}}
+\code{\link[=forecast.fdm]{forecast.fdm()}}, \code{\link[=forecast.fdmpr]{forecast.fdmpr()}}
 }
 \author{
 Rob J Hyndman.

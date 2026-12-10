@@ -38,10 +38,10 @@ taken.}
 \description{
 \code{hmd.mx} reads "Mx" (1x1) data from the Human Mortality Database (HMD
 \url{https://www.mortality.org}) and constructs a demogdata object suitable
-for plotting using \code{\link{plot.demogdata}} and fitting an LC or BMS
-model using \code{\link{lca}} or an FDA model using \code{\link{fdm}}.
+for plotting using \code{\link[=plot.demogdata]{plot.demogdata()}} and fitting an LC or BMS
+model using \code{\link[=lca]{lca()}} or an FDA model using \code{\link[=fdm]{fdm()}}.
 \code{hmd.pop} reads "Population" (1x1) data from the HMD and constructs a
-demogdata object suitable for plotting using \code{\link{plot.demogdata}}.
+demogdata object suitable for plotting using \code{\link[=plot.demogdata]{plot.demogdata()}}.
 \code{hmd.e0} reads life expectancy at birth from the HMD and returns the
 result as a \code{ts} object.
 }
@@ -60,7 +60,7 @@ summary(norway)
 }
 }
 \seealso{
-\code{\link{demogdata}},\code{\link{read.demogdata}},\code{\link{plot.demogdata}}, \code{\link{life.expectancy}}
+\code{\link[=demogdata]{demogdata()}},\code{\link[=read.demogdata]{read.demogdata()}},\code{\link[=plot.demogdata]{plot.demogdata()}}, \code{\link[=life.expectancy]{life.expectancy()}}
 }
 \author{
 Rob J Hyndman

@@ -1,15 +1,15 @@
 #' Read data from HMD and construct a mortality demogdata object
 #'
-#' \code{hmd.mx} reads "Mx" (1x1) data from the Human Mortality Database (HMD
-#' \url{https://www.mortality.org}) and constructs a demogdata object suitable
-#' for plotting using \code{\link{plot.demogdata}} and fitting an LC or BMS
-#' model using \code{\link{lca}} or an FDA model using \code{\link{fdm}}.
-#' \code{hmd.pop} reads "Population" (1x1) data from the HMD and constructs a
-#' demogdata object suitable for plotting using \code{\link{plot.demogdata}}.
-#' \code{hmd.e0} reads life expectancy at birth from the HMD and returns the
-#' result as a \code{ts} object.
+#' `hmd.mx` reads "Mx" (1x1) data from the Human Mortality Database (HMD
+#' <https://www.mortality.org>) and constructs a demogdata object suitable
+#' for plotting using [plot.demogdata()] and fitting an LC or BMS
+#' model using [lca()] or an FDA model using [fdm()].
+#' `hmd.pop` reads "Population" (1x1) data from the HMD and constructs a
+#' demogdata object suitable for plotting using [plot.demogdata()].
+#' `hmd.e0` reads life expectancy at birth from the HMD and returns the
+#' result as a `ts` object.
 #'
-#' In order to read the data, users are required to create their account via the HMD website (\url{https://www.mortality.org}),
+#' In order to read the data, users are required to create their account via the HMD website (<https://www.mortality.org>),
 #' and obtain a valid username and password.
 #'
 #' Downloaded data are kept in the R session's temporary directory, so
@@ -23,17 +23,17 @@
 #' @param label Character string giving name of country from which the data are
 #'   taken.
 #'
-#' @return \code{hmd.mx} returns an object of class \code{demogdata} with the following components:
+#' @return `hmd.mx` returns an object of class `demogdata` with the following components:
 #' \item{year}{Vector of years}
 #' \item{age}{Vector of ages}
 #' \item{rate}{A list containing one or more rate matrices with one age group per row and one column per year.}
-#' \item{pop}{A list of the same form as \code{rate} but containing population numbers instead of demographic rates.}
+#' \item{pop}{A list of the same form as `rate` but containing population numbers instead of demographic rates.}
 #' \item{type}{Type of object: \dQuote{mortality}, \dQuote{fertility} or \dQuote{migration}.}
 #' \item{label}{label}
-#' \code{hmd.pop} returns a similar object but without the \code{rate} component.
-#' \code{hmd.e0} returns an object of class \code{ts} with columns \code{male}, \code{female} and \code{total}.
+#' `hmd.pop` returns a similar object but without the `rate` component.
+#' `hmd.e0` returns an object of class `ts` with columns `male`, `female` and `total`.
 #'
-#' @seealso \code{\link{demogdata}},\code{\link{read.demogdata}},\code{\link{plot.demogdata}}, \code{\link{life.expectancy}}
+#' @seealso [demogdata()],[read.demogdata()],[plot.demogdata()], [life.expectancy()]
 #' @author Rob J Hyndman
 #' @examples
 #' \dontrun{

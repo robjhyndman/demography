@@ -14,15 +14,15 @@ mean.}
 
 \item{order2}{Number of basis functions to fit to the models for each ratio.}
 
-\item{...}{Extra arguments passed to \code{\link{fdm}}, except \code{transform = FALSE}:
+\item{...}{Extra arguments passed to \code{\link[=fdm]{fdm()}}, except \code{transform = FALSE}:
 the product and ratios are modelled on the Box-Cox transformed scale.}
 }
 \value{
 A list (of class \code{fdmpr}) consisting of two objects:
-  \code{product} (an \code{\link{fdm}} object containing a del for the
-  geometric mean of the data) and \code{ratio} (a list of \code{\link{fdm}}
-  objects, being the models for the ratio of each series with the geometric
-  mean).
+\code{product} (an \code{\link[=fdm]{fdm()}} object containing a del for the
+geometric mean of the data) and \code{ratio} (a list of \code{\link[=fdm]{fdm()}}
+objects, being the models for the ratio of each series with the geometric
+mean).
 }
 \description{
 Fits a coherent functional model to demographic data as described in Hyndman,
@@ -43,7 +43,7 @@ models. \emph{Demography}, to appear.
 \url{https://robjhyndman.com/publications/coherentfdm/}
 }
 \seealso{
-\code{\link{fdm}}, \code{\link{forecast.fdmpr}}
+\code{\link[=fdm]{fdm()}}, \code{\link[=forecast.fdmpr]{forecast.fdmpr()}}
 }
 \author{
 Rob J Hyndman

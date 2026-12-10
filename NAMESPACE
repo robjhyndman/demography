@@ -71,31 +71,35 @@ import(forecast)
 import(ftsa)
 import(mgcv)
 import(rainbow)
-importFrom(graphics,abline)
-importFrom(graphics,lines)
-importFrom(graphics,plot)
-importFrom(stats,"tsp<-")
-importFrom(stats,approx)
-importFrom(stats,frequency)
-importFrom(stats,glm)
-importFrom(stats,lm)
-importFrom(stats,loess)
-importFrom(stats,median)
-importFrom(stats,na.omit)
-importFrom(stats,nlm)
-importFrom(stats,poisson)
-importFrom(stats,predict)
-importFrom(stats,qnorm)
-importFrom(stats,rbinom)
-importFrom(stats,rpois)
-importFrom(stats,simulate)
-importFrom(stats,spline)
-importFrom(stats,splinefun)
-importFrom(stats,start)
-importFrom(stats,time)
-importFrom(stats,ts)
-importFrom(stats,tsp)
-importFrom(stats,uniroot)
-importFrom(stats,update)
-importFrom(stats,window)
+importFrom(graphics,
+  abline,
+  lines,
+  plot
+)
+importFrom(stats,
+  "tsp<-",
+  approx,
+  frequency,
+  glm,
+  lm,
+  loess,
+  median,
+  na.omit,
+  nlm,
+  poisson,
+  predict,
+  qnorm,
+  rbinom,
+  rpois,
+  simulate,
+  spline,
+  splinefun,
+  start,
+  time,
+  ts,
+  tsp,
+  uniroot,
+  update,
+  window
+)
 importFrom(utils,read.table)
