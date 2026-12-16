@@ -115,7 +115,7 @@ plot(na.omit(life.expectancy(nor, series = "female", type = "cohort", age = 60))
 
 ## Smoothing
 
-The `smooth.demogdata()` function smooths the rates across age for each year, using the methods described in @hu. Mortality rates are smoothed with monotonic constraints at the older ages by default.
+The `smooth.demogdata()` function smooths the rates across age for each year, using penalized regression splines as in @hu, but fitted by Poisson likelihood to the numbers of deaths or births. Mortality rates are smoothed with monotonic constraints at the older ages by default.
 
 ```{r smoothing, fig.alt="Observed and smoothed mortality rates for males in Norway in 1967."}
 nor.sm <- smooth.demogdata(nor)
