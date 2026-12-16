@@ -38,7 +38,9 @@
 <div class="section level3">
 <h3 id="breaking-changes-development-version">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-development-version"></a></h3>
 <ul><li>
-<code>smooth.demogdata(weight = TRUE)</code> smooths mortality rates by Poisson likelihood, keeping cells with no deaths, so smoothed rates of small populations are no longer biased upwards (<a href="https://github.com/sinafala" class="external-link">@sinafala</a>, <a href="https://github.com/robjhyndman/demography/issues/62" class="external-link">#62</a>).</li>
+<code>smooth.demogdata(weight = TRUE)</code> smooths mortality rates by Poisson likelihood, keeping cells with no deaths or with rates above 1, so smoothed rates of small populations are no longer biased upwards (<a href="https://github.com/sinafala" class="external-link">@sinafala</a>, <a href="https://github.com/robjhyndman/demography/issues/62" class="external-link">#62</a>). With <code>method = "cspline"</code>, the smoothing parameter is then chosen automatically and <code>lambda</code> is ignored.</li>
+<li>
+<code><a href="../reference/smooth.demogdata.html">smooth.demogdata()</a></code> also smooths fertility rates by Poisson likelihood by default, keeping ages with no births and reproducing the observed number of births. <code>lambda</code> is then ignored; use <code>weight = FALSE</code> for the previous method.</li>
 <li>
 <code>smooth.demogdata(method = "msplinecobs")</code> is deprecated; use <code>method = "mspline"</code> instead.</li>
 <li>
@@ -68,7 +70,7 @@
 <li>Now requires forecast 9.1.0 or later, so <code><a href="https://rdrr.io/r/stats/simulate.html" class="external-link">simulate()</a></code> of <code><a href="../reference/coherentfdm.html">coherentfdm()</a></code> forecasts no longer stops with “‘ar’ part of model is not stationary” (<a href="https://github.com/sinafala" class="external-link">@sinafala</a>, <a href="https://github.com/robjhyndman/demography/issues/63" class="external-link">#63</a>).</li>
 <li>Now requires ftsa 6.4 or later, fixing forecasts of <code>fdm(method = "M")</code> fits (<a href="https://github.com/zjyap88" class="external-link">@zjyap88</a>, <a href="https://github.com/robjhyndman/demography/issues/55" class="external-link">#55</a>).</li>
 <li>
-<code>lca(adjust = "dt")</code> and <code>lca(adjust = "e0")</code> record years where no k_t can be found in a new <code>adjust.failed</code> component, with one summary warning, and use the unadjusted k_t there instead of stopping (<a href="https://github.com/sinafala" class="external-link">@sinafala</a>, <a href="https://github.com/robjhyndman/demography/issues/64" class="external-link">#64</a>).</li>
+<code>lca(adjust = "dt")</code> and <code>lca(adjust = "e0")</code> record years where no k_t can be found in a new <code>adjust.failed</code> component, with one summary warning, and use the closest k_t found there instead of stopping (<a href="https://github.com/sinafala" class="external-link">@sinafala</a>, <a href="https://github.com/robjhyndman/demography/issues/64" class="external-link">#64</a>).</li>
 <li>
 <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code> of <code><a href="../reference/fdm.html">fdm()</a></code> and <code><a href="../reference/coherentfdm.html">coherentfdm()</a></code> forecasts no longer compares log rates with rates in its error measures, and labels coherent results by component.</li>
 <li>

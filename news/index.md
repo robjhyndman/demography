@@ -5,10 +5,16 @@
 ### Breaking changes
 
 - `smooth.demogdata(weight = TRUE)` smooths mortality rates by Poisson
-  likelihood, keeping cells with no deaths, so smoothed rates of small
-  populations are no longer biased upwards
+  likelihood, keeping cells with no deaths or with rates above 1, so
+  smoothed rates of small populations are no longer biased upwards
   ([@sinafala](https://github.com/sinafala),
-  [\#62](https://github.com/robjhyndman/demography/issues/62)).
+  [\#62](https://github.com/robjhyndman/demography/issues/62)). With
+  `method = "cspline"`, the smoothing parameter is then chosen
+  automatically and `lambda` is ignored.
+- [`smooth.demogdata()`](../reference/smooth.demogdata.md) also smooths
+  fertility rates by Poisson likelihood by default, keeping ages with no
+  births and reproducing the observed number of births. `lambda` is then
+  ignored; use `weight = FALSE` for the previous method.
 - `smooth.demogdata(method = "msplinecobs")` is deprecated; use
   `method = "mspline"` instead.
 - [`lca()`](../reference/lca.md) and [`bms()`](../reference/lca.md) fits
@@ -68,7 +74,7 @@
   [\#55](https://github.com/robjhyndman/demography/issues/55)).
 - `lca(adjust = "dt")` and `lca(adjust = "e0")` record years where no
   k_t can be found in a new `adjust.failed` component, with one summary
-  warning, and use the unadjusted k_t there instead of stopping
+  warning, and use the closest k_t found there instead of stopping
   ([@sinafala](https://github.com/sinafala),
   [\#64](https://github.com/robjhyndman/demography/issues/64)).
 - [`summary()`](https://rdrr.io/r/base/summary.html) of

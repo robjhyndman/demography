@@ -164,7 +164,7 @@ Object of class “lca” with the following components:
   total deaths (`adjust = "dt"`) or life expectancy (`adjust = "e0"`),
   with the \\k_t\\ used and `reldiff`, the relative difference between
   the fitted and observed values. The \\k_t\\ used is the closest value
-  found, or the unadjusted \\k_t\\ if none was. It has no rows when
+  found, or the unadjusted \\k_t\\ if it is closer. It has no rows when
   every year was adjusted.
 
 ## Details

@@ -335,11 +335,11 @@ models(fc_fdm)
 #> 
 #> Coefficients:
 #>           ar1    drift
-#>       -0.1579  -0.1874
-#> s.e.   0.0910   0.0540
+#>       -0.1662  -0.1865
+#> s.e.   0.0906   0.0537
 #> 
-#> sigma^2 = 0.4918:  log likelihood = -130.95
-#> AIC=267.9   AICc=268.1   BIC=276.36
+#> sigma^2 = 0.4927:  log likelihood = -131.06
+#> AIC=268.13   AICc=268.33   BIC=276.59
 #> 
 #> -- Coefficient 2 --
 #> Series: xx[, i] 
@@ -347,23 +347,23 @@ models(fc_fdm)
 #> 
 #> Coefficients:
 #>           ar1
-#>       -0.4156
-#> s.e.   0.0826
+#>       -0.4174
+#> s.e.   0.0824
 #> 
-#> sigma^2 = 0.1396:  log likelihood = -53.48
-#> AIC=110.96   AICc=111.06   BIC=116.6
+#> sigma^2 = 0.1434:  log likelihood = -55.14
+#> AIC=114.27   AICc=114.37   BIC=119.91
 #> 
 #> -- Coefficient 3 --
 #> Series: xx[, i] 
-#> ARIMA(3,0,0) with zero mean 
+#> ARIMA(1,0,2) with zero mean 
 #> 
 #> Coefficients:
-#>          ar1     ar2     ar3
-#>       0.3990  0.2691  0.2486
-#> s.e.  0.0921  0.0976  0.0940
+#>          ar1      ma1     ma2
+#>       0.9550  -0.5990  0.1703
+#> s.e.  0.0302   0.1003  0.1079
 #> 
-#> sigma^2 = 0.1423:  log likelihood = -54.79
-#> AIC=117.57   AICc=117.91   BIC=128.89
+#> sigma^2 = 0.1383:  log likelihood = -53.04
+#> AIC=114.08   AICc=114.41   BIC=125.39
 ```
 
 ## Coherent functional data models
@@ -564,8 +564,8 @@ mean_age <- function(x) {
 rbind(female = mean_age(future$female), male = mean_age(future$male)) |>
   round(2)
 #>         2026  2027  2028  2029  2030  2031  2032  2033  2034  2035
-#> female 42.46 42.67 42.88 43.09 43.29 43.49 43.68 43.86 44.04 44.20
-#> male   41.09 41.29 41.50 41.70 41.90 42.08 42.25 42.42 42.58 42.74
+#> female 42.44 42.63 42.84 43.04 43.24 43.44 43.63 43.83 44.02 44.21
+#> male   41.08 41.28 41.48 41.68 41.88 42.07 42.26 42.44 42.63 42.81
 ```
 
 Prediction intervals for the population can be obtained from the

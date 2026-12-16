@@ -93,7 +93,7 @@ is assumed to be monotonically increasing.</p></dd>
 
 
 <dt id="arg-lambda">lambda<a class="anchor" aria-label="anchor" href="#arg-lambda"></a></dt>
-<dd><p>Penalty for constrained regression spline if <code>method=="cspline"</code>.</p></dd>
+<dd><p>Penalty for constrained regression spline if <code>method=="cspline"</code> and <code>weight=FALSE</code>.</p></dd>
 
 
 <dt id="arg-interpolate">interpolate<a class="anchor" aria-label="anchor" href="#arg-interpolate"></a></dt>
@@ -125,8 +125,9 @@ increasing for age greater than b. Smoothness controlled by <code>k</code>. Meth
 computations.</p></dd>
 
 <dt>method="cspline"</dt>
-<dd><p>Weighted regression B-splines with a concavity constraint. Smoothness controlled by <code>lambda</code>.
-Methodology based on He and Ng (1999). Code calls <code><a href="https://rdrr.io/pkg/cobs/man/cobs.html" class="external-link">cobs::cobs()</a></code> for the basic computations.</p></dd>
+<dd><p>Regression splines with a concavity constraint. If <code>weight=TRUE</code>, penalized regression splines are
+fitted by Poisson likelihood as described below. Otherwise, unweighted regression B-splines are used, with smoothness
+controlled by <code>lambda</code>, based on He and Ng (1999). Code then calls <code><a href="https://rdrr.io/pkg/cobs/man/cobs.html" class="external-link">cobs::cobs()</a></code> for the basic computations.</p></dd>
 
 <dt>method="spline"</dt>
 <dd><p>Unconstrained weighted penalized regression splines. Equivalent to "mspline" but with <code>b=Inf</code>.</p></dd>
@@ -136,9 +137,11 @@ Methodology based on He and Ng (1999). Code calls <code><a href="https://rdrr.io
 <code><a href="https://rdrr.io/r/stats/loess.html" class="external-link">loess()</a></code> for the basic computations.</p></dd>
 
 
-</dl><p>For mortality data with <code>weight=TRUE</code>, the log rates are smoothed by maximising the Poisson likelihood of the
-deaths (rate times population) given the population exposures, using penalized iteratively reweighted least squares
-around the chosen smoother. Cells with no deaths are therefore retained in the fit.</p>
+</dl><p>For mortality data with <code>weight=TRUE</code>, and for fertility data with <code>weight=TRUE</code> and <code>method="cspline"</code>, the log rates are smoothed by maximising the Poisson likelihood of the
+deaths or births given the population exposures. Cells with no deaths or births are therefore retained in the fit.
+For <code>"mspline"</code>, <code>"spline"</code> and <code>"cspline"</code>, penalized regression splines are used with the relevant constraint,
+and the smoothing parameter is chosen by REML, so <code>lambda</code> is ignored. For <code>"loess"</code>, iteratively reweighted least
+squares is used around the loess smoother.</p>
     </div>
     <div class="section level2">
     <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>

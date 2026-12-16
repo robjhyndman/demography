@@ -63,7 +63,8 @@ smooth.demogdata(
 
 - lambda:
 
-  Penalty for constrained regression spline if `method=="cspline"`.
+  Penalty for constrained regression spline if `method=="cspline"` and
+  `weight=FALSE`.
 
 - interpolate:
 
@@ -102,10 +103,13 @@ The value of `method` determines the type of smoothing used.
 
 - method="cspline":
 
-  Weighted regression B-splines with a concavity constraint. Smoothness
-  controlled by `lambda`. Methodology based on He and Ng (1999). Code
-  calls [`cobs::cobs()`](https://rdrr.io/pkg/cobs/man/cobs.html) for the
-  basic computations.
+  Regression splines with a concavity constraint. If `weight=TRUE`,
+  penalized regression splines are fitted by Poisson likelihood as
+  described below. Otherwise, unweighted regression B-splines are used,
+  with smoothness controlled by `lambda`, based on He and Ng (1999).
+  Code then calls
+  [`cobs::cobs()`](https://rdrr.io/pkg/cobs/man/cobs.html) for the basic
+  computations.
 
 - method="spline":
 
@@ -118,11 +122,15 @@ The value of `method` determines the type of smoothing used.
   Code calls [`loess()`](https://rdrr.io/r/stats/loess.html) for the
   basic computations.
 
-For mortality data with `weight=TRUE`, the log rates are smoothed by
-maximising the Poisson likelihood of the deaths (rate times population)
-given the population exposures, using penalized iteratively reweighted
-least squares around the chosen smoother. Cells with no deaths are
-therefore retained in the fit.
+For mortality data with `weight=TRUE`, and for fertility data with
+`weight=TRUE` and `method="cspline"`, the log rates are smoothed by
+maximising the Poisson likelihood of the deaths or births given the
+population exposures. Cells with no deaths or births are therefore
+retained in the fit. For `"mspline"`, `"spline"` and `"cspline"`,
+penalized regression splines are used with the relevant constraint, and
+the smoothing parameter is chosen by REML, so `lambda` is ignored. For
+`"loess"`, iteratively reweighted least squares is used around the loess
+smoother.
 
 ## Author
 
