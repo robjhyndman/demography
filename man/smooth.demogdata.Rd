@@ -71,8 +71,9 @@ Methodology based on He and Ng (1999). Code calls \code{\link[cobs:cobs]{cobs::c
 }
 
 For mortality data with \code{weight=TRUE}, the log rates are smoothed by maximising the Poisson likelihood of the
-deaths (rate times population) given the population exposures, using penalized iteratively reweighted least squares
-around the chosen smoother. Cells with no deaths are therefore retained in the fit.
+deaths (rate times population) given the population exposures. Cells with no deaths are therefore retained in the fit.
+For \code{"mspline"} and \code{"spline"}, the smoothing parameter is chosen by REML. The other methods use iteratively
+reweighted least squares around the chosen smoother.
 }
 \examples{
 france.sm <- smooth.demogdata(extract.years(fr.mort, 1980:1997))

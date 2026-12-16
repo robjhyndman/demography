@@ -2,7 +2,7 @@
 
 ## Breaking changes
 
-- `smooth.demogdata(weight = TRUE)` smooths mortality rates by Poisson likelihood, keeping cells with no deaths, so smoothed rates of small populations are no longer biased upwards (@sinafala, #62).
+- `smooth.demogdata(weight = TRUE)` smooths mortality rates by Poisson likelihood, keeping cells with no deaths or with rates above 1, so smoothed rates of small populations are no longer biased upwards (@sinafala, #62).
 - `smooth.demogdata(method = "msplinecobs")` is deprecated; use `method = "mspline"` instead.
 - `lca()` and `bms()` fits now store log rates, not rates, in their `y` component. The rates are still stored in the component named after the series (e.g. `total`).
 - `pop.sim()` labels each simulated year by the year of the population it gives, so the first is one year later than before. The female array is now labelled by year too (#30).
