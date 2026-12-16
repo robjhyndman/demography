@@ -38,72 +38,71 @@
 <div class="section level3">
 <h3 id="breaking-changes-development-version">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-development-version"></a></h3>
 <ul><li>
-<code>smooth.demogdata(weight = TRUE)</code> smooths mortality rates by Poisson likelihood, keeping cells with no deaths or with rates above 1, so smoothed rates of small populations are no longer biased upwards (<a href="https://github.com/sinafala" class="external-link">@sinafala</a>, <a href="https://github.com/robjhyndman/demography/issues/62" class="external-link">#62</a>). With <code>method = "cspline"</code>, the smoothing parameter is then chosen automatically and <code>lambda</code> is ignored.</li>
+<code><a href="../reference/lca.html">lca()</a></code> and <code><a href="../reference/lca.html">bms()</a></code> fits now store log rates, not rates, in their <code>y</code> component. The rates are still stored in the component named after the series (e.g., <code>total</code>).</li>
+<li>
+<code><a href="../reference/pop.sim.html">pop.sim()</a></code> labels each simulated year by the year of the population it gives, so the first is one year later than before. The female array is now labelled by year too (<a href="https://github.com/robjhyndman/demography/issues/30" class="external-link">#30</a>).</li>
+<li>
+<code>smooth.demogdata(weight = TRUE)</code> smooths mortality rates by Poisson likelihood, keeping cells with no deaths or with rates above 1. This removes the upward bias in smoothed rates of small populations (<a href="https://github.com/sinafala" class="external-link">@sinafala</a>, <a href="https://github.com/robjhyndman/demography/issues/62" class="external-link">#62</a>). With <code>method = "cspline"</code>, the smoothing parameter is then chosen automatically and <code>lambda</code> is ignored.</li>
 <li>
 <code><a href="../reference/smooth.demogdata.html">smooth.demogdata()</a></code> also smooths fertility rates by Poisson likelihood by default, keeping ages with no births and reproducing the observed number of births. <code>lambda</code> is then ignored; use <code>weight = FALSE</code> for the previous method.</li>
 <li>
 <code>smooth.demogdata(method = "msplinecobs")</code> is deprecated; use <code>method = "mspline"</code> instead.</li>
-<li>
-<code><a href="../reference/lca.html">lca()</a></code> and <code><a href="../reference/lca.html">bms()</a></code> fits now store log rates, not rates, in their <code>y</code> component. The rates are still stored in the component named after the series (e.g. <code>total</code>).</li>
-<li>
-<code><a href="../reference/pop.sim.html">pop.sim()</a></code> labels each simulated year by the year of the population it gives, so the first is one year later than before. The female array is now labelled by year too (<a href="https://github.com/robjhyndman/demography/issues/30" class="external-link">#30</a>).</li>
 </ul></div>
 <div class="section level3">
 <h3 id="new-features-development-version">New features<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h3>
-<ul><li>
-<code><a href="../reference/hfd.fx.html">hfd.fx()</a></code> reads fertility data from the Human Fertility Database, as <code><a href="../reference/hmd.html">hmd.mx()</a></code> does for mortality data (<a href="https://github.com/robjhyndman/demography/issues/1" class="external-link">#1</a>).</li>
-<li>New vignette introducing the package (<a href="https://github.com/antagomir" class="external-link">@antagomir</a>, <a href="https://github.com/robjhyndman/demography/issues/15" class="external-link">#15</a>).</li>
-<li>New datasets <code>nor.mort</code>, <code>nor.pop</code> and <code>nor.fert</code> with Norwegian mortality (1900-2024), population (1900-2025) and fertility (1967-2024) data.</li>
+<ul><li>New datasets <code>nor.mort</code>, <code>nor.pop</code> and <code>nor.fert</code> contain Norwegian mortality (1900-2024), population (1900-2025) and fertility (1967-2024) data.</li>
+<li>New vignette introduces the package (<a href="https://github.com/antagomir" class="external-link">@antagomir</a>, <a href="https://github.com/robjhyndman/demography/issues/15" class="external-link">#15</a>).</li>
+<li>New <code><a href="../reference/hfd.fx.html">hfd.fx()</a></code> reads fertility data from the Human Fertility Database, as <code><a href="../reference/hmd.html">hmd.mx()</a></code> does for mortality data from the Human Mortality Database (<a href="https://github.com/robjhyndman/demography/issues/1" class="external-link">#1</a>).</li>
 </ul></div>
 <div class="section level3">
 <h3 id="minor-improvements-and-fixes-development-version">Minor improvements and fixes<a class="anchor" aria-label="anchor" href="#minor-improvements-and-fixes-development-version"></a></h3>
-<ul><li>
-<code>fdm(transform = FALSE)</code> forecasts are no longer back-transformed, which made them far too large. <code><a href="../reference/coherentfdm.html">coherentfdm()</a></code> stops with an error for <code>transform = FALSE</code>.</li>
-<li>
-<code>forecast.fdm(pimethod = "nonparametric")</code> reverses the model’s Box-Cox transformation rather than always taking exponentials.</li>
-<li>
-<code>lifetable(type = "cohort")</code> of a forecast from <code><a href="../reference/forecast.fdm.html">forecast.fdm()</a></code> or <code><a href="../reference/forecast.lca.html">forecast.lca()</a></code> follows each cohort back into the fitted data, so cohorts born before the forecast period can be completed (<a href="https://github.com/spedygiorgio" class="external-link">@spedygiorgio</a>, <a href="https://github.com/robjhyndman/demography/issues/17" class="external-link">#17</a>).</li>
-<li>
-<code>lca(interpolate = TRUE)</code> and <code>compare.demogdata(interpolate = TRUE)</code> estimate ages with no positive rate in any year from neighbouring ages, with a warning. Without interpolation, <code><a href="../reference/lca.html">lca()</a></code> stops with an error naming any ages with zero or missing rates (<a href="https://github.com/robjhyndman/demography/issues/5" class="external-link">#5</a>).</li>
-<li>
-<code><a href="https://rdrr.io/r/stats/simulate.html" class="external-link">simulate()</a></code> for functional model forecasts uses its <code>seed</code> argument, and simulates nearly constant coefficients without noise instead of failing (<a href="https://github.com/sinafala" class="external-link">@sinafala</a>, <a href="https://github.com/robjhyndman/demography/issues/65" class="external-link">#65</a>).</li>
-<li>Now requires forecast 9.1.0 or later, so <code><a href="https://rdrr.io/r/stats/simulate.html" class="external-link">simulate()</a></code> of <code><a href="../reference/coherentfdm.html">coherentfdm()</a></code> forecasts no longer stops with “‘ar’ part of model is not stationary” (<a href="https://github.com/sinafala" class="external-link">@sinafala</a>, <a href="https://github.com/robjhyndman/demography/issues/63" class="external-link">#63</a>).</li>
-<li>Now requires ftsa 6.4 or later, fixing forecasts of <code>fdm(method = "M")</code> fits (<a href="https://github.com/zjyap88" class="external-link">@zjyap88</a>, <a href="https://github.com/robjhyndman/demography/issues/55" class="external-link">#55</a>).</li>
-<li>
-<code>lca(adjust = "dt")</code> and <code>lca(adjust = "e0")</code> record years where no k_t can be found in a new <code>adjust.failed</code> component, with one summary warning, and use the closest k_t found there instead of stopping (<a href="https://github.com/sinafala" class="external-link">@sinafala</a>, <a href="https://github.com/robjhyndman/demography/issues/64" class="external-link">#64</a>).</li>
-<li>
-<code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code> of <code><a href="../reference/fdm.html">fdm()</a></code> and <code><a href="../reference/coherentfdm.html">coherentfdm()</a></code> forecasts no longer compares log rates with rates in its error measures, and labels coherent results by component.</li>
+<ul><li>forecast 9.1.0 or later is now required, so that <code><a href="https://rdrr.io/r/stats/simulate.html" class="external-link">simulate()</a></code> works for all <code><a href="../reference/coherentfdm.html">coherentfdm()</a></code> forecasts instead of sometimes stopping with “‘ar’ part of model is not stationary” (<a href="https://github.com/sinafala" class="external-link">@sinafala</a>, <a href="https://github.com/robjhyndman/demography/issues/63" class="external-link">#63</a>).</li>
+<li>ftsa 6.4 or later is now required, so that <code>fdm(method = "M")</code> fits can be forecast (<a href="https://github.com/zjyap88" class="external-link">@zjyap88</a>, <a href="https://github.com/robjhyndman/demography/issues/55" class="external-link">#55</a>).</li>
 <li>
 <code><a href="../reference/compare.demogdata.html">compare.demogdata()</a></code> combines forecast rates above age 100 using the observed populations, as it does for the data, instead of warning and cutting them off at age 100.</li>
 <li>
-<code>lca(chooseperiod = TRUE)</code> and <code><a href="../reference/lca.html">bms()</a></code> return fitted values and residuals of the type set by <code>restype</code>, and the user’s call (<a href="https://github.com/HoxD" class="external-link">@HoxD</a>, <a href="https://github.com/robjhyndman/demography/issues/56" class="external-link">#56</a>).</li>
-<li>
 <code><a href="../reference/life.expectancy.html">e0()</a></code> explains that it needs data from age 0 and points to <code>flife.expectancy(age = )</code> for other ages (<a href="https://github.com/robjhyndman/demography/issues/9" class="external-link">#9</a>).</li>
 <li>
+<code>fdm(transform = FALSE)</code> forecasts stay on the scale of the data; they were previously back-transformed, making them far too large. <code><a href="../reference/coherentfdm.html">coherentfdm()</a></code> stops with an error for <code>transform = FALSE</code>.</li>
+<li>
+<code>forecast.fdm(pimethod = "nonparametric")</code> reverses the model’s Box-Cox transformation rather than always taking exponentials.</li>
+<li>
 <code><a href="../reference/hfd.fx.html">hfd.fx()</a></code>, <code><a href="../reference/hmd.html">hmd.mx()</a></code>, <code><a href="../reference/hmd.html">hmd.pop()</a></code> and <code><a href="../reference/hmd.html">hmd.e0()</a></code> download each dataset only once per session.</li>
+<li>
+<code>lca(adjust = "dt")</code> and <code>lca(adjust = "e0")</code> record years where no k_t can be found in a new <code>adjust.failed</code> component, with one summary warning, and use the closest k_t found there instead of stopping (<a href="https://github.com/sinafala" class="external-link">@sinafala</a>, <a href="https://github.com/robjhyndman/demography/issues/64" class="external-link">#64</a>).</li>
+<li>
+<code>lca(chooseperiod = TRUE)</code> and <code><a href="../reference/lca.html">bms()</a></code> return fitted values and residuals of the type set by <code>restype</code>, and the user’s call (<a href="https://github.com/HoxD" class="external-link">@HoxD</a>, <a href="https://github.com/robjhyndman/demography/issues/56" class="external-link">#56</a>).</li>
+<li>
+<code>lca(interpolate = TRUE)</code> and <code>compare.demogdata(interpolate = TRUE)</code> estimate ages with no positive rate in any year from neighbouring ages, with a warning. Without interpolation, <code><a href="../reference/lca.html">lca()</a></code> stops with an error naming any ages with zero or missing rates (<a href="https://github.com/robjhyndman/demography/issues/5" class="external-link">#5</a>).</li>
+<li>
+<code>lifetable(type = "cohort")</code> of a forecast from <code><a href="../reference/forecast.fdm.html">forecast.fdm()</a></code> or <code><a href="../reference/forecast.lca.html">forecast.lca()</a></code> follows each cohort back into the fitted data, so cohorts born before the forecast period can be completed (<a href="https://github.com/spedygiorgio" class="external-link">@spedygiorgio</a>, <a href="https://github.com/robjhyndman/demography/issues/17" class="external-link">#17</a>).</li>
+<li>
+<code><a href="https://rdrr.io/r/stats/simulate.html" class="external-link">simulate()</a></code> for functional model forecasts uses its <code>seed</code> argument, and simulates nearly constant coefficients without noise instead of failing (<a href="https://github.com/sinafala" class="external-link">@sinafala</a>, <a href="https://github.com/robjhyndman/demography/issues/65" class="external-link">#65</a>).</li>
+<li>
+<code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code> of <code><a href="../reference/fdm.html">fdm()</a></code> and <code><a href="../reference/coherentfdm.html">coherentfdm()</a></code> forecasts computes error measures on matching scales, rather than comparing log rates with rates, and labels coherent results by component.</li>
 <li>Bug fixes.</li>
 <li>Documentation improvements.</li>
 </ul></div>
 </div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="2.0.1" id="demography-201">demography 2.0.1<a class="anchor" aria-label="anchor" href="#demography-201"></a></h2><p class="text-muted">CRAN release: 2025-10-06</p>
-<ul><li>Updated HMDHFDplus dependency to v2.08+</li>
+<ul><li>Updated HMDHFDplus dependency to v2.08+.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="2.0" id="demography-20">demography 2.0<a class="anchor" aria-label="anchor" href="#demography-20"></a></h2><p class="text-muted">CRAN release: 2023-02-08</p>
 <ul><li>Updated hmd functions due to changes at mortality.org. Now using HMDHFDplus for downloads.</li>
-<li>Added functions to convert lifetable and demogdata objects to data frames.</li>
-<li>Added pkgdown site</li>
+<li>Added functions to convert <code>lifetable</code> and <code>demogdata</code> objects to data frames.</li>
+<li>Added pkgdown site.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.22" id="demography-122">demography 1.22<a class="anchor" aria-label="anchor" href="#demography-122"></a></h2><p class="text-muted">CRAN release: 2019-04-22</p>
-<ul><li>Made compatible with latest rainbow and ftsa packages</li>
+<ul><li>Made compatible with latest rainbow and ftsa packages.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.21" id="demography-121">demography 1.21<a class="anchor" aria-label="anchor" href="#demography-121"></a></h2><p class="text-muted">CRAN release: 2019-01-18</p>
-<ul><li>Using https for HMD</li>
-<li>roxygenized all documentation</li>
-<li>made compatible with latest forecast package</li>
+<ul><li>Using https for HMD.</li>
+<li>Roxygenized all documentation.</li>
+<li>Made compatible with latest forecast package.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.20" id="demography-120">demography 1.20<a class="anchor" aria-label="anchor" href="#demography-120"></a></h2><p class="text-muted">CRAN release: 2017-04-25</p>
@@ -111,149 +110,153 @@
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.19" id="demography-119">demography 1.19<a class="anchor" aria-label="anchor" href="#demography-119"></a></h2><p class="text-muted">CRAN release: 2017-02-16</p>
-<ul><li>Lots of clean up to conform to CRAN policy</li>
-<li>Fixed conflicts with some packages</li>
-<li>total life expectancy for coherentfdm added</li>
-<li>Added PI for coherent total life expectancy</li>
+<ul><li>Lots of clean up to conform to CRAN policy.</li>
+<li>Fixed conflicts with some packages.</li>
+<li>Added total life expectancy for <code><a href="../reference/coherentfdm.html">coherentfdm()</a></code>.</li>
+<li>Added PI for coherent total life expectancy.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.18" id="demography-118">demography 1.18<a class="anchor" aria-label="anchor" href="#demography-118"></a></h2><p class="text-muted">CRAN release: 2014-09-15</p>
-<ul><li>Updated lca() with “fertility” data</li>
-<li>Modified handling of warnings in forecast.fdm()</li>
-<li>Fixed problem in simulate() when there are too many missing values in residuals. Now all missing residuals are set to 0</li>
-<li>Better handling of weights in forecast.fdm()</li>
-<li>Allowed lca() to handle data that is observed less frequently than annually.</li>
+<ul><li>Updated <code><a href="../reference/lca.html">lca()</a></code> with “fertility” data.</li>
+<li>Modified handling of warnings in <code><a href="../reference/forecast.fdm.html">forecast.fdm()</a></code>.</li>
+<li>Fixed problem in <code><a href="https://rdrr.io/r/stats/simulate.html" class="external-link">simulate()</a></code> when there are too many missing values in residuals. Now all missing residuals are set to 0.</li>
+<li>Better handling of weights in <code><a href="../reference/forecast.fdm.html">forecast.fdm()</a></code>.</li>
+<li>Allowed <code><a href="../reference/lca.html">lca()</a></code> to handle data that is observed less frequently than annually.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.17" id="demography-117">demography 1.17<a class="anchor" aria-label="anchor" href="#demography-117"></a></h2><p class="text-muted">CRAN release: 2014-02-01</p>
-<ul><li>fix for smooth.demogdata caused by changes in mgcv package</li>
+<ul><li>Fix for <code><a href="../reference/smooth.demogdata.html">smooth.demogdata()</a></code> caused by changes in mgcv package.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.16" id="demography-116">demography 1.16<a class="anchor" aria-label="anchor" href="#demography-116"></a></h2><p class="text-muted">CRAN release: 2013-12-17</p>
-<ul><li>Fixed bug in pop.sim when no migration data was used</li>
-<li>Added hmd.pop() to read population data from www.mortality.org.</li>
-<li>Fixed a bug in forecast.fdm() when the time series frequency is greater than 1.</li>
-<li>Added scale argument to read.demogdata()</li>
-<li>Fixed problems in forecasting cohort life expectancy</li>
-<li>Improved documentation for read.demogdata()</li>
-<li>Corrected a bug in smooth.demogdata in the default definition of age.grid</li>
+<ul><li>Fixed bug in <code><a href="../reference/pop.sim.html">pop.sim()</a></code> when no migration data was used.</li>
+<li>Added <code><a href="../reference/hmd.html">hmd.pop()</a></code> to read population data from www.mortality.org.</li>
+<li>Fixed a bug in <code><a href="../reference/forecast.fdm.html">forecast.fdm()</a></code> when the time series frequency is greater than 1.</li>
+<li>Added <code>scale</code> argument to <code><a href="../reference/read.demogdata.html">read.demogdata()</a></code>.</li>
+<li>Fixed problems in forecasting cohort life expectancy.</li>
+<li>Improved documentation for <code><a href="../reference/read.demogdata.html">read.demogdata()</a></code>.</li>
+<li>Corrected a bug in <code><a href="../reference/smooth.demogdata.html">smooth.demogdata()</a></code> in the default definition of <code>age.grid</code>.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.15" id="demography-115">demography 1.15<a class="anchor" aria-label="anchor" href="#demography-115"></a></h2><p class="text-muted">CRAN release: 2013-08-21</p>
-<ul><li>smooth.demogdata will no longer return NAs for fertility data. Instead, the fertility rate for the nearest age with positive rate is used.</li>
+<ul><li>
+<code><a href="../reference/smooth.demogdata.html">smooth.demogdata()</a></code> will no longer return NAs for fertility data. Instead, the fertility rate for the nearest age with positive rate is used.</li>
 <li>Fixed occasional bug in computing life expectancy prediction intervals from coherent fdm model.</li>
 <li>Changed the way missing values are handled at the ends of the age range when smoothing.</li>
-<li>Allowed missing values when using fdm().</li>
+<li>Allowed missing values when using <code><a href="../reference/fdm.html">fdm()</a></code>.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.14" id="demography-114">demography 1.14<a class="anchor" aria-label="anchor" href="#demography-114"></a></h2><p class="text-muted">CRAN release: 2012-10-26</p>
-<ul><li>minor changes to lifetable calculation.</li>
-<li>replaced cm.spline and cm.splinefun with wrappers to spline and splinefun, now that these include hyman filtering.</li>
+<ul><li>Minor changes to lifetable calculation.</li>
+<li>Replaced <code><a href="../reference/cm.spline.html">cm.spline()</a></code> and <code><a href="../reference/cm.spline.html">cm.splinefun()</a></code> with wrappers to <code><a href="https://rdrr.io/r/stats/splinefun.html" class="external-link">spline()</a></code> and <code><a href="https://rdrr.io/r/stats/splinefun.html" class="external-link">splinefun()</a></code>, now that these include hyman filtering.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.13" id="demography-113">demography 1.13<a class="anchor" aria-label="anchor" href="#demography-113"></a></h2><p class="text-muted">CRAN release: 2012-08-06</p>
-<ul><li>Generalized lca with e0 adjustment to allow starting ages other than 0.</li>
-<li>Modified forecast.fdmpr() to allow better control of fractional differencing parameter.</li>
-<li>Modified tfr to be more robust to series names other than “female”.</li>
-<li>Fixed bug in production prediction intervals in flife.expectancy from an lca object.</li>
+<ul><li>Generalized <code><a href="../reference/lca.html">lca()</a></code> with e0 adjustment to allow starting ages other than 0.</li>
+<li>Modified <code><a href="../reference/forecast.fdmpr.html">forecast.fdmpr()</a></code> to allow better control of fractional differencing parameter.</li>
+<li>Modified <code><a href="../reference/tfr.html">tfr()</a></code> to be more robust to series names other than “female”.</li>
+<li>Fixed bug in production of prediction intervals in <code><a href="../reference/life.expectancy.html">flife.expectancy()</a></code> from an <code>lca</code> object.</li>
 <li>Added Simon Wood and R Core Team as contributing authors.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.12" id="demography-112">demography 1.12<a class="anchor" aria-label="anchor" href="#demography-112"></a></h2><p class="text-muted">CRAN release: 2012-04-24</p>
 <ul><li>Removed partial arg matching throughout.</li>
-<li>Added updating methods for fmforecast and fmforecast2 classes.</li>
+<li>Added updating methods for <code>fmforecast</code> and <code>fmforecast2</code> classes.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.11" id="demography-111">demography 1.11<a class="anchor" aria-label="anchor" href="#demography-111"></a></h2><p class="text-muted">CRAN release: 2012-01-31</p>
-<ul><li>added warnings option to forecast.fdm().</li>
-<li>fixed rare error in forecast.fdm()</li>
-<li>fixed incorrect label returned by sex.ratio()</li>
+<ul><li>Added <code>warnings</code> option to <code><a href="../reference/forecast.fdm.html">forecast.fdm()</a></code>.</li>
+<li>Fixed rare error in <code><a href="../reference/forecast.fdm.html">forecast.fdm()</a></code>.</li>
+<li>Fixed incorrect label returned by <code><a href="../reference/sex.ratio.html">sex.ratio()</a></code>.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.10" id="demography-110">demography 1.10<a class="anchor" aria-label="anchor" href="#demography-110"></a></h2><p class="text-muted">CRAN release: 2011-10-18</p>
-<ul><li>show.labels argument dropped from plot.demogdata() as the facility has been dropped by plot.fds() in the rainbow package.</li>
-<li>Fixed a bug in lifetable() when dealing with age groups of more than 1 year.</li>
-<li>Fixed bug in plot.demogdata() when logarithms of zero rates are calculated.</li>
+<ul><li>
+<code>show.labels</code> argument dropped from <code><a href="../reference/plot.demogdata.html">plot.demogdata()</a></code> as the facility has been dropped by <code>plot.fds()</code> in the rainbow package.</li>
+<li>Fixed a bug in <code><a href="../reference/lifetable.html">lifetable()</a></code> when dealing with age groups of more than 1 year.</li>
+<li>Fixed bug in <code><a href="../reference/plot.demogdata.html">plot.demogdata()</a></code> when logarithms of zero rates are calculated.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.09-1" id="demography-109-1">demography 1.09-1<a class="anchor" aria-label="anchor" href="#demography-109-1"></a></h2><p class="text-muted">CRAN release: 2011-02-17</p>
-<ul><li>Extended flife.expectancy() for use when there is insufficient historical data to compute cohort life expectancy.</li>
-<li>Fixed a bug in flife.expectancy() when type=“cohort”.</li>
+<ul><li>Extended <code><a href="../reference/life.expectancy.html">flife.expectancy()</a></code> for use when there is insufficient historical data to compute cohort life expectancy.</li>
+<li>Fixed a bug in <code><a href="../reference/life.expectancy.html">flife.expectancy()</a></code> when <code>type = "cohort"</code>.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.08" id="demography-108">demography 1.08<a class="anchor" aria-label="anchor" href="#demography-108"></a></h2><p class="text-muted">CRAN release: 2011-02-15</p>
-<ul><li>Fixed bug in plot.fmforecast() when plotting coefficients from lca object.</li>
-<li>Fixed several bugs in flife.expectancy() for forecasting cohort life expectancy.</li>
-<li>Fixed bug in lifetable() when type=“cohort” and ages of length 1 to give one additional year.</li>
+<ul><li>Fixed bug in <code><a href="../reference/plot.fmforecast.html">plot.fmforecast()</a></code> when plotting coefficients from <code>lca</code> object.</li>
+<li>Fixed several bugs in <code><a href="../reference/life.expectancy.html">flife.expectancy()</a></code> for forecasting cohort life expectancy.</li>
+<li>Fixed bug in <code><a href="../reference/lifetable.html">lifetable()</a></code> when <code>type = "cohort"</code> and ages of length 1 to give one additional year.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.07" id="demography-107">demography 1.07<a class="anchor" aria-label="anchor" href="#demography-107"></a></h2><p class="text-muted">CRAN release: 2010-11-04</p>
-<ul><li>Modified signs of basis functions and coefficients in fdm() to make interpretation easier. This does not affect final forecasts as the signs cancel.</li>
-<li>Fixed bug in forecast.fdm after fitting with weight=TRUE.</li>
-<li>In forecast.fdmpr(): restricted ARFIMA forecasts for coherent models to use data only from the last K years where K can be specified.</li>
+<ul><li>Modified signs of basis functions and coefficients in <code><a href="../reference/fdm.html">fdm()</a></code> to make interpretation easier. This does not affect final forecasts as the signs cancel.</li>
+<li>Fixed bug in <code><a href="../reference/forecast.fdm.html">forecast.fdm()</a></code> after fitting with <code>weight = TRUE</code>.</li>
+<li>In <code><a href="../reference/forecast.fdmpr.html">forecast.fdmpr()</a></code>, restricted ARFIMA forecasts for coherent models to use data only from the last <code>K</code> years where <code>K</code> can be specified.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.06" id="demography-106">demography 1.06<a class="anchor" aria-label="anchor" href="#demography-106"></a></h2><p class="text-muted">CRAN release: 2010-10-14</p>
-<ul><li>Fixed errors in help file for hmd.e0()</li>
-<li>Fixed bug in forecast.fdm after fitting with weight=TRUE.</li>
+<ul><li>Fixed errors in help file for <code><a href="../reference/hmd.html">hmd.e0()</a></code>.</li>
+<li>Fixed bug in <code><a href="../reference/forecast.fdm.html">forecast.fdm()</a></code> after fitting with <code>weight = TRUE</code>.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.05" id="demography-105">demography 1.05<a class="anchor" aria-label="anchor" href="#demography-105"></a></h2><p class="text-muted">CRAN release: 2010-09-30</p>
-<ul><li>Modified lifetable for type=“cohort” to prevent partial lifetables being produced unless explicitly requested.</li>
-<li>Added hmd.e0() function.</li>
+<ul><li>Modified <code><a href="../reference/lifetable.html">lifetable()</a></code> for <code>type = "cohort"</code> to prevent partial lifetables being produced unless explicitly requested.</li>
+<li>Added <code><a href="../reference/hmd.html">hmd.e0()</a></code> function.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.04" id="demography-104">demography 1.04<a class="anchor" aria-label="anchor" href="#demography-104"></a></h2><p class="text-muted">CRAN release: 2010-09-22</p>
-<ul><li>Fixed bugs in the use of weights in fdm() and smooth.demogdata()</li>
+<ul><li>Fixed bugs in the use of weights in <code><a href="../reference/fdm.html">fdm()</a></code> and <code><a href="../reference/smooth.demogdata.html">smooth.demogdata()</a></code>.</li>
 <li>Lifetable functions rewritten to remove bugs and add additional functionality for cohort lifetables.</li>
-<li>Improved speed of PI calculations in e0</li>
-<li>Added flife.expectancy().</li>
+<li>Improved speed of PI calculations in <code><a href="../reference/life.expectancy.html">e0()</a></code>.</li>
+<li>Added <code><a href="../reference/life.expectancy.html">flife.expectancy()</a></code>.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.03" id="demography-103">demography 1.03<a class="anchor" aria-label="anchor" href="#demography-103"></a></h2><p class="text-muted">CRAN release: 2010-08-24</p>
-<ul><li>improved documentation for hmd.mx()</li>
+<ul><li>Improved documentation for <code><a href="../reference/hmd.html">hmd.mx()</a></code>.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.02" id="demography-102">demography 1.02<a class="anchor" aria-label="anchor" href="#demography-102"></a></h2><p class="text-muted">CRAN release: 2010-08-14</p>
-<ul><li>changed some examples in the help file for bms() to enable the CRAN checks to run faster.</li>
+<ul><li>Changed some examples in the help file for <code><a href="../reference/lca.html">bms()</a></code> to enable the CRAN checks to run faster.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.0" id="demography-10">demography 1.0<a class="anchor" aria-label="anchor" href="#demography-10"></a></h2><p class="text-muted">CRAN release: 2010-08-12</p>
-<ul><li>First version on CRAN</li>
-<li>Added summary() functions for fmforecast, fmforecast2, fdmpr and demogdata objects.</li>
-<li>Added e0 prediction intervals for lca objects</li>
-<li>Added model() functions</li>
-<li>Fixed coherentfdm() to allow use with migration data</li>
-<li>Fixed forecast.fmforecast2 to allow use with migration data</li>
-<li>Fixed simulate.fmforecast2 to allow use with migration data</li>
-<li>Updated pop.sim() to take coherent inputs for mortality and migration</li>
-<li>Added simulation of lca objects</li>
-<li>Fixed lots of bugs</li>
-<li>Changed name of hmd() to hmd.mx() to anticipate other hmd.xx functions in the future.</li>
+<ul><li>First version on CRAN.</li>
+<li>Added <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code> functions for <code>fmforecast</code>, <code>fmforecast2</code>, <code>fdmpr</code> and <code>demogdata</code> objects.</li>
+<li>Added e0 prediction intervals for <code>lca</code> objects.</li>
+<li>Added <code>model()</code> functions.</li>
+<li>Fixed <code><a href="../reference/coherentfdm.html">coherentfdm()</a></code> to allow use with migration data.</li>
+<li>Fixed <code>forecast.fmforecast2()</code> to allow use with migration data.</li>
+<li>Fixed <code><a href="../reference/simulate.fmforecast.html">simulate.fmforecast2()</a></code> to allow use with migration data.</li>
+<li>Updated <code><a href="../reference/pop.sim.html">pop.sim()</a></code> to take coherent inputs for mortality and migration.</li>
+<li>Added simulation of <code>lca</code> objects.</li>
+<li>Fixed lots of bugs.</li>
+<li>Changed name of <code><a href="../reference/hmd.html">hmd()</a></code> to <code><a href="../reference/hmd.html">hmd.mx()</a></code> to anticipate other <code>hmd.xx()</code> functions in the future.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.999" id="demography-v0999-30-july-2010">demography v0.999 (30 July 2010)<a class="anchor" aria-label="anchor" href="#demography-v0999-30-july-2010"></a></h2>
-<ul><li>e0 rewritten to allow calculation from coherentfdm results, and to correct the computation of prediction intervals. These are now done using simulations which are much slower than what was done previously, but they are correct (unlike in previous versions). Set the argument PI=TRUE to compute prediction intervals.</li>
-<li>tfr rewritten to correct the computation of prediction intervals. These are now done using simulations which are much slower than what was done previously, but they are correct (unlike in previous versions). Set the argument PI=TRUE to compute prediction intervals.</li>
+<ul><li>
+<code><a href="../reference/life.expectancy.html">e0()</a></code> rewritten to allow calculation from <code><a href="../reference/coherentfdm.html">coherentfdm()</a></code> results, and to correct the computation of prediction intervals. These are now done using simulations which are much slower than what was done previously, but they are correct (unlike in previous versions). Set the argument <code>PI = TRUE</code> to compute prediction intervals.</li>
+<li>
+<code><a href="../reference/tfr.html">tfr()</a></code> rewritten to correct the computation of prediction intervals. These are now done using simulations which are much slower than what was done previously, but they are correct (unlike in previous versions). Set the argument <code>PI = TRUE</code> to compute prediction intervals.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.998" id="demography-v0998-21-may-2010">demography v0.998 (21 May 2010)<a class="anchor" aria-label="anchor" href="#demography-v0998-21-may-2010"></a></h2>
-<ul><li>Bug fixes in coherentfdm and to make hmd visible.</li>
+<ul><li>Bug fixes in <code><a href="../reference/coherentfdm.html">coherentfdm()</a></code> and to make <code><a href="../reference/hmd.html">hmd()</a></code> visible.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.997" id="demography-v0997-12-may-2010">demography v0.997 (12 May 2010)<a class="anchor" aria-label="anchor" href="#demography-v0997-12-may-2010"></a></h2>
 <ul><li>The package now depends on the ftsa and rainbow packages. All duplicate functions have been omitted.</li>
-<li>A new function hmd allows data to be downloaded directly from the Human Mortality Database.</li>
-<li>A new function coherentfdm and an associated forecast method allows coherent forecasting for groups of functional data.</li>
+<li>A new function <code><a href="../reference/hmd.html">hmd()</a></code> allows data to be downloaded directly from the Human Mortality Database.</li>
+<li>A new function <code><a href="../reference/coherentfdm.html">coherentfdm()</a></code> and an associated forecast method allows coherent forecasting for groups of functional data.</li>
 <li>Some minor bug fixes.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.996" id="demography-v0996-29-march-2010">demography v0.996 (29 March 2010)<a class="anchor" aria-label="anchor" href="#demography-v0996-29-march-2010"></a></h2>
-<ul><li>Fixed bug in lca and added warning to lifetable when there are</li>
+<ul><li>Fixed bug in <code><a href="../reference/lca.html">lca()</a></code> and added warning to <code><a href="../reference/lifetable.html">lifetable()</a></code>.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.995" id="demography-v0995-4-march-2009">demography v0.995 (4 March 2009)<a class="anchor" aria-label="anchor" href="#demography-v0995-4-march-2009"></a></h2>
-<ul><li>Fixed bug in pop.sim.</li>
+<ul><li>Fixed bug in <code><a href="../reference/pop.sim.html">pop.sim()</a></code>.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.994" id="demography-v0994-26-february-2009">demography v0.994 (26 February 2009)<a class="anchor" aria-label="anchor" href="#demography-v0994-26-february-2009"></a></h2>
@@ -261,32 +264,32 @@
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.993" id="demography-v0993-4-august-2008">demography v0.993 (4 August 2008)<a class="anchor" aria-label="anchor" href="#demography-v0993-4-august-2008"></a></h2>
-<ul><li>Corrected combine.demogdata to produce a ?pop? object when possible, and modified associated help file accordingly.</li>
-<li>Updated the lifetable function to allow five-??year age groups.</li>
+<ul><li>Corrected <code><a href="../reference/combine.demogdata.html">combine.demogdata()</a></code> to produce a “pop” object when possible, and modified associated help file accordingly.</li>
+<li>Updated the <code><a href="../reference/lifetable.html">lifetable()</a></code> function to allow five-year age groups.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.992" id="demography-v0992-3-july-2008">demography v0.992 (3 July 2008)<a class="anchor" aria-label="anchor" href="#demography-v0992-3-july-2008"></a></h2>
-<ul><li>Allowed greater flexibility in fitting stationary coefficients to only some components, and using ar for stationary models.</li>
-<li>Changed the default number of terms in an fdm or ftsm model to 6 rather than 3.</li>
-<li>Bug in smooth.demogdata fixed and made compatible with latest version of mgcv package.</li>
-<li>Added color control in plot.ftsm and plot.fdm</li>
+<ul><li>Allowed greater flexibility in fitting stationary coefficients to only some components, and using <code><a href="https://rdrr.io/r/stats/ar.html" class="external-link">ar()</a></code> for stationary models.</li>
+<li>Changed the default number of terms in an <code><a href="../reference/fdm.html">fdm()</a></code> or <code>ftsm()</code> model to 6 rather than 3.</li>
+<li>Bug in <code><a href="../reference/smooth.demogdata.html">smooth.demogdata()</a></code> fixed and made compatible with latest version of mgcv package.</li>
+<li>Added color control in <code>plot.ftsm()</code> and <code>plot.fdm()</code>.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.991" id="demography-v0991-12-may-2008">demography v0.991 (12 May 2008)<a class="anchor" aria-label="anchor" href="#demography-v0991-12-may-2008"></a></h2>
-<ul><li>Prediction intervals for fdm objects now allowed using structural time series and random walks with drift.</li>
-<li>Changed default forecasting method to ?arima? in forecast.fdm and forecast.ftsm</li>
-<li>Corrected time component of coefficients from forecast.fdm</li>
+<ul><li>Prediction intervals for <code>fdm</code> objects now allowed using structural time series and random walks with drift.</li>
+<li>Changed default forecasting method to “arima” in <code><a href="../reference/forecast.fdm.html">forecast.fdm()</a></code> and <code>forecast.ftsm()</code>.</li>
+<li>Corrected time component of coefficients from <code><a href="../reference/forecast.fdm.html">forecast.fdm()</a></code>.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.99" id="demography-v099">demography v0.99<a class="anchor" aria-label="anchor" href="#demography-v099"></a></h2>
-<ul><li>Bug fixes in smooth.demogdata</li>
-<li>Bug fix in forecast.fdm to allow method=?ets.na? to work again.</li>
+<ul><li>Bug fixes in <code><a href="../reference/smooth.demogdata.html">smooth.demogdata()</a></code>.</li>
+<li>Bug fix in <code><a href="../reference/forecast.fdm.html">forecast.fdm()</a></code> to allow <code>method = "ets.na"</code> to work again.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.98" id="demography-v098">demography v0.98<a class="anchor" aria-label="anchor" href="#demography-v098"></a></h2>
 <ul><li>Updated documentation to conform to new CRAN rules.</li>
 <li>Added population forecasting functions as described in Hyndman and Booth (2007).</li>
-<li>Modified the internals of smooth.demogdata to take account of changes in the R base and stats packages.</li>
+<li>Modified the internals of <code><a href="../reference/smooth.demogdata.html">smooth.demogdata()</a></code> to take account of changes in the R base and stats packages.</li>
 <li>A few bug fixes.</li>
 </ul></div>
     <div class="section level2">
@@ -297,22 +300,28 @@
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.96" id="demography-v096">demography v0.96<a class="anchor" aria-label="anchor" href="#demography-v096"></a></h2>
-<ul><li>smooth.demogdata slightly modified to give better results.</li>
+<ul><li>
+<code><a href="../reference/smooth.demogdata.html">smooth.demogdata()</a></code> slightly modified to give better results.</li>
 <li>Bug fixes in various functions.</li>
-<li>Smooth.demogdata handles age-??grouping better.</li>
-<li>Smooth.demogdata no longer crashes if all age groups have zero population in a year.</li>
+<li>
+<code><a href="../reference/smooth.demogdata.html">smooth.demogdata()</a></code> handles age-grouping better.</li>
+<li>
+<code><a href="../reference/smooth.demogdata.html">smooth.demogdata()</a></code> no longer crashes if all age groups have zero population in a year.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.95" id="demography-v095">demography v0.95<a class="anchor" aria-label="anchor" href="#demography-v095"></a></h2>
-<ul><li>Most data have now been taken out of the package (as it is now publicly available). The only data sets in the demography package are fr.mort (French mortality) and aus.fert (Australian fertility).</li>
-<li>The package now handles fertility, mortality and migration data. The basic data class is ?demogdata? and demogdata$type indicates the type of demographic data.</li>
-<li>Many functions have been revised to handle the new data structures. However, I?ve tried to keep the calling syntax the same. If existing code no longer works, check the help files first.</li>
-<li>fmm has been renamed as fdm as it now fits functional demographic models (and not only functional mortality models).</li>
-<li>read.mortality has been renamed as read.demogdata. Similarly, other functions of the form xxx.mortality are now called xxx.demogdata.</li>
-<li>smooth.demogdata now handles various types of smoothing and smoothing constraints. See the help file for details. It tries to do something appropriate depending on the type of data passed. At the moment, it only handles mortality and fertility data.</li>
-<li>I?ve added tfr to compute total fertility rates, and isfe to compute the Integrated Squared Forecast Error for different model orders.</li>
+<ul><li>Most data have now been taken out of the package (as it is now publicly available). The only data sets in the demography package are <code>fr.mort</code> (French mortality) and <code>aus.fert</code> (Australian fertility).</li>
+<li>The package now handles fertility, mortality and migration data. The basic data class is “demogdata” and <code>demogdata$type</code> indicates the type of demographic data.</li>
+<li>Many functions have been revised to handle the new data structures. However, I’ve tried to keep the calling syntax the same. If existing code no longer works, check the help files first.</li>
+<li>
+<code>fmm()</code> has been renamed as <code><a href="../reference/fdm.html">fdm()</a></code> as it now fits functional demographic models (and not only functional mortality models).</li>
+<li>
+<code>read.mortality()</code> has been renamed as <code><a href="../reference/read.demogdata.html">read.demogdata()</a></code>. Similarly, other functions of the form <code>xxx.mortality()</code> are now called <code>xxx.demogdata()</code>.</li>
+<li>
+<code><a href="../reference/smooth.demogdata.html">smooth.demogdata()</a></code> now handles various types of smoothing and smoothing constraints. See the help file for details. It tries to do something appropriate depending on the type of data passed. At the moment, it only handles mortality and fertility data.</li>
+<li>I’ve added <code><a href="../reference/tfr.html">tfr()</a></code> to compute total fertility rates, and <code><a href="../reference/isfe.html">isfe()</a></code> to compute the Integrated Squared Forecast Error for different model orders.</li>
 <li>The documentation has been revised in many places, and several references added.</li>
-<li>All these changes have almost certainly introduced new errors</li>
+<li>All these changes have almost certainly introduced new errors.</li>
 </ul></div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
