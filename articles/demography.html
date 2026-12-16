@@ -206,7 +206,8 @@ reach age 100, so later cohorts cannot yet be completed.</p>
 <h2 id="smoothing">Smoothing<a class="anchor" aria-label="anchor" href="#smoothing"></a>
 </h2>
 <p>The <code><a href="../reference/smooth.demogdata.html">smooth.demogdata()</a></code> function smooths the rates across
-age for each year, using the methods described in <span class="citation">Hyndman and Ullah (2007)</span>. Mortality rates are
+age for each year, using penalized regression splines as in <span class="citation">Hyndman and Ullah (2007)</span>, but fitted by Poisson
+likelihood to the numbers of deaths or births. Mortality rates are
 smoothed with monotonic constraints at the older ages by default.</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">nor.sm</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/smooth.demogdata.html">smooth.demogdata</a></span><span class="op">(</span><span class="va">nor</span><span class="op">)</span></span>

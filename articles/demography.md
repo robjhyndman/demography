@@ -189,9 +189,10 @@ which the cohort was aged
 ## Smoothing
 
 The [`smooth.demogdata()`](../reference/smooth.demogdata.md) function
-smooths the rates across age for each year, using the methods described
-in Hyndman and Ullah (2007). Mortality rates are smoothed with monotonic
-constraints at the older ages by default.
+smooths the rates across age for each year, using penalized regression
+splines as in Hyndman and Ullah (2007), but fitted by Poisson likelihood
+to the numbers of deaths or births. Mortality rates are smoothed with
+monotonic constraints at the older ages by default.
 
 ``` r
 
