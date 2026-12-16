@@ -112,19 +112,20 @@ test_that("lca() records no failures when every year is adjusted", {
 test_that("lca() keeps the unadjusted kt when no root search succeeds", {
   d <- no_root_mortality()
   unadjusted <- lca(d, adjust = "none")
-  local_mocked_bindings(findroot = function(...) structure(NA_real_, converged = FALSE))
+  local_mocked_bindings(findroot = function(...) NA_real_)
   expect_warning(fit <- lca(d, adjust = "dt"), "in 60 years")
   expect_equal(fit$kt, unadjusted$kt)
   expect_equal(fit$adjust.failed$year, d$year)
 })
 
 test_that("findroot() returns NA instead of stopping when every method fails", {
-  root <- findroot(function(p) stop("undefined"), guess = 0, margin = 1)
-  expect_true(is.na(root))
-  expect_false(attr(root, "converged"))
-  root <- findroot(function(p) p - 2, guess = 0, margin = 1)
-  expect_equal(as.numeric(root), 2, tolerance = 1e-4)
-  expect_true(attr(root, "converged"))
+  expect_true(is.na(findroot(function(p) stop("undefined"), guess = 0, margin = 1)))
+  expect_equal(findroot(function(p) p - 2, guess = 0, margin = 1), 2, tolerance = 1e-4)
+})
+
+test_that("findroot() finds distant roots", {
+  root <- findroot(function(p) 1 - 1000 * exp(0.01 * p), guess = 0, margin = 1)
+  expect_equal(root, -100 * log(1000), tolerance = 1e-5)
 })
 
 test_that("lca(chooseperiod = TRUE) keeps restype and the user's call (#56)", {

@@ -22,7 +22,7 @@
 - `simulate()` for functional model forecasts uses its `seed` argument, and simulates nearly constant coefficients without noise instead of failing (@sinafala, #65).
 - Now requires forecast 9.1.0 or later, so `simulate()` of `coherentfdm()` forecasts no longer stops with "'ar' part of model is not stationary" (@sinafala, #63).
 - Now requires ftsa 6.4 or later, fixing forecasts of `fdm(method = "M")` fits (@zjyap88, #55).
-- `lca(adjust = "dt")` and `lca(adjust = "e0")` record years where no k_t can be found in a new `adjust.failed` component, with one summary warning, and use the unadjusted k_t there instead of stopping (@sinafala, #64).
+- `lca(adjust = "dt")` and `lca(adjust = "e0")` record years where no k_t can be found in a new `adjust.failed` component, with one summary warning, and use the closest k_t found there instead of stopping (@sinafala, #64).
 - `summary()` of `fdm()` and `coherentfdm()` forecasts no longer compares log rates with rates in its error measures, and labels coherent results by component.
 - `compare.demogdata()` combines forecast rates above age 100 using the observed populations, as it does for the data, instead of warning and cutting them off at age 100.
 - `lca(chooseperiod = TRUE)` and `bms()` return fitted values and residuals of the type set by `restype`, and the user's call (@HoxD, #56).

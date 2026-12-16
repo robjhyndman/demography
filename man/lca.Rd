@@ -94,7 +94,7 @@ Object of class \dQuote{lca} with the following components:
 observed total deaths (\code{adjust = "dt"}) or life expectancy (\code{adjust = "e0"}),
 with the \eqn{k_t} used and \code{reldiff}, the relative difference between the fitted
 and observed values. The \eqn{k_t} used is the closest value found, or the unadjusted
-\eqn{k_t} if none was. It has no rows when every year was adjusted.}
+\eqn{k_t} if it is closer. It has no rows when every year was adjusted.}
 }
 \description{
 Lee-Carter model of mortality or fertility rates. \code{lca} produces a
