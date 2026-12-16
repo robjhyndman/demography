@@ -60,15 +60,16 @@ smooth.fts <- function(data, k = -1, xgrid = data$x, se.fit = FALSE, w = rep(1, 
 #'     \item{method="mspline"}{Weighted penalized regression splines with a monotonicity constraint. The curves are monotonically
 #'       increasing for age greater than b. Smoothness controlled by `k`. Methodology based on Wood (1994). Code calls [mgcv::gam()] for the basic
 #'       computations.}
-#'     \item{method="cspline"}{Weighted regression B-splines with a concavity constraint. Smoothness controlled by `lambda`.
-#'       Methodology based on He and Ng (1999). Code calls [cobs::cobs()] for the basic computations.}
+#'     \item{method="cspline"}{Regression splines with a concavity constraint. If `weight=TRUE`, penalized regression splines are
+#'       fitted by Poisson likelihood as described below. Otherwise, unweighted regression B-splines are used, with smoothness
+#'       controlled by `lambda`, based on He and Ng (1999). Code then calls [cobs::cobs()] for the basic computations.}
 #'     \item{method="spline"}{Unconstrained weighted penalized regression splines. Equivalent to "mspline" but with `b=Inf`.}
 #'     \item{method="loess"}{Weighted locally quadratic regression. Smoothness controlled by span. Code calls
 #'       [loess()] for the basic computations.}
 #'   }
 #'
-#' For mortality data with `weight=TRUE`, the log rates are smoothed by maximising the Poisson likelihood of the
-#' deaths (rate times population) given the population exposures. Cells with no deaths are therefore retained in the fit.
+#' For mortality data with `weight=TRUE`, and for fertility data with `weight=TRUE` and `method="cspline"`, the log rates are smoothed by maximising the Poisson likelihood of the
+#' deaths or births given the population exposures. Cells with no deaths or births are therefore retained in the fit.
 #' For `"mspline"`, `"spline"` and `"cspline"`, penalized regression splines are used with the relevant constraint,
 #' and the smoothing parameter is chosen by REML, so `lambda` is ignored. For `"loess"`, iteratively reweighted least
 #' squares is used around the loess smoother.
@@ -83,7 +84,7 @@ smooth.fts <- function(data, k = -1, xgrid = data$x, se.fit = FALSE, w = rep(1, 
 #'   is assumed to be monotonically increasing.
 #' @param k Number of knots to use for penalized regression spline estimate. Ignored if `method=="loess"`.
 #' @param span Span for loess smooth if `method=="loess"`.
-#' @param lambda Penalty for constrained regression spline if `method=="cspline"`.
+#' @param lambda Penalty for constrained regression spline if `method=="cspline"` and `weight=FALSE`.
 #' @param interpolate If `interpolate==TRUE`, a linear interpolation is used instead of smoothing.
 #' @param weight If TRUE, uses weighted smoothing.
 #' @param obs.var Method for computing observational variance. Possible values: \dQuote{empirical} or \dQuote{theoretical}.
@@ -203,10 +204,14 @@ smooth.demogdata <- function(
       # Mortality: cells with no deaths, or with rates of 1 or more due to small
       # exposures, have zero weight but are informative, so keep them and fit by
       # Poisson likelihood (see below)
-      use.poisson <- weight && data$type == "mortality"
+      # Likewise for concave smoothing of fertility, where counts are births
+      use.poisson <- weight && (data$type == "mortality" || (data$type == "fertility" && method == "cspline"))
       if (use.poisson) {
         rate <- as.matrix(data$rate[[i]])[, j]
         expo <- as.matrix(data$pop[[i]])[, j]
+        if (data$type == "fertility") {
+          expo <- expo / 1000 # Fertility rates are per 1000 women
+        }
         keep <- !is.na(rate) & !is.na(expo) & expo > 0
       } else {
         keep <- w > 0
@@ -215,6 +220,10 @@ smooth.demogdata <- function(
       yy <- y[keep, j]
       ww <- w[keep]
       nknots <- max(min(round(length(xx) * .8), k), 4)
+      if (use.poisson && method == "cspline") {
+        # Allow the curve to follow grouped data closely
+        nknots <- max(min(length(xx), k), 4)
+      }
       fit.smooth <- function(xx, yy, ww, newx) {
         if (method == "loess") {
           fit <- loess(yy ~ xx, span = span, degree = 2, weights = ww, surface = "direct")
@@ -289,8 +298,8 @@ smooth.demogdata <- function(
 }
 
 
-# Smooth log mortality rates against x by maximising the penalized Poisson
-# likelihood of the deaths given the exposures, with the curve constrained to
+# Smooth log rates against x by maximising the penalized Poisson
+# likelihood of the deaths (or births) given the exposures, with the curve constrained to
 # be increasing for x > b, or to be concave everywhere (when b is ignored).
 # Returns the fit and its standard errors at newx.
 smooth_poisson <- function(x, deaths, exposure, b, k = -1, newx = x,

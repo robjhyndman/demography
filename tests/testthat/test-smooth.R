@@ -96,3 +96,23 @@ test_that("cspline smoothing of mortality rates gives concave curves", {
     )
   }
 })
+
+test_that("smoothed fertility rates reproduce the observed births", {
+  births <- function(x, rate) colSums(rate * x$pop$female) / 1000
+  x <- extract.years(nor.fert, 2000:2004)
+  sm <- smooth.demogdata(x)
+  expect_equal(births(x, sm$rate$female), births(x, x$rate$female), tolerance = 1e-4)
+  expect_lt(max(diff(log(sm$rate$female), differences = 2)), 1e-3)
+  expect_true(all(is.finite(sm$rate$female)))
+  # Small population, with no births at some ages
+  ages <- 15:49
+  rate <- extract.ages(x, ages, FALSE)$rate$female
+  pop <- matrix(200, 35, 5)
+  set.seed(1)
+  y <- matrix(rpois(length(pop), rate * pop / 1000), 35) / pop * 1000
+  expect_gt(mean(y == 0), 0.1)
+  x <- demogdata(y, pop, ages, 2000:2004, "fertility", "Synthetic", "female")
+  sm <- smooth.demogdata(x)
+  expect_equal(births(x, sm$rate$female), births(x, y), tolerance = 1e-4)
+  expect_lt(sqrt(mean((sm$rate$female - rate)^2)), sqrt(mean((y - rate)^2)) / 2)
+})
