@@ -41,7 +41,7 @@ sparse_mortality <- function(births, seed, nyears = 20) {
 }
 
 test_that("smoothed rates of small populations reproduce the observed deaths", {
-  for (method in c("mspline", "spline")) {
+  for (method in c("mspline", "spline", "cspline")) {
     for (seed in 1:5) {
       d <- sparse_mortality(200, seed)
       sm <- smooth.demogdata(d, method = method)
@@ -82,4 +82,17 @@ test_that("mortality rates above 1 are included when smoothing", {
     sum(sm$rate$female * x$pop$female), sum(x$rate$female * x$pop$female),
     tolerance = 1e-6
   )
+})
+
+test_that("cspline smoothing of mortality rates gives concave curves", {
+  # Concave on the scale of age^power for ages 30-90
+  sparse <- extract.ages(sparse_mortality(200, 1, nyears = 5), 30:90, FALSE)
+  for (d in list(sparse, extract.ages(extract.years(fr.mort, 2000), 30:90, FALSE))) {
+    sm <- smooth.demogdata(d, method = "cspline", power = 1)
+    expect_lt(max(diff(log(sm$rate$female), differences = 2)), 1e-6)
+    expect_equal(
+      colSums(sm$rate$female * d$pop$female), colSums(d$rate$female * d$pop$female),
+      tolerance = 1e-4
+    )
+  }
 })

@@ -69,8 +69,9 @@ smooth.fts <- function(data, k = -1, xgrid = data$x, se.fit = FALSE, w = rep(1, 
 #'
 #' For mortality data with `weight=TRUE`, the log rates are smoothed by maximising the Poisson likelihood of the
 #' deaths (rate times population) given the population exposures. Cells with no deaths are therefore retained in the fit.
-#' For `"mspline"` and `"spline"`, the smoothing parameter is chosen by REML. The other methods use iteratively
-#' reweighted least squares around the chosen smoother.
+#' For `"mspline"`, `"spline"` and `"cspline"`, penalized regression splines are used with the relevant constraint,
+#' and the smoothing parameter is chosen by REML, so `lambda` is ignored. For `"loess"`, iteratively reweighted least
+#' squares is used around the loess smoother.
 #' @param data Demogdata object such as created using [read.demogdata()].
 #' @param method Method of smoothing. Possibilities: `"mspline"` (monotonic regression splines),
 #'   `"cspline"` (concave regression splines),
@@ -232,8 +233,10 @@ smooth.demogdata <- function(
         smooth.fit <- list(fit = stats::approx(xx, yy, xout = age.grid^power, rule = 1)$y, se = rep(0, length(age.grid)))
       } else if (use.poisson) {
         deaths <- rate[keep] * expo[keep]
-        if (method == "mspline") {
-          smooth.fit <- smooth_poisson(xx, deaths, expo[keep], b^power, nknots, age.grid^power)
+        if (method %in% c("mspline", "cspline")) {
+          smooth.fit <- smooth_poisson(xx, deaths, expo[keep], b^power, nknots, age.grid^power,
+            constraint = if (method == "mspline") "increasing" else "concave"
+          )
         } else {
           # cobs fits by least absolute deviations, so the IRLS need not converge,
           # and its fixed point is not the Poisson MLE. A second fit, weighted by
@@ -288,8 +291,11 @@ smooth.demogdata <- function(
 
 # Smooth log mortality rates against x by maximising the penalized Poisson
 # likelihood of the deaths given the exposures, with the curve constrained to
-# be increasing for x > b. Returns the fit and its standard errors at newx.
-smooth_poisson <- function(x, deaths, exposure, b, k = -1, newx = x) {
+# be increasing for x > b, or to be concave everywhere (when b is ignored).
+# Returns the fit and its standard errors at newx.
+smooth_poisson <- function(x, deaths, exposure, b, k = -1, newx = x,
+                           constraint = c("increasing", "concave")) {
+  constraint <- match.arg(constraint)
   keep <- !is.na(deaths) & !is.na(exposure) & exposure > 0
   x <- x[keep]
   deaths <- deaths[keep]
@@ -312,13 +318,23 @@ smooth_poisson <- function(x, deaths, exposure, b, k = -1, newx = x) {
   lpmatrix <- function(x) {
     mgcv::predict.gam(fit, data.frame(x = x, exposure = 1), type = "lpmatrix")
   }
-  if (max(x) > b) {
-    # Gradients of the curve at the points where it is constrained
+  # Each row of A multiplied by the coefficients must be non-negative
+  if (constraint == "concave") {
+    # Minus the second derivatives of the curve, and a concave starting curve
+    h <- diff(range(x)) / 1000
+    xc <- seq(min(x) + h, max(x) - h, length.out = 201)
+    A <- (2 * lpmatrix(xc) - lpmatrix(xc - h) - lpmatrix(xc + h)) / h^2
+    start <- -((x - mean(x)) / diff(range(x)))^2
+  } else if (max(x) > b) {
+    # Gradients of the curve, and an increasing starting line
     xc <- seq(b, max(x), length.out = 201)
-    gradient <- (lpmatrix(xc + 1e-6) - lpmatrix(xc)) / 1e-6
-    if (any(gradient %*% fit$coefficients < 0)) {
-      fit$coefficients <- constrain_poisson(fit, x, deaths, exposure, gradient)
-    }
+    A <- (lpmatrix(xc + 1e-6) - lpmatrix(xc)) / 1e-6
+    start <- (x - mean(x)) / diff(range(x))
+  } else {
+    A <- NULL
+  }
+  if (!is.null(A) && any(A %*% fit$coefficients < 0)) {
+    fit$coefficients <- constrain_poisson(fit, deaths, exposure, A, start)
   }
   X <- lpmatrix(newx)
   list(
@@ -328,10 +344,11 @@ smooth_poisson <- function(x, deaths, exposure, b, k = -1, newx = x) {
 }
 
 # Coefficients of a Poisson gam with a single smooth of x, refitted with the same
-# smoothing parameter subject to gradient %*% coefficients >= 0.
+# smoothing parameter subject to A %*% coefficients >= 0. The curve given by
+# start must satisfy the constraints.
 # Uses iteratively reweighted least squares, halving any step that does not
 # reduce the penalized deviance, so that it cannot diverge.
-constrain_poisson <- function(fit, x, deaths, exposure, gradient) {
+constrain_poisson <- function(fit, deaths, exposure, A, start) {
   X <- stats::model.matrix(fit)
   smooth <- fit$smooth[[1]]
   penalized <- smooth$first.para:smooth$last.para
@@ -341,12 +358,8 @@ constrain_poisson <- function(fit, x, deaths, exposure, gradient) {
     2 * sum(log_ratio - (deaths - mu)) +
       fit$sp * drop(p[penalized] %*% smooth$S[[1]] %*% p[penalized])
   }
-  # Feasible starting parameters: an increasing straight line, which the
-  # spline basis can represent exactly
-  start <- qr.coef(
-    qr(X),
-    log(sum(deaths) / sum(exposure)) + 0.1 * (x - mean(x))
-  )
+  # Feasible starting parameters
+  start <- qr.coef(qr(X), log(sum(deaths) / sum(exposure)) + start)
   start[is.na(start)] <- 0
   p <- start
   objective <- penalized_deviance(p)
@@ -362,8 +375,8 @@ constrain_poisson <- function(fit, x, deaths, exposure, gradient) {
       off = smooth$first.para - 1,
       sp = fit$sp,
       p = start,
-      Ain = gradient,
-      bin = rep(0, NROW(gradient))
+      Ain = A,
+      bin = rep(0, NROW(A))
     ))
     # Any point between two feasible points is also feasible
     step <- proposal - p
