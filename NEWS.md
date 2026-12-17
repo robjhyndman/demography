@@ -1,4 +1,4 @@
-# demography (development version)
+# demography 3.0.0
 
 ## Breaking changes
 
