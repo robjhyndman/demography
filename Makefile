@@ -31,6 +31,9 @@ pkgdown:
 revdep:
 	Rscript -e "revdepcheck::revdep_check(num_workers=3)"
 
+# submit_cran() asks for confirmation, so needs an interactive session rather than Rscript.
+# R_PROFILE_USER is unset so that R processes started by the build don't also submit.
+release: SHELL := /bin/bash
 release:
 	-rm -f rstudio
-	-Rscript -e "devtools::submit_cran(args = c('--compact-vignettes=both'))"
+	R_PROFILE_USER=<(echo '.First <- function() { Sys.unsetenv("R_PROFILE_USER"); .First.sys(); devtools::submit_cran(); q("no") }') R -q --no-save
