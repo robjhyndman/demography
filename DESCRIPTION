@@ -1,5 +1,5 @@
 Package: demography
-Version: 3.0.0
+Version: 3.0.0.9000
 Title: Forecasting Mortality, Fertility, Migration and Population Data
 Description: Functions for demographic analysis including lifetable
         calculations; Lee-Carter modelling; functional data analysis of
