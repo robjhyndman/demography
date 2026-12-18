@@ -23,13 +23,13 @@ Source:
 [`DESCRIPTION`](https://github.com/robjhyndman/demography/blob/master/DESCRIPTION)
 
 Hyndman R (2026). *demography: Forecasting Mortality, Fertility,
-Migration and Population Data*. R package version 2.0.1.9000,
+Migration and Population Data*. R package version 3.0.0,
 <https://pkg.robjhyndman.com/demography/>.
 
     @Manual{,
       title = {demography: Forecasting Mortality, Fertility, Migration and Population Data},
       author = {Rob Hyndman},
       year = {2026},
-      note = {R package version 2.0.1.9000},
+      note = {R package version 3.0.0},
       url = {https://pkg.robjhyndman.com/demography/},
     }

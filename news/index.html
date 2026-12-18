@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">demography</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.0.1.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">3.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -34,9 +34,9 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="demography-development-version">demography (development version)<a class="anchor" aria-label="anchor" href="#demography-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="3.0.0" id="demography-300">demography 3.0.0<a class="anchor" aria-label="anchor" href="#demography-300"></a></h2>
 <div class="section level3">
-<h3 id="breaking-changes-development-version">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-development-version"></a></h3>
+<h3 id="breaking-changes-3-0-0">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-3-0-0"></a></h3>
 <ul><li>
 <code><a href="../reference/lca.html">lca()</a></code> and <code><a href="../reference/lca.html">bms()</a></code> fits now store log rates, not rates, in their <code>y</code> component. The rates are still stored in the component named after the series (e.g., <code>total</code>).</li>
 <li>
@@ -49,13 +49,13 @@
 <code>smooth.demogdata(method = "msplinecobs")</code> is deprecated; use <code>method = "mspline"</code> instead.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="new-features-development-version">New features<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h3>
+<h3 id="new-features-3-0-0">New features<a class="anchor" aria-label="anchor" href="#new-features-3-0-0"></a></h3>
 <ul><li>New datasets <code>nor.mort</code>, <code>nor.pop</code> and <code>nor.fert</code> contain Norwegian mortality (1900-2024), population (1900-2025) and fertility (1967-2024) data.</li>
 <li>New vignette introduces the package (<a href="https://github.com/antagomir" class="external-link">@antagomir</a>, <a href="https://github.com/robjhyndman/demography/issues/15" class="external-link">#15</a>).</li>
 <li>New <code><a href="../reference/hfd.fx.html">hfd.fx()</a></code> reads fertility data from the Human Fertility Database, as <code><a href="../reference/hmd.html">hmd.mx()</a></code> does for mortality data from the Human Mortality Database (<a href="https://github.com/robjhyndman/demography/issues/1" class="external-link">#1</a>).</li>
 </ul></div>
 <div class="section level3">
-<h3 id="minor-improvements-and-fixes-development-version">Minor improvements and fixes<a class="anchor" aria-label="anchor" href="#minor-improvements-and-fixes-development-version"></a></h3>
+<h3 id="minor-improvements-and-fixes-3-0-0">Minor improvements and fixes<a class="anchor" aria-label="anchor" href="#minor-improvements-and-fixes-3-0-0"></a></h3>
 <ul><li>forecast 9.1.0 or later is now required, so that <code><a href="https://rdrr.io/r/stats/simulate.html" class="external-link">simulate()</a></code> works for all <code><a href="../reference/coherentfdm.html">coherentfdm()</a></code> forecasts instead of sometimes stopping with “‘ar’ part of model is not stationary” (<a href="https://github.com/sinafala" class="external-link">@sinafala</a>, <a href="https://github.com/robjhyndman/demography/issues/63" class="external-link">#63</a>).</li>
 <li>ftsa 6.4 or later is now required, so that <code>fdm(method = "M")</code> fits can be forecast (<a href="https://github.com/zjyap88" class="external-link">@zjyap88</a>, <a href="https://github.com/robjhyndman/demography/issues/55" class="external-link">#55</a>).</li>
 <li>
