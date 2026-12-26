@@ -1,5 +1,7 @@
 # demography (development version)
 
+- `flife.expectancy()` of a coherent forecast with `series = "total"` accepts a `max.age` below the oldest age, and returns historical values for the requested `age` rather than at birth (@CustomBooch).
+
 # demography 3.0.0
 
 ## Breaking changes
