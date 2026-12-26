@@ -682,14 +682,18 @@ combine.demogdata <- function(obj1, obj2) {
     obj2 <- obj1
     obj1 <- tmp
   }
-  if (max(obj1$year) > min(obj2$year)) {
+  if (max(obj1$year) >= min(obj2$year)) {
     stop("Years overlap")
   }
 
   pop <- (!is.null(obj1$pop) & !is.null(obj2$pop))
-  idx <- match(obj1$age, obj2$age)
-  idx <- idx[!is.na(idx)]
-  m.obj <- list(label = obj1$label, age = obj1$age[idx], year = c(obj1$year, obj2$year), rate = list(), lambda = obj1$lambda)
+  ages <- intersect(obj1$age, obj2$age)
+  if (length(ages) == 0) {
+    stop("No ages in common")
+  }
+  idx1 <- match(ages, obj1$age)
+  idx2 <- match(ages, obj2$age)
+  m.obj <- list(label = obj1$label, age = ages, year = c(obj1$year, obj2$year), rate = list(), lambda = obj1$lambda)
   if (pop) {
     m.obj$pop <- list()
   }
@@ -709,12 +713,12 @@ combine.demogdata <- function(obj1, obj2) {
     }
     if (!is.na(i)) {
       k <- k + 1
-      m.obj$rate[[k]] <- cbind(obj1$rate[[j]][idx, ], obj2$rate[[i]][idx, ])
+      m.obj$rate[[k]] <- cbind(obj1$rate[[j]][idx1, , drop = FALSE], obj2$rate[[i]][idx2, , drop = FALSE])
       names(m.obj$rate)[k] <- names(obj1$rate)[j]
       colnames(m.obj$rate[[k]]) <- m.obj$year
       rownames(m.obj$rate[[k]]) <- m.obj$age
       if (pop) {
-        m.obj$pop[[k]] <- cbind(obj1$pop[[j]][idx, ], obj2$pop[[i]][idx, ])
+        m.obj$pop[[k]] <- cbind(obj1$pop[[j]][idx1, , drop = FALSE], obj2$pop[[i]][idx2, , drop = FALSE])
         names(m.obj$pop)[k] <- names(obj1$pop)[j]
         colnames(m.obj$pop[[k]]) <- m.obj$year
         rownames(m.obj$pop[[k]]) <- m.obj$age

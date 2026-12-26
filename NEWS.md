@@ -1,5 +1,7 @@
 # demography (development version)
 
+- `combine.demogdata()` matches ages correctly when the two objects cover different ages, and stops when they share a year (@CustomBooch).
+
 # demography 3.0.0
 
 ## Breaking changes
