@@ -70,3 +70,13 @@ test_that("total life expectancy of a coherent forecast uses age and max.age", {
   expect_lt(max(abs(diff(c(tail(e65$x, 1), e65$mean)))), 1)
   expect_true(all(e90 > male & e90 < female))
 })
+
+test_that("forecast rates above max.age are combined into the upper age group", {
+  fr <- smooth.demogdata(extract.years(fr.mort, 1980:2006))
+  for (fc in list(forecast(fdm(fr, series = "female"), h = 3), forecast(coherentfdm(fr), h = 3)$female)) {
+    e90 <- expect_no_warning(flife.expectancy(fc, age = 65, max.age = 90))
+    e110 <- flife.expectancy(fc, age = 65, max.age = 110)
+    expect_equal(e90$mean, e110$mean, tolerance = 0.01)
+    expect_lt(abs(e90$mean[1] - tail(e90$x, 1)), 0.5)
+  }
+})

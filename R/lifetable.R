@@ -104,6 +104,13 @@ lifetable <- function(
     data <- forecast_history(data, add.forecast = TRUE, series = series)
     names(data$rate) <- series
   }
+  if (type == "period" && is.element("fmforecast", class(data)) && is.null(data$pop) && !is.null(data$model$pop)) {
+    # Forecasts have no populations: use the last observed ones to combine the upper ages
+    pop <- data$model$pop[match(data$age, data$model$age), ncol(data$model$pop)]
+    data$rate <- data$rate[match(toupper(series), toupper(names(data$rate)))]
+    data$pop <- list(matrix(pop, nrow = length(data$age), ncol = length(data$year)))
+    names(data$pop) <- names(data$rate)
+  }
   if (is.na(sum(match(years, data$year)))) {
     stop("Years not present in data")
   }
