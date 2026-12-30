@@ -5,7 +5,8 @@
 - [`combine.demogdata()`](../reference/combine.demogdata.md) matches
   ages correctly when the two objects cover different ages, and stops
   when they share a year
-  ([@CustomBooch](https://github.com/CustomBooch)).
+  ([@CustomBooch](https://github.com/CustomBooch),
+  [\#67](https://github.com/robjhyndman/demography/issues/67)).
 
 ## demography 3.0.0
 
