@@ -175,3 +175,14 @@ test_that("as.data.frame() gives one row per year, age and series", {
   expect_equal(row$Exposure, fr$pop$male["50", "2003"], ignore_attr = TRUE)
   expect_equal(row$Deaths, row$Mortality * row$Exposure)
 })
+
+test_that("combine.demogdata() keeps the ages in both objects", {
+  early <- extract.years(fr, 2000:2002)
+  late <- extract.ages(extract.years(fr, 2003:2006), 20:60, combine.upper = FALSE)
+  expect_equal(
+    combine.demogdata(early, late)$rate$female,
+    extract.ages(fr, 20:60, combine.upper = FALSE)$rate$female
+  )
+  expect_error(combine.demogdata(extract.ages(early, 0:10, combine.upper = FALSE), late), "No ages in common")
+  expect_error(combine.demogdata(extract.years(fr, 2000:2003), late), "Years overlap")
+})
