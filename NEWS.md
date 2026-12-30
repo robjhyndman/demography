@@ -5,7 +5,7 @@
 - `lifetable()`, `life.expectancy()` and `flife.expectancy()` combine forecast rates above `max.age` using the last observed populations, instead of dropping them, which made life expectancy jump at the start of the forecasts.
 - `flife.expectancy(type = "cohort", series = "total")` of a coherent forecast follows cohorts back into the fitted data, as for the other series, and works with `PI = TRUE`.
 - `coherentfdm()` keeps the population of each group, not their sum. Life expectancy of a coherent forecast with `series = "total"` now uses the observed sex ratios; it previously assumed equal numbers of females and males at every age, making it too low.
-- `forecast()` of a `coherentfdm()` model, and `update()` of the result, no longer double the normal quantile in the prediction intervals of each group, which made them twice as wide.
+- Prediction intervals for each group in `coherentfdm()` forecasts, including after `update()`, are no longer twice as wide as they should be on the transformed (usually log) scale (@tomo3141592653, #70).
 
 # demography 3.0.0
 
