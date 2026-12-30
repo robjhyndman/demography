@@ -60,8 +60,8 @@ test_that("update() recomputes forecasts from changed coefficient forecasts", {
 
   fc2 <- forecast(coherentfdm(fr.short, order1 = 2, order2 = 2), h = 5)
   u2 <- update(fc2)
-  expect_equal(u2$male$rate$male, fc2$male$rate$male)
-  expect_equal(u2$female$rate$female, fc2$female$rate$female)
+  expect_equal(u2$male$rate, fc2$male$rate)
+  expect_equal(u2$female$rate, fc2$female$rate)
 })
 
 test_that("hmd.e0() returns life expectancies as a time series", {
