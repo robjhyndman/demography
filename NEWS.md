@@ -1,6 +1,7 @@
 # demography (development version)
 
 - `combine.demogdata()` matches ages correctly when the two objects cover different ages, and stops when they share a year (@CustomBooch, #67).
+- `flife.expectancy()` of a coherent forecast with `series = "total"` accepts a `max.age` below the oldest age, and returns historical values for the requested `age` rather than at birth (@CustomBooch, #68).
 
 # demography 3.0.0
 

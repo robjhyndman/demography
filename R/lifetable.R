@@ -696,7 +696,7 @@ flife.expectancy <- function(
             pop = matrix(
               data$female$model$pop[, ny] +
                 data$male$model$pop[, ny],
-              nrow = max.age + 1, ncol = h
+              nrow = nrow(totalrate), ncol = h
             ),
             ages = data[["product"]]$age,
             years = data[["product"]]$year,
@@ -723,7 +723,7 @@ flife.expectancy <- function(
                 name = "total",
                 lambda = 0
               )
-              out$x <- life.expectancy(historictotal)
+              out$x <- life.expectancy(historictotal, age = age, max.age = max.age)
             }
             # Generate simulated products and ratios
             prodsim <- flife.expectancy(data$product, nsim = nsim, PI = TRUE, age = age, max.age = max.age, type = type)

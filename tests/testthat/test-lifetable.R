@@ -55,3 +55,18 @@ test_that("e0() explains missing age 0 and max.age can exceed 100", {
   expect_equal(e110, life.expectancy(fr.mort, max.age = 110))
   expect_false(isTRUE(all.equal(e100, e110)))
 })
+
+test_that("total life expectancy of a coherent forecast uses age and max.age", {
+  fr <- smooth.demogdata(extract.years(fr.mort, 1980:2006))
+  fc <- forecast(coherentfdm(fr), h = 3)
+  set.seed(1)
+  suppressWarnings({
+    e65 <- flife.expectancy(fc, series = "total", age = 65, PI = TRUE, nsim = 10)
+    e90 <- flife.expectancy(fc, series = "total", max.age = 90)
+    female <- flife.expectancy(fc, series = "female", max.age = 90)$mean
+    male <- flife.expectancy(fc, series = "male", max.age = 90)$mean
+  })
+  # Historical values are for age 65, as the forecasts are
+  expect_lt(max(abs(diff(c(tail(e65$x, 1), e65$mean)))), 1)
+  expect_true(all(e90 > male & e90 < female))
+})
