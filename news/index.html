@@ -45,6 +45,8 @@
 <code>flife.expectancy(type = "cohort", series = "total")</code> of a coherent forecast follows cohorts back into the fitted data, as for the other series, and works with <code>PI = TRUE</code>.</li>
 <li>
 <code><a href="../reference/coherentfdm.html">coherentfdm()</a></code> keeps the population of each group, not their sum. Life expectancy of a coherent forecast with <code>series = "total"</code> now uses the observed sex ratios; it previously assumed equal numbers of females and males at every age, making it too low.</li>
+<li>
+<code><a href="https://generics.r-lib.org/reference/forecast.html" class="external-link">forecast()</a></code> of a <code><a href="../reference/coherentfdm.html">coherentfdm()</a></code> model, and <code><a href="../reference/update.html">update()</a></code> of the result, no longer double the normal quantile in the prediction intervals of each group, which made them twice as wide.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="3.0.0" id="demography-300">demography 3.0.0<a class="anchor" aria-label="anchor" href="#demography-300"></a></h2><p class="text-muted">CRAN release: 2026-12-18</p>

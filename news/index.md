@@ -26,6 +26,11 @@
   `series = "total"` now uses the observed sex ratios; it previously
   assumed equal numbers of females and males at every age, making it too
   low.
+- [`forecast()`](https://generics.r-lib.org/reference/forecast.html) of
+  a [`coherentfdm()`](../reference/coherentfdm.md) model, and
+  [`update()`](../reference/update.md) of the result, no longer double
+  the normal quantile in the prediction intervals of each group, which
+  made them twice as wide.
 
 ## demography 3.0.0
 
