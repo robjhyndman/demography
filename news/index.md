@@ -7,6 +7,25 @@
   when they share a year
   ([@CustomBooch](https://github.com/CustomBooch),
   [\#67](https://github.com/robjhyndman/demography/issues/67)).
+- [`flife.expectancy()`](../reference/life.expectancy.md) of a coherent
+  forecast with `series = "total"` accepts a `max.age` below the oldest
+  age, and returns historical values for the requested `age` rather than
+  at birth ([@CustomBooch](https://github.com/CustomBooch),
+  [\#68](https://github.com/robjhyndman/demography/issues/68)).
+- [`lifetable()`](../reference/lifetable.md),
+  [`life.expectancy()`](../reference/life.expectancy.md) and
+  [`flife.expectancy()`](../reference/life.expectancy.md) combine
+  forecast rates above `max.age` using the last observed populations,
+  instead of dropping them, which made life expectancy jump at the start
+  of the forecasts.
+- `flife.expectancy(type = "cohort", series = "total")` of a coherent
+  forecast follows cohorts back into the fitted data, as for the other
+  series, and works with `PI = TRUE`.
+- [`coherentfdm()`](../reference/coherentfdm.md) keeps the population of
+  each group, not their sum. Life expectancy of a coherent forecast with
+  `series = "total"` now uses the observed sex ratios; it previously
+  assumed equal numbers of females and males at every age, making it too
+  low.
 
 ## demography 3.0.0
 

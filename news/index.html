@@ -37,6 +37,14 @@
 <h2 class="pkg-version" data-toc-text="development version" id="demography-development-version">demography (development version)<a class="anchor" aria-label="anchor" href="#demography-development-version"></a></h2>
 <ul><li>
 <code><a href="../reference/combine.demogdata.html">combine.demogdata()</a></code> matches ages correctly when the two objects cover different ages, and stops when they share a year (<a href="https://github.com/CustomBooch" class="external-link">@CustomBooch</a>, <a href="https://github.com/robjhyndman/demography/issues/67" class="external-link">#67</a>).</li>
+<li>
+<code><a href="../reference/life.expectancy.html">flife.expectancy()</a></code> of a coherent forecast with <code>series = "total"</code> accepts a <code>max.age</code> below the oldest age, and returns historical values for the requested <code>age</code> rather than at birth (<a href="https://github.com/CustomBooch" class="external-link">@CustomBooch</a>, <a href="https://github.com/robjhyndman/demography/issues/68" class="external-link">#68</a>).</li>
+<li>
+<code><a href="../reference/lifetable.html">lifetable()</a></code>, <code><a href="../reference/life.expectancy.html">life.expectancy()</a></code> and <code><a href="../reference/life.expectancy.html">flife.expectancy()</a></code> combine forecast rates above <code>max.age</code> using the last observed populations, instead of dropping them, which made life expectancy jump at the start of the forecasts.</li>
+<li>
+<code>flife.expectancy(type = "cohort", series = "total")</code> of a coherent forecast follows cohorts back into the fitted data, as for the other series, and works with <code>PI = TRUE</code>.</li>
+<li>
+<code><a href="../reference/coherentfdm.html">coherentfdm()</a></code> keeps the population of each group, not their sum. Life expectancy of a coherent forecast with <code>series = "total"</code> now uses the observed sex ratios; it previously assumed equal numbers of females and males at every age, making it too low.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="3.0.0" id="demography-300">demography 3.0.0<a class="anchor" aria-label="anchor" href="#demography-300"></a></h2><p class="text-muted">CRAN release: 2026-12-18</p>
