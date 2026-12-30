@@ -94,3 +94,16 @@ test_that("total cohort life expectancy of a coherent forecast works like the ot
   expect_true(all(e65$total$x > e65$male$x & e65$total$x < e65$female$x))
   expect_true(all(e65$total$lower <= e65$total$upper))
 })
+
+test_that("total life expectancy of a coherent forecast uses the observed sex ratios", {
+  fr <- smooth.demogdata(extract.years(fr.mort, 1980:2006))
+  # No one at the oldest age
+  fr$pop$female[111, ] <- fr$pop$male[111, ] <- 0
+  fc <- forecast(coherentfdm(fr), h = 3)
+  expect_equal(fc$female$model$pop, fr$pop$female, ignore_attr = TRUE)
+  expect_equal(fc$male$model$pop, fr$pop$male, ignore_attr = TRUE)
+  set.seed(1)
+  e65 <- suppressWarnings(flife.expectancy(fc, series = "total", age = 65, PI = TRUE, nsim = 5))
+  expect_equal(tail(e65$x, 1), tail(life.expectancy(fr, "total", age = 65, max.age = 110), 1), tolerance = 0.005)
+  expect_false(anyNA(e65$mean))
+})

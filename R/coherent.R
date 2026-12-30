@@ -77,12 +77,12 @@ coherentfdm <- function(data, order1 = 6, order2 = 6, ...) {
   {
     if (is.mortality) {
       rate.ratio[[j]] <- demogdata(data$rate[[j]] / rate.product$rate[[1]],
-        pop = pop.total, data$age,
+        pop = data$pop[[j]], data$age,
         data$year, type = data$type, label = data$label, name = names(data$rate)[[j]], lambda = data$lambda
       )
     } else {
       rate.ratio[[j]] <- demogdata(data$rate[[j]] - rate.product$rate[[1]],
-        pop = pop.total, data$age,
+        pop = data$pop[[j]], data$age,
         data$year, type = data$type, label = data$label, name = names(data$rate)[[j]], lambda = data$lambda
       )
     }
@@ -201,6 +201,7 @@ forecast.fdmpr <- function(object, h = 50, level = 80, K = 100, drange = c(0.0, 
         InvBoxCox(object$ratio[[j]][[4]], object$product$lambda), object$product$lambda)
     }
     names(fc[[j]]$model)[4] <- names(object$ratio)[j]
+    fc[[j]]$model$pop <- object$ratio[[j]]$pop
     fc[[j]]$coeff <- list(list(level = fcast.mean$coeff[[1]]$level))
   }
 

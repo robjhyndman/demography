@@ -692,7 +692,8 @@ flife.expectancy <- function(
           ny <- length(data[["product"]]$model$year)
           k <- 5
           sex.ratio <- (data$female$model$pop / data$male$model$pop)[, ny - (1:k) + 1]
-          sex.ratio <- apply(sex.ratio, 1, median)
+          sex.ratio <- apply(sex.ratio, 1, median, na.rm = TRUE)
+          sex.ratio[is.na(sex.ratio)] <- 1 # Ages with no population
           frate <- data$female$rate$female
           mrate <- data$male$rate$male
           totalrate <- frate / (1 + 1 / sex.ratio) + mrate / (1 + sex.ratio)
