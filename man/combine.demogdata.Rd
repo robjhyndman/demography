@@ -23,9 +23,11 @@ produced when both objects contain a \code{pop} component.}
 }
 \description{
 Function to combine demogdata objects containing
-different years but the same age structure into one demogdata
-object. The standard use for this function will be combining
+different years into one demogdata object, keeping only the ages in both.
+The standard use for this function will be combining
 historical data with forecasts. The objects must be of the same type.
+Ages are matched by number, so an open-ended upper age group (e.g., 60+)
+will be matched with the single age 60.
 }
 \examples{
 fit <- fdm(fr.mort)
