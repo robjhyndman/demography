@@ -690,48 +690,36 @@ flife.expectancy <- function(
           # Compute forecast total mortality rates
           # Assume sex ratios of populations stay the same as last k years
           ny <- length(data[["product"]]$model$year)
-          h <- length(data[["product"]]$year)
           k <- 5
           sex.ratio <- (data$female$model$pop / data$male$model$pop)[, ny - (1:k) + 1]
           sex.ratio <- apply(sex.ratio, 1, median)
           frate <- data$female$rate$female
           mrate <- data$male$rate$male
           totalrate <- frate / (1 + 1 / sex.ratio) + mrate / (1 + sex.ratio)
-          # Construct demogdata object with estimated total rates
-          # Use last year of population as approximation
-          total <- demogdata(totalrate,
-            pop = matrix(
-              data$female$model$pop[, ny] +
-                data$male$model$pop[, ny],
-              nrow = nrow(totalrate), ncol = h
-            ),
-            ages = data[["product"]]$age,
-            years = data[["product"]]$year,
-            type = "mortality",
+          # Construct forecast object with estimated total rates
+          hfrate <- exp(data$female$model$female)
+          hmrate <- exp(data$male$model$male)
+          total <- structure(list(
             label = data$product$model$label,
-            name = "total",
-            lambda = 0
-          )
+            age = data[["product"]]$age,
+            year = data[["product"]]$year,
+            rate = list(total = totalrate),
+            type = "mortality",
+            lambda = 0,
+            model = list(
+              label = data$product$model$label,
+              age = data$female$model$age,
+              year = data$female$model$year,
+              total = log(hfrate / (1 + 1 / sex.ratio) + hmrate / (1 + sex.ratio)),
+              pop = data$female$model$pop + data$male$model$pop
+            )
+          ), class = c("fmforecast", "demogdata"))
           # Compute total life expectancy
           out <- flife.expectancy(total, PI = FALSE, age = age, max.age = max.age, type = type)
-          if (PI) {
-            # Create forecast object
-            if (is.element("ts", class(out))) {
-              out <- structure(list(mean = out, method = "Coherent FDM model"), class = "forecast")
-              frate <- exp(data$female$model$female)
-              mrate <- exp(data$male$model$male)
-              htotalrate <- frate / (1 + 1 / sex.ratio) + mrate / (1 + sex.ratio)
-              historictotal <- demogdata(htotalrate,
-                pop = data$female$model$pop + data$male$model$pop,
-                ages = data$female$model$age,
-                years = data$female$model$year,
-                type = "mortality",
-                label = data$product$model$label,
-                name = "total",
-                lambda = 0
-              )
-              out$x <- life.expectancy(historictotal, age = age, max.age = max.age)
-            }
+          out$method <- "Coherent FDM model"
+          if (!PI) {
+            out <- out$mean
+          } else {
             # Generate simulated products and ratios
             prodsim <- flife.expectancy(data$product, nsim = nsim, PI = TRUE, age = age, max.age = max.age, type = type)
             data$ratio[["female"]]$model$ratio <- TRUE # To avoid PI calculation on flife.expectancy

@@ -80,3 +80,17 @@ test_that("forecast rates above max.age are combined into the upper age group", 
     expect_lt(abs(e90$mean[1] - tail(e90$x, 1)), 0.5)
   }
 })
+
+test_that("total cohort life expectancy of a coherent forecast works like the other series", {
+  fr <- smooth.demogdata(extract.years(fr.mort, 1950:2006))
+  fc <- forecast(coherentfdm(fr), h = 40)
+  set.seed(1)
+  e65 <- suppressWarnings(lapply(c(total = "total", female = "female", male = "male"), function(s) {
+    flife.expectancy(fc, series = s, age = 65, max.age = 100, type = "cohort", PI = TRUE, nsim = 5)
+  }))
+  expect_equal(tsp(e65$total$mean), tsp(e65$female$mean))
+  expect_equal(tsp(e65$total$x), tsp(e65$female$x))
+  expect_true(all(e65$total$mean > e65$male$mean & e65$total$mean < e65$female$mean))
+  expect_true(all(e65$total$x > e65$male$x & e65$total$x < e65$female$x))
+  expect_true(all(e65$total$lower <= e65$total$upper))
+})
