@@ -2,7 +2,14 @@
 
 ## demography (development version)
 
+- [`combine.demogdata()`](../reference/combine.demogdata.md) matches
+  ages correctly when the two objects cover different ages, and stops
+  when they share a year
+  ([@CustomBooch](https://github.com/CustomBooch)).
+
 ## demography 3.0.0
+
+CRAN release: 2026-12-18
 
 ### Breaking changes
 
