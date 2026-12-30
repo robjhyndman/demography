@@ -67,3 +67,15 @@ test_that("bootstrap intervals use the model's Box-Cox transformation", {
   expect_equal(fcb$rate$female, fc$rate$female)
   expect_true(all(fcb$rate$lower <= fcb$rate$female & fcb$rate$female <= fcb$rate$upper))
 })
+
+test_that("coherent forecast intervals use the variances of both models", {
+  fr.sm <- smooth.demogdata(extract.ages(extract.years(fr.mort, 1957:2006), 0:100))
+  fc <- forecast(coherentfdm(fr.sm, order1 = 2, order2 = 1), h = 5, level = 80)
+  for (sex in c("female", "male")) {
+    # Log rates are the sum of those of the product and ratio models
+    se <- sqrt(fc$product$var$total + fc$ratio[[sex]]$var$total)
+    rate <- fc[[sex]]$rate
+    expect_equal(c(log(rate$upper / rate[[1]])), c(qnorm(0.9) * se))
+    expect_equal(c(log(rate[[1]] / rate$lower)), c(qnorm(0.9) * se))
+  }
+})

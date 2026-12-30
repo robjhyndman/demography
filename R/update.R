@@ -147,7 +147,7 @@ update.fmforecast2 <- function(object, ...) {
     }
   }
   # Variance of forecasts
-  qconf <- 2 * stats::qnorm(0.5 + object$product$coeff[[1]]$level / 200)
+  qconf <- stats::qnorm(0.5 + object$product$coeff[[1]]$level / 200)
   for (j in 1:J)
   {
     vartotal <- object$product$var$total + object$ratio[[j]]$var$total

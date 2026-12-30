@@ -186,7 +186,7 @@ forecast.fdmpr <- function(object, h = 50, level = 80, K = 100, drange = c(0.0, 
     }
   }
   # Variance of forecasts
-  qconf <- 2 * stats::qnorm(0.5 + fcast.mean$coeff[[1]]$level / 200)
+  qconf <- stats::qnorm(0.5 + fcast.mean$coeff[[1]]$level / 200)
   for (j in 1:J)
   {
     vartotal <- fcast.mean$var$total + fcast.ratio[[j]]$var$total
