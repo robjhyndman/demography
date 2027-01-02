@@ -316,8 +316,8 @@ pop.sim <- function(mort, fert = NULL, mig = NULL, firstyearpop, N = 100, mfrati
       cohDmB <- f0m * Dm0
 
       # Now we can fix infant deaths
-      cohDf[1] <- (1 - f0f) * Df0 + 0.5 * Df[1]
-      cohDm[1] <- (1 - f0m) * Dm0 + 0.5 * Dm[1]
+      cohDf[1] <- (1 - f0f) * Df0 + 0.5 * Df[2]
+      cohDm[1] <- (1 - f0m) * Dm0 + 0.5 * Dm[2]
       Rf2 <- advance(RfB - cohDfB, Rf - cohDf)
       Rm2 <- advance(RmB - cohDmB, Rm - cohDm)
 
