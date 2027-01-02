@@ -418,11 +418,15 @@ print.lca <- function(x, ...) {
 summary.lca <- function(object, ...) {
   print(object)
 
+  # object$fitted holds rates or deaths if restype is not "logrates"
+  logfit <- t(fitmx(object$kt, object$ax, object$bx, transform = TRUE))
+  dimnames(logfit) <- dimnames(object$fitted$y)
+
   cat(sprintf("\nERROR MEASURES BASED ON %s RATES\n", toupper(object$type)))
-  printout(fdmMISE(object[[4]], exp(object$fitted$y), age = object$y$x, years = object$year))
+  printout(fdmMISE(object[[4]], exp(logfit), age = object$y$x, years = object$year))
 
   cat(sprintf("\nERROR MEASURES BASED ON LOG %s RATES\n", toupper(object$type)))
-  printout(fdmMISE(log(object[[4]]), object$fitted$y, age = object$y$x, years = object$year))
+  printout(fdmMISE(log(object[[4]]), logfit, age = object$y$x, years = object$year))
 }
 
 
