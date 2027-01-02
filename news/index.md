@@ -32,6 +32,9 @@
   wide as they should be on the transformed (usually log) scale
   ([@tomo3141592653](https://github.com/tomo3141592653),
   [\#70](https://github.com/robjhyndman/demography/issues/70)).
+- [`pop.sim()`](../reference/pop.sim.md) uses the deaths at age 1, not
+  those at age 0 a second time, for the cohort moving from age 0 to
+  age 1. It previously removed too many infants.
 
 ## demography 3.0.0
 

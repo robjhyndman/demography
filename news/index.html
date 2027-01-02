@@ -46,6 +46,8 @@
 <li>
 <code><a href="../reference/coherentfdm.html">coherentfdm()</a></code> keeps the population of each group, not their sum. Life expectancy of a coherent forecast with <code>series = "total"</code> now uses the observed sex ratios; it previously assumed equal numbers of females and males at every age, making it too low.</li>
 <li>Prediction intervals for each group in <code><a href="../reference/coherentfdm.html">coherentfdm()</a></code> forecasts, including after <code><a href="../reference/update.html">update()</a></code>, are no longer twice as wide as they should be on the transformed (usually log) scale (<a href="https://github.com/tomo3141592653" class="external-link">@tomo3141592653</a>, <a href="https://github.com/robjhyndman/demography/issues/70" class="external-link">#70</a>).</li>
+<li>
+<code><a href="../reference/pop.sim.html">pop.sim()</a></code> uses the deaths at age 1, not those at age 0 a second time, for the cohort moving from age 0 to age 1. It previously removed too many infants.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="3.0.0" id="demography-300">demography 3.0.0<a class="anchor" aria-label="anchor" href="#demography-300"></a></h2><p class="text-muted">CRAN release: 2026-12-18</p>
