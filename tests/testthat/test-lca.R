@@ -157,7 +157,7 @@ test_that("summary() gives the same error measures for every restype", {
     out <- capture.output(summary(lca(fr.mort, series = "female", years = 1990:2006, ...)))
     out[grep("ERROR MEASURES", out)[1]:length(out)]
   }
-  expected <- measures()
+  expect_no_warning(expected <- measures())
   expect_equal(measures(restype = "rates"), expected)
   expect_equal(measures(restype = "deaths"), expected)
   expect_equal(measures(restype = "deaths", scale = TRUE), expected)
