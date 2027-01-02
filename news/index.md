@@ -34,7 +34,9 @@
   [\#70](https://github.com/robjhyndman/demography/issues/70)).
 - [`pop.sim()`](../reference/pop.sim.md) uses the deaths at age 1, not
   those at age 0 a second time, for the cohort moving from age 0 to
-  age 1. It previously removed too many infants.
+  age 1. It previously removed too many infants
+  ([@SpiliosDimakopoulos](https://github.com/SpiliosDimakopoulos),
+  [\#71](https://github.com/robjhyndman/demography/issues/71)).
 
 ## demography 3.0.0
 

@@ -15,6 +15,25 @@
 
 - **Simon Wood**. Contributor.
 
+- **Earo Wang**. Contributor. [](https://orcid.org/0000-0001-6448-5260)
+
+- **Mitchell O'Hara-Wild**. Contributor.
+  [](https://orcid.org/0000-0001-6729-7695)
+
+- **Jens Piontkowski**. Contributor.
+
+- **Yangzhuoran Fin Yang**. Contributor.
+  [](https://orcid.org/0000-0002-1232-8017)
+
+- **Tim Riffe**. Contributor. [](https://orcid.org/0000-0002-2673-4622)
+
+- **Sumit Chaturvedi**. Contributor.
+
+- **tomo3141592653**. Contributor.  
+  GitHub user
+
+- **Spilios Dimakopoulos**. Contributor.
+
 - **R Core Team**. Contributor.
 
 ## Citation
