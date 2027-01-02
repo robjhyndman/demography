@@ -117,3 +117,20 @@ test_that("five-year lifetables that start above age 0 have the same rx", {
   expect_equal(adult$rx[1, 1], adult$Lx[1, 1] / 5)
   expect_equal(adult$rx[-1, 1], full$rx[-(1:6), 1])
 })
+
+test_that("very high death rates give valid lifetables", {
+  check <- function(ages, rate) {
+    rate <- matrix(rate, dimnames = list(ages, 2000))
+    x <- demogdata(rate, rate * 0 + 1000, ages, 2000, "mortality", "test", "female")
+    lt <- lifetable(x, max.age = max(ages))
+    n <- length(ages)
+    expect_true(all(lt$qx[-n, 1] < 1))
+    expect_true(all(lt$lx > 0))
+    expect_true(all(is.finite(lt$ex)))
+    expect_equal(lt$dx[, 1] / lt$Lx[, 1], rate[, 1])
+  }
+  check(100:110, seq(0.5, 3, by = 0.25)) # includes mx = 2, where qx would be exactly 1
+  ages <- c(0, 1, seq(5, 110, by = 5))
+  check(ages, exp(-9 + 0.09 * ages))
+  check(ages[ages >= 20], exp(-9 + 0.09 * ages[ages >= 20]))
+})

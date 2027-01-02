@@ -19,6 +19,8 @@
 #' For coherent forecasts from [forecast.fdmpr()], pass one component, such as `fcast$male`.
 #'
 #' In all cases, \eqn{q_x = m_x/(1+[(1-a_x)m_x])}{qx = mx/(1 + ((1-ax) * mx))} as per Chiang (1984).
+#' Where this would give \eqn{q_x \ge 1}{qx >= 1}, because the mortality rate is very high, a constant force of mortality
+#' within the age group is assumed instead.
 #'
 #' Warning: the code has only been tested for data based on single-year age groups.
 #'
@@ -329,15 +331,10 @@ lt <- function(mx, startage = 0, agegroup = 5, sex) {
     nx <- c(rep(5, nn))
   }
   qx <- nx * mx / (1 + (nx - ax) * mx)
-  # age <- startage + cumsum(nx) - 1
-  # if (max(age) >= 75) {
-  #    idx <- (age >= 75)
-  #   ax[idx] <- (1/mx + nx - nx/(1 - exp(-nx * mx)))[idx]
-  #  qx[idx] <- 1 - exp(-nx * mx)[idx]
-  #    }
-  # qx[qx > 1] <- 1  ################  NOT NEEDED IN THEORY
-
-  # plot(qx)  #### TO CHECK RESULT RE QX>1
+  # The fixed ax gives qx >= 1 when mx is very high, so assume a constant hazard there instead
+  high <- which(qx[-nn] >= 1)
+  qx[high] <- 1 - exp(-nx[high] * mx[high])
+  ax[high] <- 1 / mx[high] + nx[high] - nx[high] / qx[high]
 
   qx[nn] <- 1
   if (nn > 1) {

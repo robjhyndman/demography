@@ -62,6 +62,8 @@ By default, the cohorts are then the age cohorts in the first forecast year. Use
 For coherent forecasts from \code{\link[=forecast.fdmpr]{forecast.fdmpr()}}, pass one component, such as \code{fcast$male}.
 
 In all cases, \eqn{q_x = m_x/(1+[(1-a_x)m_x])}{qx = mx/(1 + ((1-ax) * mx))} as per Chiang (1984).
+Where this would give \eqn{q_x \ge 1}{qx >= 1}, because the mortality rate is very high, a constant force of mortality
+within the age group is assumed instead.
 
 Warning: the code has only been tested for data based on single-year age groups.
 }

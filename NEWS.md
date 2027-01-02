@@ -10,6 +10,7 @@
 - `summary()` of an `lca()` or `bms()` fit gives the same error measures for every `restype`. With `restype = "rates"` or `"deaths"` it previously treated the fitted rates or deaths as log rates (@SpiliosDimakopoulos, #72).
 - `lca()` and `bms()` label `kt`, the log rates, fitted values and residuals with the years used in the fit. The labels could previously start at the first value of `years`, even if the data start later (@SpiliosDimakopoulos, #73).
 - `lifetable()` gives the right `rx` for data in five-year age groups that start above age 0 (@SpiliosDimakopoulos, #74).
+- `lifetable()` assumes a constant force of mortality in age groups where the death rate is so high that `qx` would be 1 or more. This previously gave negative `lx` and missing life expectancies at the oldest ages, most often with five-year age groups or `max.age` above 100.
 
 # demography 3.0.0
 
