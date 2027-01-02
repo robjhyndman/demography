@@ -37,6 +37,13 @@
   age 1. It previously removed too many infants
   ([@SpiliosDimakopoulos](https://github.com/SpiliosDimakopoulos),
   [\#71](https://github.com/robjhyndman/demography/issues/71)).
+- [`summary()`](https://rdrr.io/r/base/summary.html) of an
+  [`lca()`](../reference/lca.md) or [`bms()`](../reference/lca.md) fit
+  gives the same error measures for every `restype`. With
+  `restype = "rates"` or `"deaths"` it previously treated the fitted
+  rates or deaths as log rates
+  ([@SpiliosDimakopoulos](https://github.com/SpiliosDimakopoulos),
+  [\#72](https://github.com/robjhyndman/demography/issues/72)).
 
 ## demography 3.0.0
 
