@@ -45,10 +45,11 @@
   ([@SpiliosDimakopoulos](https://github.com/SpiliosDimakopoulos),
   [\#72](https://github.com/robjhyndman/demography/issues/72)).
 - [`lca()`](../reference/lca.md) and [`bms()`](../reference/lca.md)
-  label the log rates, fitted values and residuals with the years used
-  in the fit. The labels previously started at the first value of
-  `years`, even if the data start later
-  ([@SpiliosDimakopoulos](https://github.com/SpiliosDimakopoulos)).
+  label `kt`, the log rates, fitted values and residuals with the years
+  used in the fit. The labels could previously start at the first value
+  of `years`, even if the data start later
+  ([@SpiliosDimakopoulos](https://github.com/SpiliosDimakopoulos),
+  [\#73](https://github.com/robjhyndman/demography/issues/73)).
 
 ## demography 3.0.0
 
