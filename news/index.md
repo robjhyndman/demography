@@ -50,6 +50,10 @@
   of `years`, even if the data start later
   ([@SpiliosDimakopoulos](https://github.com/SpiliosDimakopoulos),
   [\#73](https://github.com/robjhyndman/demography/issues/73)).
+- [`lifetable()`](../reference/lifetable.md) gives the right `rx` for
+  data in five-year age groups that start above age 0
+  ([@SpiliosDimakopoulos](https://github.com/SpiliosDimakopoulos),
+  [\#74](https://github.com/robjhyndman/demography/issues/74)).
 
 ## demography 3.0.0
 

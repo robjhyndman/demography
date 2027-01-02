@@ -52,6 +52,8 @@
 <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code> of an <code><a href="../reference/lca.html">lca()</a></code> or <code><a href="../reference/lca.html">bms()</a></code> fit gives the same error measures for every <code>restype</code>. With <code>restype = "rates"</code> or <code>"deaths"</code> it previously treated the fitted rates or deaths as log rates (<a href="https://github.com/SpiliosDimakopoulos" class="external-link">@SpiliosDimakopoulos</a>, <a href="https://github.com/robjhyndman/demography/issues/72" class="external-link">#72</a>).</li>
 <li>
 <code><a href="../reference/lca.html">lca()</a></code> and <code><a href="../reference/lca.html">bms()</a></code> label <code>kt</code>, the log rates, fitted values and residuals with the years used in the fit. The labels could previously start at the first value of <code>years</code>, even if the data start later (<a href="https://github.com/SpiliosDimakopoulos" class="external-link">@SpiliosDimakopoulos</a>, <a href="https://github.com/robjhyndman/demography/issues/73" class="external-link">#73</a>).</li>
+<li>
+<code><a href="../reference/lifetable.html">lifetable()</a></code> gives the right <code>rx</code> for data in five-year age groups that start above age 0 (<a href="https://github.com/SpiliosDimakopoulos" class="external-link">@SpiliosDimakopoulos</a>, <a href="https://github.com/robjhyndman/demography/issues/74" class="external-link">#74</a>).</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="3.0.0" id="demography-300">demography 3.0.0<a class="anchor" aria-label="anchor" href="#demography-300"></a></h2><p class="text-muted">CRAN release: 2026-12-18</p>
