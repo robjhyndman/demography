@@ -24,6 +24,34 @@ test_that("smoothed fertility rates interpolate grouped data to single years", {
   )
 })
 
+test_that("the observational variance is on the transformed scale used by fdm()", {
+  x <- extract.years(fr.mort, 1950:2006)
+  i <- as.character(50:90)
+  for (method in c("empirical", "theoretical")) {
+    sm <- smooth.demogdata(x, obs.var = method)
+    actual <- rowMeans(log(x$rate$female[i, ] / sm$rate$female[i, ])^2)
+    ratio <- rowMeans(sm$obs.var$female[i, ]) / actual
+    expect_gt(median(ratio), 0.2)
+    expect_lt(median(ratio), 5)
+  }
+  x.fert <- extract.years(nor.fert, 1980:2014)
+  j <- as.character(20:40)
+  for (method in c("empirical", "theoretical")) {
+    sm <- smooth.demogdata(x.fert, obs.var = method)
+    actual <- rowMeans((BoxCox(x.fert$rate$female[j, ], 0.4) - BoxCox(sm$rate$female[j, ], 0.4))^2)
+    ratio <- rowMeans(sm$obs.var$female[j, ]) / actual
+    expect_gt(median(ratio), 0.2)
+    expect_lt(median(ratio), 5)
+  }
+  # Without a transformation, the variance is that of the rates
+  sm <- smooth.demogdata(x)
+  fc <- forecast(fdm(sm, "female", transform = FALSE), h = 5)
+  actual <- rowMeans((x$rate$female[i, ] - sm$rate$female[i, ])^2)
+  ratio <- fc$var$observ[match(i, fc$age)] / actual
+  expect_gt(median(ratio), 0.2)
+  expect_lt(median(ratio), 5)
+})
+
 test_that("smooth.demogdata() rejects unknown options", {
   expect_error(smooth.demogdata(fr.mort, method = "zzz"), "Unknown smoothing method")
   expect_error(smooth.demogdata(fr.mort, obs.var = "zzz"), "observational variance")

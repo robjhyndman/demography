@@ -104,6 +104,9 @@ fdm <- function(
 
   if (is.element("obs.var", names(data))) {
     ov <- data$obs.var[[match(series, tolower(names(data$rate)))]]
+    if (!transform) {
+      ov <- ov * mx^(2 * (1 - data$lambda)) # Variance on the scale of the data
+    }
   } else {
     ov <- mx * 0
   }

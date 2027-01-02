@@ -12,6 +12,7 @@
 - `lifetable()` gives the right `rx` for data in five-year age groups that start above age 0 (@SpiliosDimakopoulos, #74).
 - `lifetable()` assumes a constant force of mortality in age groups where the death rate is so high that `qx` would be 1 or more. This previously gave negative `lx` and missing life expectancies at the oldest ages, most often with five-year age groups or `max.age` above 100.
 - `lifetable()` ends at the last age with a positive death rate, and later ages are missing. A death rate of 0 in the final age group previously gave infinite life expectancy at every age.
+- `smooth.demogdata()` gives the observational variance on the Box-Cox scale that `fdm()` uses. It was previously on the scale of the rates by default, so forecast intervals almost left it out for mortality and were too wide for fertility (@SpiliosDimakopoulos).
 
 # demography 3.0.0
 
