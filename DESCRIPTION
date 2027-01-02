@@ -23,6 +23,13 @@ Authors@R: c(
   person("Leonie", "Tickle", role = "ctb", comment = c(ORCID = "0000-0002-6612-2401")),
   person("John", "Maindonald", role = "ctb"),
   person("Simon", "Wood", role = "ctb"),
+  person("Earo", "Wang", role = "ctb", comment = c(ORCID = "0000-0001-6448-5260")),
+  person("Mitchell", "O'Hara-Wild", role = "ctb", comment = c(ORCID = "0000-0001-6729-7695")),
+  person("Jens", "Piontkowski", role = "ctb"),
+  person("Yangzhuoran Fin", "Yang", role = "ctb", comment = c(ORCID = "0000-0002-1232-8017")),
+  person("Tim", "Riffe", role = "ctb", comment = c(ORCID = "0000-0002-2673-4622")),
+  person("Sumit", "Chaturvedi", role = "ctb"),
+  person("tomo3141592653", role = "ctb", comment = "GitHub user"),
   person("Spilios", "Dimakopoulos", role = "ctb"),
   person("R Core Team", role = "ctb")
   )
