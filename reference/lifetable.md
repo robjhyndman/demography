@@ -125,6 +125,13 @@ choose others. For coherent forecasts from
 `fcast$male`.
 
 In all cases, \\q_x = m_x/(1+\[(1-a_x)m_x\])\\ as per Chiang (1984).
+Where this would give \\q_x \ge 1\\, because the mortality rate is very
+high, a constant force of mortality within the age group is assumed
+instead.
+
+If the mortality rates at the oldest ages are zero, the lifetable ends
+at the last age with a positive rate, which becomes the open age group.
+Later ages are missing.
 
 Warning: the code has only been tested for data based on single-year age
 groups.
