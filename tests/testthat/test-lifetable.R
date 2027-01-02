@@ -110,7 +110,7 @@ test_that("total life expectancy of a coherent forecast uses the observed sex ra
 
 test_that("five-year lifetables that start above age 0 have the same rx", {
   ages <- c(0, 1, seq(5, 100, by = 5))
-  rate <- matrix(exp(-9 + 0.09 * ages), dimnames = list(ages, 2000))
+  rate <- matrix(exp(-9 + 0.08 * ages), dimnames = list(ages, 2000))
   x <- demogdata(rate, rate * 0 + 1000, ages, 2000, "mortality", "test", "female")
   full <- lifetable(x)
   adult <- lifetable(extract.ages(x, seq(20, 100, by = 5), combine.upper = FALSE))
