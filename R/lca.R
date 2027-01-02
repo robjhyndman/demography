@@ -135,6 +135,7 @@ lca <- function(
   mx <- mx[, id2]
   pop <- pop[, id2]
   year <- data$year[id2]
+  startyear <- year[1]
   deltat <- year[2] - year[1]
   ages <- data$age
   n <- length(ages)
@@ -302,11 +303,11 @@ lca <- function(
     res <- deaths - fit
   }
   residuals <- fts(ages, t(res),
-    frequency = 1 / deltat, start = years[1], xname = "Age",
+    frequency = 1 / deltat, start = startyear, xname = "Age",
     yname = paste("Residuals", data$type, "rate")
   )
   fitted <- fts(ages, t(fit),
-    frequency = 1 / deltat, start = years[1], xname = "Age",
+    frequency = 1 / deltat, start = startyear, xname = "Age",
     yname = paste("Fitted", data$type, "rate")
   )
 
@@ -336,7 +337,7 @@ lca <- function(
     ax = ax, bx = bx, kt = ts(kt, start = startyear, deltat = deltat), residuals = residuals, fitted = fitted,
     varprop = svd.mx$d[1]^2 / sum(svd.mx$d^2),
     y = fts(ages, t(logrates),
-      start = years[1], frequency = 1 / deltat, xname = "Age",
+      start = startyear, frequency = 1 / deltat, xname = "Age",
       yname = ifelse(data$type == "mortality", "Mortality", "Fertility")
     ),
     mdev = mdev

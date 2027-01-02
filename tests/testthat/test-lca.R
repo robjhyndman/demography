@@ -162,3 +162,11 @@ test_that("summary() gives the same error measures for every restype", {
   expect_equal(measures(restype = "deaths"), expected)
   expect_equal(measures(restype = "deaths", scale = TRUE), expected)
 })
+
+test_that("lca() labels its output with the years of the data", {
+  fit <- lca(extract.years(fr.mort, 1990:2006), years = 1980:2006)
+  expect_equal(as.numeric(time(fit$kt)), 1990:2006)
+  for (x in fit[c("y", "fitted", "residuals")]) {
+    expect_equal(as.numeric(time(x$time)), 1990:2006)
+  }
+})
