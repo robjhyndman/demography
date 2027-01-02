@@ -151,3 +151,14 @@ test_that("compare.demogdata() combines the oldest forecast ages as it does the 
   fdata$pop <- data$pop["male"]
   expect_equal(err$life.expectancy[, "Forecast"], life.expectancy(fdata, series = "male"), ignore_attr = "names")
 })
+
+test_that("summary() gives the same error measures for every restype", {
+  measures <- function(...) {
+    out <- capture.output(summary(lca(fr.mort, series = "female", years = 1990:2006, ...)))
+    out[grep("ERROR MEASURES", out)[1]:length(out)]
+  }
+  expected <- measures()
+  expect_equal(measures(restype = "rates"), expected)
+  expect_equal(measures(restype = "deaths"), expected)
+  expect_equal(measures(restype = "deaths", scale = TRUE), expected)
+})
