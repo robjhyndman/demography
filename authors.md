@@ -29,8 +29,7 @@
 
 - **Sumit Chaturvedi**. Contributor.
 
-- **tomo3141592653**. Contributor.  
-  GitHub user
+- **Tomoyoshi Hirata**. Contributor.
 
 - **Spilios Dimakopoulos**. Contributor.
 
