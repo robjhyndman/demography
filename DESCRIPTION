@@ -23,6 +23,7 @@ Authors@R: c(
   person("Leonie", "Tickle", role = "ctb", comment = c(ORCID = "0000-0002-6612-2401")),
   person("John", "Maindonald", role = "ctb"),
   person("Simon", "Wood", role = "ctb"),
+  person("Spilios", "Dimakopoulos", role = "ctb"),
   person("R Core Team", role = "ctb")
   )
 URL: https://pkg.robjhyndman.com/demography/, https://github.com/robjhyndman/demography
