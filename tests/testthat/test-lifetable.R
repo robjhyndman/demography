@@ -107,3 +107,13 @@ test_that("total life expectancy of a coherent forecast uses the observed sex ra
   expect_equal(tail(e65$x, 1), tail(life.expectancy(fr, "total", age = 65, max.age = 110), 1), tolerance = 0.005)
   expect_false(anyNA(e65$mean))
 })
+
+test_that("five-year lifetables that start above age 0 have the same rx", {
+  ages <- c(0, 1, seq(5, 100, by = 5))
+  rate <- matrix(exp(-9 + 0.09 * ages), dimnames = list(ages, 2000))
+  x <- demogdata(rate, rate * 0 + 1000, ages, 2000, "mortality", "test", "female")
+  full <- lifetable(x)
+  adult <- lifetable(extract.ages(x, seq(20, 100, by = 5), combine.upper = FALSE))
+  expect_equal(adult$rx[1, 1], adult$Lx[1, 1] / 5)
+  expect_equal(adult$rx[-1, 1], full$rx[-(1:6), 1])
+})

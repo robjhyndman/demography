@@ -357,11 +357,13 @@ lt <- function(mx, startage = 0, agegroup = 5, sex) {
   } else {
     rx <- c(Lx[1] / lx[1])
   }
-  if (agegroup == 5) {
+  if (agegroup == 5 & startage == 0) {
     rx <- c(
       0, (Lx[1] + Lx[2]) / 5 * lx[1], Lx[3] / (Lx[1] + Lx[2]),
       Lx[4:(nn - 1)] / Lx[3:(nn - 2)], Tx[nn] / Tx[nn - 1]
     )
+  } else {
+    rx[1] <- rx[1] / agegroup
   }
   result <- data.frame(
     ax = ax, mx = mx, qx = qx, lx = lx,

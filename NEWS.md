@@ -9,6 +9,7 @@
 - `pop.sim()` uses the deaths at age 1, not those at age 0 a second time, for the cohort moving from age 0 to age 1. It previously removed too many infants (@SpiliosDimakopoulos, #71).
 - `summary()` of an `lca()` or `bms()` fit gives the same error measures for every `restype`. With `restype = "rates"` or `"deaths"` it previously treated the fitted rates or deaths as log rates (@SpiliosDimakopoulos, #72).
 - `lca()` and `bms()` label `kt`, the log rates, fitted values and residuals with the years used in the fit. The labels could previously start at the first value of `years`, even if the data start later (@SpiliosDimakopoulos, #73).
+- `lifetable()` gives the right `rx` for data in five-year age groups that start above age 0 (@SpiliosDimakopoulos, #74).
 
 # demography 3.0.0
 
