@@ -183,7 +183,8 @@ smooth.demogdata <- function(
   data$obs.var <- list()
   for (i in 1:n)
   {
-    y <- BoxCox(as.matrix(data$rate[[i]]), data$lambda)
+    mx <- as.matrix(data$rate[[i]])
+    y <- BoxCox(mx, data$lambda)
     if (weight) {
       y[y < -1e20] <- -10
     }
@@ -274,9 +275,9 @@ smooth.demogdata <- function(
       data$serate[[i]] <- se.y / data$rate[[i]] # Needs fixing if lambda != 0
       data$obs.var[[i]] <- 1 / fred
       data$obs.var[[i]][abs(data$obs.var[[i]]) > 1e9] <- max(data$obs.var[[i]][data$obs.var[[i]] < 1e9])
+      data$obs.var[[i]] <- data$obs.var[[i]] * data$rate[[i]]^(2 * dlambda)
     } else {
       data$serate[[i]] <- se.y
-      y <- InvBoxCox(y, data$lambda)
       yy <- y
       for (j in 1:ny) {
         # Years with no deaths have no smooth curve
@@ -284,7 +285,9 @@ smooth.demogdata <- function(
       }
       yy <- InvBoxCox(yy, data$lambda)
       xx <- data$age
-      ov <- exp(stats::predict(loess(log(rowMeans((y - yy)^2, na.rm = TRUE)) ~ xx, span = 2 / sqrt(length(data$age)), degree = 2, surface = "direct"), newdata = data.frame(xx = age.grid)))
+      # Divide by the smooth rates to get errors on the scale used by fdm(), keeping cells with no deaths
+      err.fdm <- (mx - yy) * yy^(dlambda - 1)
+      ov <- exp(stats::predict(loess(log(rowMeans(err.fdm^2, na.rm = TRUE)) ~ xx, span = 2 / sqrt(length(data$age)), degree = 2, surface = "direct"), newdata = data.frame(xx = age.grid)))
       data$obs.var[[i]] <- matrix(ov, length(age.grid), ny)
     }
     dimnames(data$obs.var[[i]]) <- list(age.grid, data$year)
