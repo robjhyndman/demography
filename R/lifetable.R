@@ -22,6 +22,9 @@
 #' Where this would give \eqn{q_x \ge 1}{qx >= 1}, because the mortality rate is very high, a constant force of mortality
 #' within the age group is assumed instead.
 #'
+#' If the mortality rates at the oldest ages are zero, the lifetable ends at the last age with a positive rate, which becomes
+#' the open age group. Later ages are missing.
+#'
 #' Warning: the code has only been tested for data based on single-year age groups.
 #'
 #' @param data Demogdata object such as obtained from [read.demogdata()],
@@ -250,6 +253,11 @@ lt <- function(mx, startage = 0, agegroup = 5, sex) {
   firstmiss <- (1:length(mx))[is.na(mx)][1]
   if (!is.na(firstmiss)) {
     mx <- mx[1:(firstmiss - 1)]
+  }
+  # End at the last age with deaths, as a final rate of 0 gives infinite life expectancy.
+  # Five-year tables need at least 5 age groups.
+  if (any(mx > 0)) {
+    mx <- mx[1:max(which(mx > 0), if (agegroup == 5) min(5, length(mx)))]
   }
   nn <- length(mx)
   if (nn < 1) {

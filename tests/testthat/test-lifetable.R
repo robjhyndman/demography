@@ -134,3 +134,28 @@ test_that("very high death rates give valid lifetables", {
   check(ages, exp(-9 + 0.09 * ages))
   check(ages[ages >= 20], exp(-9 + 0.09 * ages[ages >= 20]))
 })
+
+test_that("lifetables end at the last age with a positive death rate", {
+  make_lt <- function(ages, rate) {
+    rate <- matrix(rate, dimnames = list(ages, 2000))
+    x <- demogdata(rate, rate * 0 + 1000, ages, 2000, "mortality", "test", "female")
+    lifetable(x, max.age = max(ages))
+  }
+  for (ages in list(0:110, c(0, 1, seq(5, 110, by = 5)))) {
+    rate <- exp(-9 + 0.08 * ages)
+    n <- length(ages)
+    rate[n - 0:1] <- 0
+    zeros <- make_lt(ages, rate)
+    short <- make_lt(ages[1:(n - 2)], rate[1:(n - 2)])
+    for (v in c("qx", "lx", "dx", "Lx", "Tx", "ex", "rx")) {
+      expect_equal(zeros[[v]][1:(n - 2), 1], short[[v]][, 1])
+      expect_true(all(is.na(zeros[[v]][n - 0:1, 1])))
+    }
+  }
+  # Zeros before the last positive rate are kept
+  rate <- c(0.01, 0, 0, 0.2, 0.5)
+  expect_false(anyNA(make_lt(0:4, rate)$ex))
+  # No deaths at all, or only in the first few five-year groups
+  expect_true(all(make_lt(0:10, rep(0, 11))$ex == Inf))
+  expect_no_error(make_lt(c(0, 1, seq(5, 40, by = 5)), c(0.01, rep(0, 9))))
+})
