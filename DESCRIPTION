@@ -29,7 +29,7 @@ Authors@R: c(
   person("Yangzhuoran Fin", "Yang", role = "ctb", comment = c(ORCID = "0000-0002-1232-8017")),
   person("Tim", "Riffe", role = "ctb", comment = c(ORCID = "0000-0002-2673-4622")),
   person("Sumit", "Chaturvedi", role = "ctb"),
-  person("tomo3141592653", role = "ctb", comment = "GitHub user"),
+  person("Tomoyoshi", "Hirata", role = "ctb"),
   person("Spilios", "Dimakopoulos", role = "ctb"),
   person("R Core Team", role = "ctb")
   )
